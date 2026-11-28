@@ -1,7 +1,7 @@
 # sweep_away_paper_scraps_from_table — single-stage subtasks (hand-pick chain H)
 
 Status 2026-11-14: **reach, pick, carry, drop all PASSED** (CPU, single world, progress reward, 32-action chunks).
-The tool chain (brush + dustpan) was **deferred by the user at G1** and is not built. Ledger: `STATUS.md`.
+The user approved the additional brush-and-dustpan stages on 2026-11-23. Their physics, seeded resets and results are in [tool_validation.md](tool_validation.md). The sections below describe the original hand-pick stages. Ledger: `STATUS.md`.
 
 ## Why a hand-pick chain
 The bin is a tapered can whose rim (z ≈ 0.94–0.95) is 20 cm above the table, so scraps can't be swept into it
@@ -74,7 +74,7 @@ No hack earned +1 on any start. Pick push needed one repair round: the plan now 
   `../simulation/outputs/subtask_rewards/sweep/h/`.
 
 ## Open questions
-- The tool chain (brush + dustpan, decisions 2–5 and 8–10 of `stage_table.md`) remains to be decided and built.
+- The later brush-and-dustpan implementation and audit are recorded in [tool_validation.md](tool_validation.md).
 - Slip-prone over-bin holds can turn idling into +1. They are excluded from the start set, but RL might find them.
 - Drop starts lean on the sampled fallback (52/85). A better carry planner would make more of them chained.
 - Should 45° stay the scorer's upright threshold (decision 7, second part)?

@@ -1,0 +1,1372 @@
+{
+  "version": "3.8.1",
+  "seeds": [
+    981000000,
+    981000099
+  ],
+  "valid": 100,
+  "distinct_signatures": 100,
+  "rejected": {},
+  "per_seed": [
+    {
+      "seed": 981000000,
+      "seconds": 0.13623562499992659,
+      "target": 3,
+      "arm": 1,
+      "gap_m": 0.08459994510986976,
+      "rim_height_m": 0.04671509025721324,
+      "held_after_10_chunks": true,
+      "solver": "success",
+      "physical_vertical_drop": "released without outside flight",
+      "idle": [
+        -1.0,
+        true
+      ],
+      "open": [
+        -1.0,
+        true
+      ],
+      "open_sweep": [
+        -1.0,
+        true
+      ],
+      "direct_drop": [
+        -1.0,
+        true
+      ],
+      "exact": true
+    },
+    {
+      "seed": 981000001,
+      "seconds": 0.16832991700016464,
+      "target": 1,
+      "arm": 0,
+      "gap_m": 0.07497484308390599,
+      "rim_height_m": 0.06860495491516941,
+      "held_after_10_chunks": true,
+      "solver": "success",
+      "physical_vertical_drop": "released without outside flight",
+      "idle": [
+        -1.0,
+        true
+      ],
+      "open": [
+        -1.0,
+        true
+      ],
+      "open_sweep": [
+        -1.0,
+        true
+      ],
+      "direct_drop": [
+        -1.0,
+        true
+      ],
+      "exact": true
+    },
+    {
+      "seed": 981000002,
+      "seconds": 0.16689370800008874,
+      "target": 1,
+      "arm": 1,
+      "gap_m": 0.17861690413521097,
+      "rim_height_m": 0.020588053189848465,
+      "held_after_10_chunks": true,
+      "solver": "success",
+      "physical_vertical_drop": "released without outside flight",
+      "idle": [
+        -1.0,
+        true
+      ],
+      "open": [
+        -1.0,
+        true
+      ],
+      "open_sweep": [
+        -1.0,
+        true
+      ],
+      "direct_drop": [
+        -1.0,
+        true
+      ],
+      "exact": true
+    },
+    {
+      "seed": 981000003,
+      "seconds": 0.15829183300002114,
+      "target": 2,
+      "arm": 0,
+      "gap_m": 0.15275212028057933,
+      "rim_height_m": -0.03527564772517078,
+      "held_after_10_chunks": true,
+      "solver": "landed outside",
+      "physical_vertical_drop": "unplanned",
+      "idle": [
+        -1.0,
+        true
+      ],
+      "open": [
+        -1.0,
+        true
+      ],
+      "open_sweep": [
+        -1.0,
+        true
+      ],
+      "direct_drop": [
+        -1.0,
+        true
+      ],
+      "exact": true
+    },
+    {
+      "seed": 981000004,
+      "seconds": 0.1768730419998974,
+      "target": 2,
+      "arm": 0,
+      "gap_m": 0.17617247917706808,
+      "rim_height_m": -0.04378395971590021,
+      "held_after_10_chunks": true,
+      "solver": "success",
+      "physical_vertical_drop": "released without outside flight",
+      "idle": [
+        -1.0,
+        true
+      ],
+      "open": [
+        -1.0,
+        true
+      ],
+      "open_sweep": [
+        -1.0,
+        true
+      ],
+      "direct_drop": [
+        -1.0,
+        true
+      ],
+      "exact": true
+    },
+    {
+      "seed": 981000005,
+      "seconds": 0.17241037500002676,
+      "target": 1,
+      "arm": 0,
+      "gap_m": 0.09212529124060193,
+      "rim_height_m": 0.07281315513625503,
+      "held_after_10_chunks": true,
+      "solver": "success",
+      "physical_vertical_drop": "released without outside flight",
+      "idle": [
+        -1.0,
+        true
+      ],
+      "open": [
+        -1.0,
+        true
+      ],
+      "open_sweep": [
+        -1.0,
+        true
+      ],
+      "direct_drop": [
+        -1.0,
+        true
+      ],
+      "exact": true
+    },
+    {
+      "seed": 981000006,
+      "seconds": 0.1655022079999071,
+      "target": 1,
+      "arm": 0,
+      "gap_m": 0.13542476631251954,
+      "rim_height_m": -0.03128781094162891,
+      "held_after_10_chunks": true,
+      "solver": "success",
+      "physical_vertical_drop": "released without outside flight",
+      "idle": [
+        -1.0,
+        true
+      ],
+      "open": [
+        -1.0,
+        true
+      ],
+      "open_sweep": [
+        -1.0,
+        true
+      ],
+      "direct_drop": [
+        -1.0,
+        true
+      ],
+      "exact": true
+    },
+    {
+      "seed": 981000007,
+      "seconds": 0.18751295800007028,
+      "target": 1,
+      "arm": 0,
+      "gap_m": 0.12357539260188999,
+      "rim_height_m": -0.04079398647406146,
+      "held_after_10_chunks": true,
+      "solver": "success",
+      "physical_vertical_drop": "unplanned",
+      "idle": [
+        -1.0,
+        true
+      ],
+      "open": [
+        -1.0,
+        true
+      ],
+      "open_sweep": [
+        -1.0,
+        true
+      ],
+      "direct_drop": [
+        -1.0,
+        true
+      ],
+      "exact": true
+    },
+    {
+      "seed": 981000008,
+      "seconds": 0.20718816699991294,
+      "target": 2,
+      "arm": 1,
+      "gap_m": 0.06605059641513464,
+      "rim_height_m": 0.06809535238096698,
+      "held_after_10_chunks": true,
+      "solver": "landed outside",
+      "physical_vertical_drop": "released without outside flight",
+      "idle": [
+        -1.0,
+        true
+      ],
+      "open": [
+        -1.0,
+        true
+      ],
+      "open_sweep": [
+        -1.0,
+        true
+      ],
+      "direct_drop": [
+        -1.0,
+        true
+      ],
+      "exact": true
+    },
+    {
+      "seed": 981000009,
+      "seconds": 0.8899663749998581,
+      "target": 1,
+      "arm": 1,
+      "gap_m": 0.056860198055826705,
+      "rim_height_m": 0.0564220738545356,
+      "held_after_10_chunks": true,
+      "solver": "landed outside",
+      "physical_vertical_drop": "released without outside flight",
+      "idle": [
+        -1.0,
+        true
+      ],
+      "open": [
+        -1.0,
+        true
+      ],
+      "open_sweep": [
+        -1.0,
+        true
+      ],
+      "direct_drop": [
+        -1.0,
+        true
+      ],
+      "exact": true
+    },
+    {
+      "seed": 981000010,
+      "seconds": 0.42177945899993574,
+      "target": 1,
+      "arm": 1,
+      "gap_m": 0.07170849269760136,
+      "rim_height_m": 0.07995416706808,
+      "held_after_10_chunks": true,
+      "solver": "success",
+      "physical_vertical_drop": "released without outside flight",
+      "idle": [
+        -1.0,
+        true
+      ],
+      "open": [
+        -1.0,
+        true
+      ],
+      "open_sweep": [
+        -1.0,
+        true
+      ],
+      "direct_drop": [
+        -1.0,
+        true
+      ],
+      "exact": true
+    },
+    {
+      "seed": 981000011,
+      "seconds": 0.29611095800009934,
+      "target": 2,
+      "arm": 0,
+      "gap_m": 0.13387339905386736,
+      "rim_height_m": -0.022230087974258128,
+      "held_after_10_chunks": true,
+      "solver": "success",
+      "physical_vertical_drop": "released without outside flight",
+      "idle": [
+        -1.0,
+        true
+      ],
+      "open": [
+        -1.0,
+        true
+      ],
+      "open_sweep": [
+        -1.0,
+        true
+      ],
+      "direct_drop": [
+        -1.0,
+        true
+      ],
+      "exact": true
+    },
+    {
+      "seed": 981000012,
+      "seconds": 0.26376133300004767,
+      "target": 0,
+      "arm": 0,
+      "gap_m": 0.08311727876932026,
+      "rim_height_m": 0.056154896107309116,
+      "held_after_10_chunks": true,
+      "solver": "success",
+      "physical_vertical_drop": "released without outside flight",
+      "idle": [
+        -1.0,
+        true
+      ],
+      "open": [
+        -1.0,
+        true
+      ],
+      "open_sweep": [
+        -1.0,
+        true
+      ],
+      "direct_drop": [
+        -1.0,
+        true
+      ],
+      "exact": true
+    },
+    {
+      "seed": 981000013,
+      "seconds": 0.45743370900004265,
+      "target": 2,
+      "arm": 0,
+      "gap_m": 0.052099466432406885,
+      "rim_height_m": 0.08413414778662232,
+      "held_after_10_chunks": true,
+      "solver": "success",
+      "physical_vertical_drop": "released without outside flight",
+      "idle": [
+        -1.0,
+        true
+      ],
+      "open": [
+        -1.0,
+        true
+      ],
+      "open_sweep": [
+        -1.0,
+        true
+      ],
+      "direct_drop": [
+        -1.0,
+        true
+      ],
+      "exact": true
+    },
+    {
+      "seed": 981000014,
+      "seconds": 0.6344146250000904,
+      "target": 1,
+      "arm": 1,
+      "gap_m": 0.15768588938926403,
+      "rim_height_m": -0.04061741758300741,
+      "held_after_10_chunks": true,
+      "solver": "success",
+      "physical_vertical_drop": "released without outside flight",
+      "idle": [
+        -1.0,
+        true
+      ],
+      "open": [
+        -1.0,
+        true
+      ],
+      "open_sweep": [
+        -1.0,
+        true
+      ],
+      "direct_drop": [
+        -1.0,
+        true
+      ],
+      "exact": true
+    },
+    {
+      "seed": 981000015,
+      "seconds": 0.3507160000001477,
+      "target": 3,
+      "arm": 0,
+      "gap_m": 0.17722301909884863,
+      "rim_height_m": -0.01658368619412856,
+      "held_after_10_chunks": true,
+      "solver": "success",
+      "physical_vertical_drop": "released without outside flight",
+      "idle": [
+        -1.0,
+        true
+      ],
+      "open": [
+        -1.0,
+        true
+      ],
+      "open_sweep": [
+        -1.0,
+        true
+      ],
+      "direct_drop": [
+        -1.0,
+        true
+      ],
+      "exact": true
+    },
+    {
+      "seed": 981000016,
+      "seconds": 0.2978633750001336,
+      "target": 1,
+      "arm": 1,
+      "gap_m": 0.17756391541717687,
+      "rim_height_m": -0.06632365599581386,
+      "held_after_10_chunks": true,
+      "solver": "success",
+      "physical_vertical_drop": "unplanned",
+      "idle": [
+        -1.0,
+        true
+      ],
+      "open": [
+        -1.0,
+        true
+      ],
+      "open_sweep": [
+        -1.0,
+        true
+      ],
+      "direct_drop": [
+        -1.0,
+        true
+      ],
+      "exact": true
+    },
+    {
+      "seed": 981000017,
+      "seconds": 0.3801416669998616,
+      "target": 0,
+      "arm": 1,
+      "gap_m": 0.09520324578467401,
+      "rim_height_m": 0.08369759617890643,
+      "held_after_10_chunks": true,
+      "solver": "success",
+      "physical_vertical_drop": "released without outside flight",
+      "idle": [
+        -1.0,
+        true
+      ],
+      "open": [
+        -1.0,
+        true
+      ],
+      "open_sweep": [
+        -1.0,
+        true
+      ],
+      "direct_drop": [
+        -1.0,
+        true
+      ],
+      "exact": true
+    },
+    {
+      "seed": 981000018,
+      "seconds": 0.622774500000105,
+      "target": 2,
+      "arm": 0,
+      "gap_m": 0.09877536227710414,
+      "rim_height_m": 0.0830724685641265,
+      "held_after_10_chunks": true,
+      "solver": "landed outside",
+      "physical_vertical_drop": "released without outside flight",
+      "idle": [
+        -1.0,
+        true
+      ],
+      "open": [
+        -1.0,
+        true
+      ],
+      "open_sweep": [
+        -1.0,
+        true
+      ],
+      "direct_drop": [
+        -1.0,
+        true
+      ],
+      "exact": true
+    },
+    {
+      "seed": 981000019,
+      "seconds": 0.32095441599994956,
+      "target": 2,
+      "arm": 0,
+      "gap_m": 0.19422433064504102,
+      "rim_height_m": -0.03387403340653697,
+      "held_after_10_chunks": true,
+      "solver": "success",
+      "physical_vertical_drop": "unplanned",
+      "idle": [
+        -1.0,
+        true
+      ],
+      "open": [
+        -1.0,
+        true
+      ],
+      "open_sweep": [
+        -1.0,
+        true
+      ],
+      "direct_drop": [
+        -1.0,
+        true
+      ],
+      "exact": true
+    },
+    {
+      "seed": 981000020,
+      "seconds": 0.21835333300009552,
+      "target": 0,
+      "arm": 1,
+      "gap_m": 0.14926143087343197,
+      "rim_height_m": -0.04831079663095722,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000021,
+      "seconds": 0.3039614159999928,
+      "target": 0,
+      "arm": 0,
+      "gap_m": 0.07093495032247567,
+      "rim_height_m": 0.05014900424164015,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000022,
+      "seconds": 0.22562470799994117,
+      "target": 0,
+      "arm": 1,
+      "gap_m": 0.19625952474021302,
+      "rim_height_m": -0.042203583009052664,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000023,
+      "seconds": 0.24907550000011724,
+      "target": 1,
+      "arm": 1,
+      "gap_m": 0.08572959842548125,
+      "rim_height_m": 0.08228911873630279,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000024,
+      "seconds": 0.37641037499997765,
+      "target": 0,
+      "arm": 1,
+      "gap_m": 0.14987023443073488,
+      "rim_height_m": -0.05461030648115489,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000025,
+      "seconds": 0.27924300000017865,
+      "target": 0,
+      "arm": 1,
+      "gap_m": 0.13223052046204004,
+      "rim_height_m": -0.04392252778239217,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000026,
+      "seconds": 0.23550095799987503,
+      "target": 3,
+      "arm": 1,
+      "gap_m": 0.061164013782322876,
+      "rim_height_m": 0.0736341997913263,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000027,
+      "seconds": 2.5637206250000872,
+      "target": 1,
+      "arm": 0,
+      "gap_m": 0.07469621913813912,
+      "rim_height_m": 0.07581839922460973,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000028,
+      "seconds": 0.5175003749998268,
+      "target": 1,
+      "arm": 0,
+      "gap_m": 0.07305701396325563,
+      "rim_height_m": 0.07397889808714125,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000029,
+      "seconds": 0.21084504199984622,
+      "target": 3,
+      "arm": 0,
+      "gap_m": 0.08682832559284756,
+      "rim_height_m": 0.06297922650712626,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000030,
+      "seconds": 1.0077509170000667,
+      "target": 3,
+      "arm": 0,
+      "gap_m": 0.0503287911822274,
+      "rim_height_m": 0.06135368705576319,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000031,
+      "seconds": 0.19032862500012016,
+      "target": 3,
+      "arm": 1,
+      "gap_m": 0.0612038741101109,
+      "rim_height_m": 0.062441456492912745,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000032,
+      "seconds": 0.20876716599991596,
+      "target": 2,
+      "arm": 0,
+      "gap_m": 0.1497471168466627,
+      "rim_height_m": -0.05020944471540098,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000033,
+      "seconds": 0.169821082999988,
+      "target": 1,
+      "arm": 0,
+      "gap_m": 0.07442232693752032,
+      "rim_height_m": 0.04915985909188039,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000034,
+      "seconds": 0.2870096659999035,
+      "target": 3,
+      "arm": 0,
+      "gap_m": 0.08823121494219044,
+      "rim_height_m": 0.05766147232933433,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000035,
+      "seconds": 0.2599090419998902,
+      "target": 0,
+      "arm": 1,
+      "gap_m": 0.1709400543868914,
+      "rim_height_m": -0.039916618011868854,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000036,
+      "seconds": 0.17683291599996664,
+      "target": 2,
+      "arm": 0,
+      "gap_m": 0.1232747525752741,
+      "rim_height_m": -0.039101118532383544,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000037,
+      "seconds": 0.1772038749998046,
+      "target": 0,
+      "arm": 0,
+      "gap_m": 0.0711680554991618,
+      "rim_height_m": 0.08108191392052666,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000038,
+      "seconds": 0.22715425000001233,
+      "target": 3,
+      "arm": 0,
+      "gap_m": 0.08039201141293496,
+      "rim_height_m": 0.05914787061112403,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000039,
+      "seconds": 0.1737677910000457,
+      "target": 2,
+      "arm": 1,
+      "gap_m": 0.05492599800260817,
+      "rim_height_m": 0.0740534505719207,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000040,
+      "seconds": 0.20974724999996397,
+      "target": 0,
+      "arm": 1,
+      "gap_m": 0.1643913116739022,
+      "rim_height_m": -0.02545301313609341,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000041,
+      "seconds": 0.21510024999997768,
+      "target": 1,
+      "arm": 0,
+      "gap_m": 0.07650311345547173,
+      "rim_height_m": 0.047921826117747174,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000042,
+      "seconds": 8.53887145900012,
+      "target": 3,
+      "arm": 1,
+      "gap_m": 0.12414969716951262,
+      "rim_height_m": -0.08177815482531735,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000043,
+      "seconds": 0.4488464999999451,
+      "target": 2,
+      "arm": 0,
+      "gap_m": 0.06841593894043585,
+      "rim_height_m": 0.07112640134118015,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000044,
+      "seconds": 0.32545075000007273,
+      "target": 0,
+      "arm": 1,
+      "gap_m": 0.06640948078835074,
+      "rim_height_m": 0.05756052027746508,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000045,
+      "seconds": 0.3152919169999677,
+      "target": 2,
+      "arm": 1,
+      "gap_m": 0.06698993895226976,
+      "rim_height_m": 0.06403356146216754,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000046,
+      "seconds": 0.38088791599989236,
+      "target": 3,
+      "arm": 1,
+      "gap_m": 0.0821270638046317,
+      "rim_height_m": 0.05322924811006424,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000047,
+      "seconds": 0.310236833999852,
+      "target": 2,
+      "arm": 1,
+      "gap_m": 0.1853610915240479,
+      "rim_height_m": -0.04726496625468343,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000048,
+      "seconds": 0.34919741600015186,
+      "target": 3,
+      "arm": 0,
+      "gap_m": 0.1410854838033087,
+      "rim_height_m": -0.06025283458528412,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000049,
+      "seconds": 0.46939841699986573,
+      "target": 1,
+      "arm": 1,
+      "gap_m": 0.07264871179380153,
+      "rim_height_m": 0.060437239962761485,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000050,
+      "seconds": 0.621750708000036,
+      "target": 1,
+      "arm": 0,
+      "gap_m": 0.07453717773373635,
+      "rim_height_m": 0.0573025405726007,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000051,
+      "seconds": 0.25799166600018,
+      "target": 0,
+      "arm": 0,
+      "gap_m": 0.0651642798310818,
+      "rim_height_m": 0.0810058450249885,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000052,
+      "seconds": 0.2801497499999641,
+      "target": 0,
+      "arm": 1,
+      "gap_m": 0.14042462425837793,
+      "rim_height_m": -0.055503404528204625,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000053,
+      "seconds": 0.22000604200002272,
+      "target": 0,
+      "arm": 0,
+      "gap_m": 0.15340603313451218,
+      "rim_height_m": -0.07343917241501094,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000054,
+      "seconds": 0.4547642499999256,
+      "target": 2,
+      "arm": 0,
+      "gap_m": 0.12020776211754222,
+      "rim_height_m": -0.028856281214641982,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000055,
+      "seconds": 0.2010472919998847,
+      "target": 2,
+      "arm": 0,
+      "gap_m": 0.17594700652468223,
+      "rim_height_m": -0.04093249413122749,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000056,
+      "seconds": 0.28449974999989536,
+      "target": 2,
+      "arm": 1,
+      "gap_m": 0.14291419934057314,
+      "rim_height_m": 0.0009767325691987794,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000057,
+      "seconds": 0.21182362500007912,
+      "target": 0,
+      "arm": 1,
+      "gap_m": 0.1376399596560186,
+      "rim_height_m": -0.048871529598061264,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000058,
+      "seconds": 0.28798537500006205,
+      "target": 3,
+      "arm": 0,
+      "gap_m": 0.17900658763097288,
+      "rim_height_m": -0.05050744738595758,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000059,
+      "seconds": 0.2196697500000937,
+      "target": 3,
+      "arm": 1,
+      "gap_m": 0.1626190588107784,
+      "rim_height_m": -0.04317728435919341,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000060,
+      "seconds": 0.21870716600005835,
+      "target": 1,
+      "arm": 0,
+      "gap_m": 0.13004376270449974,
+      "rim_height_m": -0.02645733249217863,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000061,
+      "seconds": 0.18806575000007797,
+      "target": 0,
+      "arm": 1,
+      "gap_m": 0.13929439710105396,
+      "rim_height_m": -0.03252890526720428,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000062,
+      "seconds": 0.15648258400005943,
+      "target": 1,
+      "arm": 1,
+      "gap_m": 0.1473242933273621,
+      "rim_height_m": -0.0220854617663597,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000063,
+      "seconds": 0.21349866700006714,
+      "target": 1,
+      "arm": 0,
+      "gap_m": 0.18542158095188296,
+      "rim_height_m": -0.04952919868479613,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000064,
+      "seconds": 0.2621319999998377,
+      "target": 1,
+      "arm": 1,
+      "gap_m": 0.05805510096307333,
+      "rim_height_m": 0.07183020081286745,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000065,
+      "seconds": 0.1971627499999613,
+      "target": 0,
+      "arm": 0,
+      "gap_m": 0.06596477468947418,
+      "rim_height_m": 0.04774289418025879,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000066,
+      "seconds": 0.1907029159999638,
+      "target": 1,
+      "arm": 1,
+      "gap_m": 0.16685384242025425,
+      "rim_height_m": -0.058658032223529874,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000067,
+      "seconds": 0.21441070900004888,
+      "target": 2,
+      "arm": 1,
+      "gap_m": 0.06420322451120286,
+      "rim_height_m": 0.06953731276123648,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000068,
+      "seconds": 0.18856604100005825,
+      "target": 3,
+      "arm": 1,
+      "gap_m": 0.16214161918835943,
+      "rim_height_m": -0.04287762445306906,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000069,
+      "seconds": 0.2694937920000484,
+      "target": 0,
+      "arm": 1,
+      "gap_m": 0.05348295572123543,
+      "rim_height_m": 0.0741923610617049,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000070,
+      "seconds": 0.174545500000022,
+      "target": 2,
+      "arm": 1,
+      "gap_m": 0.05039688905889905,
+      "rim_height_m": 0.08365935367865529,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000071,
+      "seconds": 0.3135720840000431,
+      "target": 1,
+      "arm": 0,
+      "gap_m": 0.1942627927979561,
+      "rim_height_m": -0.03137313980318773,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000072,
+      "seconds": 0.1753772920001211,
+      "target": 1,
+      "arm": 0,
+      "gap_m": 0.09577909136193634,
+      "rim_height_m": 0.050453656518897466,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000073,
+      "seconds": 0.20439191700006631,
+      "target": 3,
+      "arm": 1,
+      "gap_m": 0.05887978935112753,
+      "rim_height_m": 0.06541180231733953,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000074,
+      "seconds": 0.246702667000136,
+      "target": 3,
+      "arm": 0,
+      "gap_m": 0.17652240759464494,
+      "rim_height_m": 0.00799470646992037,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000075,
+      "seconds": 0.1622631249999813,
+      "target": 1,
+      "arm": 1,
+      "gap_m": 0.12736349246877982,
+      "rim_height_m": -0.021132538166994452,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000076,
+      "seconds": 0.25563895799996317,
+      "target": 0,
+      "arm": 1,
+      "gap_m": 0.09693933849713787,
+      "rim_height_m": 0.0599216255918848,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000077,
+      "seconds": 0.18210150000004433,
+      "target": 1,
+      "arm": 0,
+      "gap_m": 0.06611285545386779,
+      "rim_height_m": 0.08117288150461849,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000078,
+      "seconds": 0.20018870800004152,
+      "target": 3,
+      "arm": 1,
+      "gap_m": 0.1324145148539747,
+      "rim_height_m": -0.05746800385370672,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000079,
+      "seconds": 0.2050838750001276,
+      "target": 2,
+      "arm": 1,
+      "gap_m": 0.08130371777843033,
+      "rim_height_m": 0.07505501349620039,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000080,
+      "seconds": 0.16234970799996518,
+      "target": 2,
+      "arm": 0,
+      "gap_m": 0.1925298185448088,
+      "rim_height_m": -0.00855168140231069,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000081,
+      "seconds": 0.15142074999994293,
+      "target": 2,
+      "arm": 0,
+      "gap_m": 0.08028708351574122,
+      "rim_height_m": 0.07729236568168063,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000082,
+      "seconds": 0.20281358300007923,
+      "target": 2,
+      "arm": 0,
+      "gap_m": 0.12174432045308353,
+      "rim_height_m": -0.014024623762965233,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000083,
+      "seconds": 0.16658800000004703,
+      "target": 3,
+      "arm": 0,
+      "gap_m": 0.12955816359421685,
+      "rim_height_m": -0.01479052019254573,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000084,
+      "seconds": 0.3062183750000713,
+      "target": 0,
+      "arm": 1,
+      "gap_m": 0.1273149485251563,
+      "rim_height_m": -0.031175522950394163,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000085,
+      "seconds": 0.16148983299990505,
+      "target": 3,
+      "arm": 0,
+      "gap_m": 0.09416655676613027,
+      "rim_height_m": 0.053428375853264265,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000086,
+      "seconds": 0.1942871669998567,
+      "target": 2,
+      "arm": 0,
+      "gap_m": 0.15825493053141096,
+      "rim_height_m": -0.050209165817111295,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000087,
+      "seconds": 0.16710137499990196,
+      "target": 3,
+      "arm": 1,
+      "gap_m": 0.05097768453539325,
+      "rim_height_m": 0.0848631536139362,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000088,
+      "seconds": 0.2542954160001045,
+      "target": 1,
+      "arm": 1,
+      "gap_m": 0.1686684414856578,
+      "rim_height_m": -0.06104133261854491,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000089,
+      "seconds": 0.1874572500000795,
+      "target": 2,
+      "arm": 0,
+      "gap_m": 0.1871352964928769,
+      "rim_height_m": -0.015733246591451477,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000090,
+      "seconds": 0.23161279200007812,
+      "target": 3,
+      "arm": 0,
+      "gap_m": 0.1471484809657585,
+      "rim_height_m": -0.010617867963284261,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000091,
+      "seconds": 0.19556349999993472,
+      "target": 3,
+      "arm": 0,
+      "gap_m": 0.08554233542316658,
+      "rim_height_m": 0.0799588105683344,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000092,
+      "seconds": 0.1888101669999287,
+      "target": 1,
+      "arm": 0,
+      "gap_m": 0.19512458478678918,
+      "rim_height_m": -0.01906854055135712,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000093,
+      "seconds": 1.1870077500000207,
+      "target": 0,
+      "arm": 1,
+      "gap_m": 0.06458191166057217,
+      "rim_height_m": 0.0692334826579617,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000094,
+      "seconds": 0.18403379100004713,
+      "target": 2,
+      "arm": 1,
+      "gap_m": 0.05834521950016333,
+      "rim_height_m": 0.0832039235271983,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000095,
+      "seconds": 0.2614322080000875,
+      "target": 0,
+      "arm": 1,
+      "gap_m": 0.1442473423151286,
+      "rim_height_m": -0.02891351671134515,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000096,
+      "seconds": 0.3531469580000248,
+      "target": 3,
+      "arm": 1,
+      "gap_m": 0.09087743906993577,
+      "rim_height_m": 0.06521618836076395,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000097,
+      "seconds": 0.34669687499990687,
+      "target": 0,
+      "arm": 0,
+      "gap_m": 0.0625500765807923,
+      "rim_height_m": 0.08070377554645336,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000098,
+      "seconds": 0.19588208300001497,
+      "target": 3,
+      "arm": 1,
+      "gap_m": 0.09589249068481158,
+      "rim_height_m": 0.07364383756792273,
+      "held_after_10_chunks": true,
+      "exact": true
+    },
+    {
+      "seed": 981000099,
+      "seconds": 0.17425166600014563,
+      "target": 1,
+      "arm": 0,
+      "gap_m": 0.17450414653751561,
+      "rim_height_m": -0.04623613500272114,
+      "held_after_10_chunks": true,
+      "exact": true
+    }
+  ]
+}

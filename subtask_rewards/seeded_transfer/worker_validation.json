@@ -1,0 +1,960 @@
+{
+  "worker": {
+    "worker": [
+      {
+        "task": "multi_drawer_search__open",
+        "prompt": "Open the drawer that exposes the potato.",
+        "state_dim": 20,
+        "images": {
+          "top": [
+            480,
+            640,
+            3
+          ],
+          "left": [
+            480,
+            640,
+            3
+          ],
+          "right": [
+            480,
+            640,
+            3
+          ]
+        },
+        "fresh_reward": 0.0,
+        "done": true,
+        "reward": 0.0,
+        "sim_error": null,
+        "actual_seed": 529100,
+        "passed": true
+      },
+      {
+        "task": "multi_drawer_search__extract",
+        "prompt": "Grasp and lift the orange out of the open drawer.",
+        "state_dim": 20,
+        "images": {
+          "top": [
+            480,
+            640,
+            3
+          ],
+          "left": [
+            480,
+            640,
+            3
+          ],
+          "right": [
+            480,
+            640,
+            3
+          ]
+        },
+        "fresh_reward": 0.0,
+        "done": true,
+        "reward": 0.0,
+        "sim_error": null,
+        "actual_seed": 529100,
+        "passed": true
+      },
+      {
+        "task": "multi_drawer_search__place",
+        "prompt": "Put the potato in the collection bin and release it.",
+        "state_dim": 20,
+        "images": {
+          "top": [
+            480,
+            640,
+            3
+          ],
+          "left": [
+            480,
+            640,
+            3
+          ],
+          "right": [
+            480,
+            640,
+            3
+          ]
+        },
+        "fresh_reward": 0.0,
+        "done": true,
+        "reward": 2.471994775987696e-05,
+        "sim_error": null,
+        "actual_seed": 529100,
+        "passed": true
+      },
+      {
+        "task": "put_fruit_on_plate__carry",
+        "prompt": "Carry the lemon over the plate.",
+        "state_dim": 20,
+        "images": {
+          "top": [
+            480,
+            640,
+            3
+          ],
+          "left": [
+            480,
+            640,
+            3
+          ],
+          "right": [
+            480,
+            640,
+            3
+          ]
+        },
+        "fresh_reward": 0.0,
+        "done": true,
+        "reward": 0.0,
+        "sim_error": null,
+        "actual_seed": 529100,
+        "passed": true
+      },
+      {
+        "task": "put_fruit_on_plate__place",
+        "prompt": "Release the lemon onto the plate.",
+        "state_dim": 20,
+        "images": {
+          "top": [
+            480,
+            640,
+            3
+          ],
+          "left": [
+            480,
+            640,
+            3
+          ],
+          "right": [
+            480,
+            640,
+            3
+          ]
+        },
+        "fresh_reward": 0.0,
+        "done": true,
+        "reward": 0.0011756540043279529,
+        "sim_error": null,
+        "actual_seed": 529100,
+        "passed": true
+      },
+      {
+        "task": "count_into_opaque_box__carry",
+        "prompt": "Carry the large red sphere over the box opening. put all red spheres in the box.",
+        "state_dim": 20,
+        "images": {
+          "top": [
+            480,
+            640,
+            3
+          ],
+          "left": [
+            480,
+            640,
+            3
+          ],
+          "right": [
+            480,
+            640,
+            3
+          ]
+        },
+        "fresh_reward": 0.0,
+        "done": true,
+        "reward": 0.0,
+        "sim_error": null,
+        "actual_seed": 529100,
+        "passed": true
+      },
+      {
+        "task": "count_into_opaque_box__place",
+        "prompt": "Release the last large red sphere into the box to complete the count. put all red spheres in the box.",
+        "state_dim": 20,
+        "images": {
+          "top": [
+            480,
+            640,
+            3
+          ],
+          "left": [
+            480,
+            640,
+            3
+          ],
+          "right": [
+            480,
+            640,
+            3
+          ]
+        },
+        "fresh_reward": 0.0,
+        "done": true,
+        "reward": 0.00045802356908097863,
+        "sim_error": null,
+        "actual_seed": 529100,
+        "passed": true
+      },
+      {
+        "task": "sweep_away_paper_scraps_from_table__tool_grasp_dustpan",
+        "prompt": "Take the dustpan by its handle and keep its lip on the table.",
+        "state_dim": 20,
+        "images": {
+          "top": [
+            480,
+            640,
+            3
+          ],
+          "left": [
+            480,
+            640,
+            3
+          ],
+          "right": [
+            480,
+            640,
+            3
+          ]
+        },
+        "fresh_reward": 0.0,
+        "done": true,
+        "reward": 0.20308302342891693,
+        "sim_error": null,
+        "actual_seed": 529100,
+        "passed": true
+      },
+      {
+        "task": "sweep_away_paper_scraps_from_table__tool_grasp_brush",
+        "prompt": "Keep holding the dustpan and lift the brush by its handle with the other hand.",
+        "state_dim": 20,
+        "images": {
+          "top": [
+            480,
+            640,
+            3
+          ],
+          "left": [
+            480,
+            640,
+            3
+          ],
+          "right": [
+            480,
+            640,
+            3
+          ]
+        },
+        "fresh_reward": 0.0,
+        "done": true,
+        "reward": 0.3006899952888489,
+        "sim_error": null,
+        "actual_seed": 529100,
+        "passed": true
+      },
+      {
+        "task": "sweep_away_paper_scraps_from_table__tool_place_dustpan",
+        "prompt": "Hold both tools and put the dustpan lip in front of the paper scraps.",
+        "state_dim": 20,
+        "images": {
+          "top": [
+            480,
+            640,
+            3
+          ],
+          "left": [
+            480,
+            640,
+            3
+          ],
+          "right": [
+            480,
+            640,
+            3
+          ]
+        },
+        "fresh_reward": 0.0,
+        "done": true,
+        "reward": 0.3671351969242096,
+        "sim_error": null,
+        "actual_seed": 529100,
+        "passed": true
+      },
+      {
+        "task": "sweep_away_paper_scraps_from_table__tool_sweep",
+        "prompt": "Use the brush to sweep every remaining scrap into the held dustpan.",
+        "state_dim": 20,
+        "images": {
+          "top": [
+            480,
+            640,
+            3
+          ],
+          "left": [
+            480,
+            640,
+            3
+          ],
+          "right": [
+            480,
+            640,
+            3
+          ]
+        },
+        "fresh_reward": 0.0,
+        "done": true,
+        "reward": 0.0,
+        "sim_error": null,
+        "actual_seed": 629100,
+        "passed": true
+      },
+      {
+        "task": "sweep_away_paper_scraps_from_table__tool_carry",
+        "prompt": "Carry the loaded dustpan above the bin without spilling any paper scraps.",
+        "state_dim": 20,
+        "images": {
+          "top": [
+            480,
+            640,
+            3
+          ],
+          "left": [
+            480,
+            640,
+            3
+          ],
+          "right": [
+            480,
+            640,
+            3
+          ]
+        },
+        "fresh_reward": 0.0,
+        "done": true,
+        "reward": 0.3478271961212158,
+        "sim_error": null,
+        "actual_seed": 529100,
+        "passed": true
+      },
+      {
+        "task": "sweep_away_paper_scraps_from_table__tool_dump",
+        "prompt": "Tip the held dustpan and let all paper scraps settle inside the bin.",
+        "state_dim": 20,
+        "images": {
+          "top": [
+            480,
+            640,
+            3
+          ],
+          "left": [
+            480,
+            640,
+            3
+          ],
+          "right": [
+            480,
+            640,
+            3
+          ]
+        },
+        "fresh_reward": 0.0,
+        "done": true,
+        "reward": 0.0,
+        "sim_error": null,
+        "actual_seed": 529100,
+        "passed": true
+      },
+      {
+        "task": "pouring__pour",
+        "prompt": "Tilt the held mug and pour the beads into the receiving cup. Keep the beads inside.",
+        "state_dim": 20,
+        "images": {
+          "top": [
+            480,
+            640,
+            3
+          ],
+          "left": [
+            480,
+            640,
+            3
+          ],
+          "right": [
+            480,
+            640,
+            3
+          ]
+        },
+        "fresh_reward": 0.0,
+        "done": true,
+        "reward": 0.0,
+        "sim_error": null,
+        "actual_seed": 529100,
+        "passed": true
+      },
+      {
+        "task": "throw_plastic_bottles_in_bin__throw",
+        "prompt": "Throw the held bottle from outside the bin opening so it lands and stays inside.",
+        "state_dim": 20,
+        "images": {
+          "top": [
+            480,
+            640,
+            3
+          ],
+          "left": [
+            480,
+            640,
+            3
+          ],
+          "right": [
+            480,
+            640,
+            3
+          ]
+        },
+        "fresh_reward": 0.0,
+        "done": true,
+        "reward": 0.0,
+        "sim_error": null,
+        "actual_seed": 529100,
+        "passed": true
+      }
+    ],
+    "resume": [
+      {
+        "task": "multi_drawer_search__open",
+        "seed": 529100,
+        "steps": 8,
+        "qpos_error": 0.0,
+        "qvel_error": 0.0,
+        "same_rewards_and_prompt": true,
+        "passed": true
+      },
+      {
+        "task": "multi_drawer_search__extract",
+        "seed": 529100,
+        "steps": 8,
+        "qpos_error": 0.0,
+        "qvel_error": 0.0,
+        "same_rewards_and_prompt": true,
+        "passed": true
+      },
+      {
+        "task": "multi_drawer_search__place",
+        "seed": 529100,
+        "steps": 8,
+        "qpos_error": 0.0,
+        "qvel_error": 0.0,
+        "same_rewards_and_prompt": true,
+        "passed": true
+      },
+      {
+        "task": "put_fruit_on_plate__carry",
+        "seed": 529100,
+        "steps": 8,
+        "qpos_error": 0.0,
+        "qvel_error": 0.0,
+        "same_rewards_and_prompt": true,
+        "passed": true
+      },
+      {
+        "task": "put_fruit_on_plate__place",
+        "seed": 529100,
+        "steps": 8,
+        "qpos_error": 0.0,
+        "qvel_error": 0.0,
+        "same_rewards_and_prompt": true,
+        "passed": true
+      },
+      {
+        "task": "count_into_opaque_box__carry",
+        "seed": 529100,
+        "steps": 8,
+        "qpos_error": 0.0,
+        "qvel_error": 0.0,
+        "same_rewards_and_prompt": true,
+        "passed": true
+      },
+      {
+        "task": "count_into_opaque_box__place",
+        "seed": 529100,
+        "steps": 8,
+        "qpos_error": 0.0,
+        "qvel_error": 0.0,
+        "same_rewards_and_prompt": true,
+        "passed": true
+      },
+      {
+        "task": "sweep_away_paper_scraps_from_table__tool_grasp_dustpan",
+        "seed": 529100,
+        "steps": 8,
+        "qpos_error": 0.0,
+        "qvel_error": 0.0,
+        "same_rewards_and_prompt": true,
+        "passed": true
+      },
+      {
+        "task": "sweep_away_paper_scraps_from_table__tool_grasp_brush",
+        "seed": 529100,
+        "steps": 8,
+        "qpos_error": 0.0,
+        "qvel_error": 0.0,
+        "same_rewards_and_prompt": true,
+        "passed": true
+      },
+      {
+        "task": "sweep_away_paper_scraps_from_table__tool_place_dustpan",
+        "seed": 529100,
+        "steps": 8,
+        "qpos_error": 0.0,
+        "qvel_error": 0.0,
+        "same_rewards_and_prompt": true,
+        "passed": true
+      },
+      {
+        "task": "sweep_away_paper_scraps_from_table__tool_sweep",
+        "seed": 629100,
+        "steps": 8,
+        "qpos_error": 0.0,
+        "qvel_error": 0.0,
+        "same_rewards_and_prompt": true,
+        "passed": true
+      },
+      {
+        "task": "sweep_away_paper_scraps_from_table__tool_carry",
+        "seed": 529100,
+        "steps": 8,
+        "qpos_error": 0.0,
+        "qvel_error": 0.0,
+        "same_rewards_and_prompt": true,
+        "passed": true
+      },
+      {
+        "task": "sweep_away_paper_scraps_from_table__tool_dump",
+        "seed": 529100,
+        "steps": 8,
+        "qpos_error": 0.0,
+        "qvel_error": 0.0,
+        "same_rewards_and_prompt": true,
+        "passed": true
+      },
+      {
+        "task": "pouring__pour",
+        "seed": 529100,
+        "steps": 8,
+        "qpos_error": 0.0,
+        "qvel_error": 0.0,
+        "same_rewards_and_prompt": true,
+        "passed": true
+      },
+      {
+        "task": "throw_plastic_bottles_in_bin__throw",
+        "seed": 529100,
+        "steps": 8,
+        "qpos_error": 0.0,
+        "qvel_error": 0.0,
+        "same_rewards_and_prompt": true,
+        "passed": true
+      }
+    ]
+  },
+  "legacy-worker": {
+    "worker": [
+      {
+        "task": "put_fruit_on_plate__pick",
+        "prompt": "Move the right arm to the lemon on the right side of the table and grasp it, then lift it off the table.",
+        "state_dim": 20,
+        "images": {
+          "top": [
+            480,
+            640,
+            3
+          ],
+          "left": [
+            480,
+            640,
+            3
+          ],
+          "right": [
+            480,
+            640,
+            3
+          ]
+        },
+        "fresh_reward": 0.0,
+        "done": true,
+        "reward": 0.0,
+        "verified_success": false,
+        "sim_error": null,
+        "actual_seed": 529100,
+        "passed": true
+      },
+      {
+        "task": "count_into_opaque_box__pick",
+        "prompt": "Move the right arm to the large yellow cylinder on the right side of the table and grasp it, then lift it off the table.",
+        "state_dim": 20,
+        "images": {
+          "top": [
+            480,
+            640,
+            3
+          ],
+          "left": [
+            480,
+            640,
+            3
+          ],
+          "right": [
+            480,
+            640,
+            3
+          ]
+        },
+        "fresh_reward": 0.0,
+        "done": true,
+        "reward": 0.0,
+        "verified_success": false,
+        "sim_error": null,
+        "actual_seed": 529100,
+        "passed": true
+      }
+    ],
+    "resume": [
+      {
+        "task": "put_fruit_on_plate__pick",
+        "seed": 529100,
+        "steps": 8,
+        "qpos_error": 0.0,
+        "qvel_error": 0.0,
+        "same_rewards_and_prompt": true,
+        "passed": true
+      },
+      {
+        "task": "count_into_opaque_box__pick",
+        "seed": 529100,
+        "steps": 8,
+        "qpos_error": 0.0,
+        "qvel_error": 0.0,
+        "same_rewards_and_prompt": true,
+        "passed": true
+      }
+    ]
+  },
+  "worker-placement": {
+    "worker": [
+      {
+        "task": "put_fruit_on_plate__place",
+        "prompt": "Release the apple onto the plate.",
+        "state_dim": 20,
+        "images": {
+          "top": [
+            480,
+            640,
+            3
+          ],
+          "left": [
+            480,
+            640,
+            3
+          ],
+          "right": [
+            480,
+            640,
+            3
+          ]
+        },
+        "fresh_reward": 0.0,
+        "done": true,
+        "reward": 1.0,
+        "verified_success": true,
+        "sim_error": null,
+        "actual_seed": 521000,
+        "passed": true
+      }
+    ]
+  },
+  "legacy_pick_20_fresh_and_idle": [
+    {
+      "task": "put_fruit_on_plate__pick",
+      "seed": 37,
+      "same": true,
+      "reset_success": false,
+      "idle_success": false
+    },
+    {
+      "task": "put_fruit_on_plate__pick",
+      "seed": 38,
+      "same": true,
+      "reset_success": false,
+      "idle_success": false
+    },
+    {
+      "task": "put_fruit_on_plate__pick",
+      "seed": 39,
+      "same": true,
+      "reset_success": false,
+      "idle_success": false
+    },
+    {
+      "task": "put_fruit_on_plate__pick",
+      "seed": 40,
+      "same": true,
+      "reset_success": false,
+      "idle_success": false
+    },
+    {
+      "task": "put_fruit_on_plate__pick",
+      "seed": 41,
+      "same": true,
+      "reset_success": false,
+      "idle_success": false
+    },
+    {
+      "task": "put_fruit_on_plate__pick",
+      "seed": 42,
+      "same": true,
+      "reset_success": false,
+      "idle_success": false
+    },
+    {
+      "task": "put_fruit_on_plate__pick",
+      "seed": 43,
+      "same": true,
+      "reset_success": false,
+      "idle_success": false
+    },
+    {
+      "task": "put_fruit_on_plate__pick",
+      "seed": 44,
+      "same": true,
+      "reset_success": false,
+      "idle_success": false
+    },
+    {
+      "task": "put_fruit_on_plate__pick",
+      "seed": 45,
+      "same": true,
+      "reset_success": false,
+      "idle_success": false
+    },
+    {
+      "task": "put_fruit_on_plate__pick",
+      "seed": 46,
+      "same": true,
+      "reset_success": false,
+      "idle_success": false
+    },
+    {
+      "task": "put_fruit_on_plate__pick",
+      "seed": 47,
+      "same": true,
+      "reset_success": false,
+      "idle_success": false
+    },
+    {
+      "task": "put_fruit_on_plate__pick",
+      "seed": 48,
+      "same": true,
+      "reset_success": false,
+      "idle_success": false
+    },
+    {
+      "task": "put_fruit_on_plate__pick",
+      "seed": 49,
+      "same": true,
+      "reset_success": false,
+      "idle_success": false
+    },
+    {
+      "task": "put_fruit_on_plate__pick",
+      "seed": 50,
+      "same": true,
+      "reset_success": false,
+      "idle_success": false
+    },
+    {
+      "task": "put_fruit_on_plate__pick",
+      "seed": 51,
+      "same": true,
+      "reset_success": false,
+      "idle_success": false
+    },
+    {
+      "task": "put_fruit_on_plate__pick",
+      "seed": 52,
+      "same": true,
+      "reset_success": false,
+      "idle_success": false
+    },
+    {
+      "task": "put_fruit_on_plate__pick",
+      "seed": 53,
+      "same": true,
+      "reset_success": false,
+      "idle_success": false
+    },
+    {
+      "task": "put_fruit_on_plate__pick",
+      "seed": 54,
+      "same": true,
+      "reset_success": false,
+      "idle_success": false
+    },
+    {
+      "task": "put_fruit_on_plate__pick",
+      "seed": 55,
+      "same": true,
+      "reset_success": false,
+      "idle_success": false
+    },
+    {
+      "task": "put_fruit_on_plate__pick",
+      "seed": 56,
+      "same": true,
+      "reset_success": false,
+      "idle_success": false
+    },
+    {
+      "task": "count_into_opaque_box__pick",
+      "seed": 37,
+      "same": true,
+      "reset_success": false,
+      "idle_success": false
+    },
+    {
+      "task": "count_into_opaque_box__pick",
+      "seed": 38,
+      "same": true,
+      "reset_success": false,
+      "idle_success": false
+    },
+    {
+      "task": "count_into_opaque_box__pick",
+      "seed": 39,
+      "same": true,
+      "reset_success": false,
+      "idle_success": false
+    },
+    {
+      "task": "count_into_opaque_box__pick",
+      "seed": 40,
+      "same": true,
+      "reset_success": false,
+      "idle_success": false
+    },
+    {
+      "task": "count_into_opaque_box__pick",
+      "seed": 41,
+      "same": true,
+      "reset_success": false,
+      "idle_success": false
+    },
+    {
+      "task": "count_into_opaque_box__pick",
+      "seed": 42,
+      "same": true,
+      "reset_success": false,
+      "idle_success": false
+    },
+    {
+      "task": "count_into_opaque_box__pick",
+      "seed": 43,
+      "same": true,
+      "reset_success": false,
+      "idle_success": false
+    },
+    {
+      "task": "count_into_opaque_box__pick",
+      "seed": 44,
+      "same": true,
+      "reset_success": false,
+      "idle_success": false
+    },
+    {
+      "task": "count_into_opaque_box__pick",
+      "seed": 45,
+      "same": true,
+      "reset_success": false,
+      "idle_success": false
+    },
+    {
+      "task": "count_into_opaque_box__pick",
+      "seed": 46,
+      "same": true,
+      "reset_success": false,
+      "idle_success": false
+    },
+    {
+      "task": "count_into_opaque_box__pick",
+      "seed": 47,
+      "same": true,
+      "reset_success": false,
+      "idle_success": false
+    },
+    {
+      "task": "count_into_opaque_box__pick",
+      "seed": 48,
+      "same": true,
+      "reset_success": false,
+      "idle_success": false
+    },
+    {
+      "task": "count_into_opaque_box__pick",
+      "seed": 49,
+      "same": true,
+      "reset_success": false,
+      "idle_success": false
+    },
+    {
+      "task": "count_into_opaque_box__pick",
+      "seed": 50,
+      "same": true,
+      "reset_success": false,
+      "idle_success": false
+    },
+    {
+      "task": "count_into_opaque_box__pick",
+      "seed": 51,
+      "same": true,
+      "reset_success": false,
+      "idle_success": false
+    },
+    {
+      "task": "count_into_opaque_box__pick",
+      "seed": 52,
+      "same": true,
+      "reset_success": false,
+      "idle_success": false
+    },
+    {
+      "task": "count_into_opaque_box__pick",
+      "seed": 53,
+      "same": true,
+      "reset_success": false,
+      "idle_success": false
+    },
+    {
+      "task": "count_into_opaque_box__pick",
+      "seed": 54,
+      "same": true,
+      "reset_success": false,
+      "idle_success": false
+    },
+    {
+      "task": "count_into_opaque_box__pick",
+      "seed": 55,
+      "same": true,
+      "reset_success": false,
+      "idle_success": false
+    },
+    {
+      "task": "count_into_opaque_box__pick",
+      "seed": 56,
+      "same": true,
+      "reset_success": false,
+      "idle_success": false
+    }
+  ]
+}

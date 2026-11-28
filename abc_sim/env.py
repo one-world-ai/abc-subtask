@@ -317,8 +317,19 @@ class MuJoCoYAMEnv(gym.Env):
         options: Optional[dict[str, Any]] = None,
         randomize: bool = True,
     ):
+        """Start a fresh episode, generating a legal stage when the task provides a seeded builder."""
+        if getattr(self._task_evaluator, "SEEDED_RESET", False):
+            if not randomize or (options and options.get("randomization") is not None):
+                raise ValueError("seeded stage resets accept a seed without randomization overrides")
+            if seed is None:
+                seed = int(self.np_random.integers(2**31))
+            return self.reset_to_stage(seed)
+        return self.reset_base(seed, options=options, randomize=randomize)
+
+    def reset_base(self, seed=None, *, options=None, randomize=True):
+        """Initialize the task scene before constructing a stage or restoring a trajectory."""
         super().reset(seed=seed)
-        if self.home_arms_on_reset:
+        if self.home_arms_on_reset or getattr(self._task_evaluator, "SEEDED_RESET", False):
             self.forget_arm_state()
         reset_arm_state = self._get_reset_arm_state()
         mujoco.mj_resetData(self.model, self.data)
@@ -395,7 +406,7 @@ class MuJoCoYAMEnv(gym.Env):
         # Rebuild the scene exactly as a fresh episode would: reset() otherwise carries the previous arm pose over,
         # and the randomizer can place objects differently around it.
         self.forget_arm_state()
-        _, info = self.reset(seed=seed, randomize=True)
+        _, info = self.reset_base(seed)
         self.evaluate_task()
         state = np.asarray(state, dtype=np.float64)
         expected = mujoco.mj_stateSize(self.model, state_spec)
@@ -434,9 +445,12 @@ class MuJoCoYAMEnv(gym.Env):
         """
         ev = self._require_subtask()
         if start is None:
+            if getattr(ev, "SEEDED_RESET", False) and rng is not None:
+                raise ValueError("the seed defines all random choices for this stage")
             start, log = ev.build_start(self, seed, rng=rng)
             if start is None:
-                raise RuntimeError(f"could not build a {ev.stage_name} start for seed {seed}: {log[-3:]}")
+                from abc_sim.randomization.core import RandomizationSamplingError
+                raise RandomizationSamplingError(f"could not build a {ev.stage_name} start for seed {seed}: {log[-3:]}")
         obs, info = self.reset_to_snapshot(int(start["seed"]), np.asarray(start["state"], dtype=np.float64))
         ev = self._require_subtask()  # reset() rebuilds the evaluator when the scene swaps models (object count)
         key = "target" if "target" in start else ev.TARGET_KEY
@@ -460,11 +474,11 @@ class MuJoCoYAMEnv(gym.Env):
         from abc_sim.task_eval.subtasks import stage_spec
 
         old = self._require_subtask()
-        state = old.episode_state()
-        label = old.LABELS[int(state["labels"][state["target"]])]
         stage = stage or old.next_stage()
         if stage is None:
-            raise RuntimeError(f"no later {old.TASK} stage to continue in: the target is at {label!r}")
+            raise RuntimeError(f"no later {old.TASK} stage to continue in from {old.stage_name!r}")
+        state = old.episode_state()
+        label = old.LABELS[int(state["labels"][state["target"]])]
         if stage != label:  # the new evaluator would latch "back to ..." or succeed on its first step
             raise ValueError(f"the target is at {label!r}, not {stage!r}: a stage can only continue where it is")
         spec = stage_spec(old.TASK, stage)
@@ -560,7 +574,8 @@ class MuJoCoYAMEnv(gym.Env):
 
     def _episode_status(self, info: dict[str, Any]) -> tuple[bool, bool]:
         task_success = bool(info.get("task_success", False))
-        terminated = bool(self.terminate_on_success and task_success)
+        stage_done = getattr(self._task_evaluator, "SEEDED_RESET", False) and info.get("task_eval", {}).get("terminal", False)
+        terminated = bool(stage_done or (self.terminate_on_success and task_success))
         time_limit_reached = (
             self.max_episode_steps is not None
             and self.cur_step >= self.max_episode_steps
@@ -634,6 +649,7 @@ class MuJoCoYAMEnv(gym.Env):
         num_steps = self._control_decimation if steps is None else steps
         if num_steps < 0:
             raise ValueError(f"steps must be non-negative, got {num_steps}")
+        check = getattr(self._task_evaluator, "check_physics_step", None)
         for _ in range(num_steps):
             if self._task_runtime is not None:
                 self._task_runtime.before_step(self.model, self.data)
@@ -641,6 +657,8 @@ class MuJoCoYAMEnv(gym.Env):
                 self._sim_guard.step(self.model, self.data)
             else:
                 mujoco.mj_step(self.model, self.data)
+            if check is not None:
+                check(self.data)
             if self._task_runtime is not None:
                 after_step = getattr(self._task_runtime, "after_step", None)
                 if after_step is not None:
@@ -653,7 +671,7 @@ class MuJoCoYAMEnv(gym.Env):
         if self._task_runtime is None:
             return
         observation_prompt = getattr(self._task_runtime, "observation_prompt", None)
-        if observation_prompt is not None:
+        if observation_prompt is not None and not getattr(self._task_evaluator, "SEEDED_RESET", False):
             self.prompt = str(observation_prompt())
 
     def project_state_from_qpos(self, qpos: np.ndarray) -> np.ndarray:

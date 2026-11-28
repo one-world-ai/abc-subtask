@@ -1,7 +1,7 @@
 # sweep_away_paper_scraps_from_table — subtask rewards ledger
 
-short name: `sweep` · template: A per scrap (chain H, approved); tool chain E deferred · seeds: SEED_BASE = 970_000_000 (starts on 970_000_000 + i, i < 100) · baseline: exp12 canon 14B 10/60 recorded → **7/60 re-scored** (mean final 0.381 → 0.304)
-status: chain H DONE — reach/pick/carry/drop all PASSED (CPU single-world, progress reward, 32-action chunks); tool chain (brush + dustpan) deferred, not built
+short name: `sweep` · template: A per scrap (chain H, approved); tool chain E tracked separately · seeds: SEED_BASE = 970_000_000 (starts on 970_000_000 + i, i < 100) · baseline: exp12 canon 14B 10/60 recorded → **7/60 re-scored** (mean final 0.381 → 0.304)
+status: chain H DONE — reach/pick/carry/drop all PASSED (CPU single-world, progress reward, 32-action chunks); the additional six brush-and-dustpan stages have a [separate validation ledger](tool_validation.md)
 
 ## Phases
 | phase | gate | result | numbers | evidence | date |
@@ -69,7 +69,7 @@ status: chain H DONE — reach/pick/carry/drop all PASSED (CPU single-world, pro
 | pick | PASSED | |
 | carry | PASSED | |
 | drop | PASSED | |
-| tool chain (grasp_dustpan … dump) | DEFERRED by the user (G1) | not built |
+| tool chain (`tool_grasp_dustpan` … `tool_dump`) | approved 2026-11-23 | [per-stage numbers](tool_validation.md) |
 
 ## Decisions (made with or for the user)
 - Scorer: tapered wall + 45° upright rule (to confirm with decision 7 in `stage_table.md`).
@@ -77,10 +77,10 @@ status: chain H DONE — reach/pick/carry/drop all PASSED (CPU single-world, pro
   scrap (target = nearest unbinned *active* scrap to a gripper), exactly the approved bottles table: drop from above
   the opening allowed, the scrap must settle inside the fixed tapered-bin scorer; bin moved (> 5 cm or > 20°) /
   tipped, scrap off the table or on the floor, knocking a binned scrap out are failures. Reuse bottles code paths.
-  The tool chain (brush + dustpan) is **deferred — not built**.
+  The 2026-11-14 decision deferred the tool chain. The later approval and measured outcomes are in [tool_validation.md](tool_validation.md).
 - Other decisions, table defaults as they apply to chain H: 6 scraps on the floor = −1 (every stage); 7 stages fail
   at > 5 cm / > 20° bin disturbance, the scorer keeps its 45° upright rule. Decisions 2–5 and 8–10 concern only the
-  tool chain and stay open.
+  tool chain. See the later tool-stage ledger.
 
 ## Judgement calls made for review (not settled by the approved table; conservative option taken)
 - **Gripper distance from the pinch zone, not the grasp site.** On this YAM gripper the finger pads close 4.4 cm from
