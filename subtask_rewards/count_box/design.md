@@ -15,6 +15,6 @@ The user approved the final-count rule. A direct release from the place start is
 
 ## Reward
 
-Both stages return +1 for success and −1 for terminal failure. A nonterminal observation measures the 3-D distance from the held object to the opening. Its value is `clip(1 − distance / 0.5 m, 0, 1)`. Progress is 0.49 times the change in that value since reset, clipped to ±0.49. `chunk_reward()` returns newly accrued progress. A 10 cm reduction away from the clipping limits therefore yields 0.098 in total. The full-task scorer measures contents only. The place scorer also requires intentional release, contact-free separation from the robot, physical support and low object speed.
+Both stages return +1 on success, −1 on terminal failure and exactly 0 on every nonterminal action or chunk. Distance to the opening is available for diagnostics. The full-task scorer measures contents only. The place scorer also requires intentional release, contact-free separation from the robot, physical support and low object speed.
 
 The upstream 185k pick keeps its original success condition: an eligible named object, the requested gripper's two pads, lift by at least 3 cm and a sustained hold for 0.5 s. The official patched worker loads that scorer independently of these two new registrations.

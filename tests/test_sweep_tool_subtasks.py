@@ -101,15 +101,18 @@ def test_stationary_pan_cannot_earn_place_when_scrap_rolls_near_lip():
         env.reset(seed=974201008)
         control = env.data.ctrl[env._ctrl_indices].astype(np.float32)
         control[[6, 13]] /= .0475
-        for _ in range(320):
+        for _ in range(319):
             env.step(control, render_obs=False)
-        assert not env.subtask.success
-        assert not env.subtask.chunk_reward()[1]
+        assert env.subtask.chunk_reward() == (0.0, False)
+        env.step(control, render_obs=False)
+        assert env.subtask.failure == "timeout"
+        assert env.subtask.chunk_reward() == (-1.0, True)
     finally:
         env.close()
 
 
-def test_chunk_shaping_adds_to_the_same_return_for_one_or_eight_updates():
+def test_tool_progress_is_diagnostic_only():
+    """Partial movement earns zero for coarse and fine chunk sampling."""
     env = env_for("tool_grasp_dustpan")
     try:
         env.reset(seed=0)
@@ -125,6 +128,10 @@ def test_chunk_shaping_adds_to_the_same_return_for_one_or_eight_updates():
             reward, done = ev.chunk_reward()
             assert not done
             total += reward
-        assert abs(total - direct) < 1e-6
+        assert total == direct == 0.0
+        ev._success = True
+        verdict = ev.evaluate_model_data(env.model, env.data)
+        assert verdict.scalar_success() and verdict.metrics["ever_success"]
+        assert verdict.reward[0] == 1.0
     finally:
         env.close()

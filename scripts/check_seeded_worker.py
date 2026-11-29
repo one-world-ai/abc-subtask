@@ -49,7 +49,7 @@ def check(task, abc_repo, learner, evaluation, first_seed, log, open_grippers=Fa
                 SIM_EVAL_HOME=str(evaluation / "sim_eval"),
                 OWRL_START_MIX="",
                 OWRL_REWARD="sparse",
-                OWRL_SCORE="progress",
+                OWRL_SCORE="success",
                 OWRL_SUCCESS="verified",
                 OWRL_CURRIC_P="0",
                 OWRL_POOL="",
@@ -117,6 +117,7 @@ def check(task, abc_repo, learner, evaluation, first_seed, log, open_grippers=Fa
                     and cameras
                     == dict.fromkeys(("top", "left", "right"), [480, 640, 3])
                     and done["done"]
+                    and done["reward"] == float(bool(done["info"].get("success_verified")))
                     and (
                         not open_grippers
                         or (

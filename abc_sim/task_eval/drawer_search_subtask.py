@@ -34,6 +34,11 @@ class DrawerSearchSubtask(SeededTransfer):
         "place": "Put the named object in the collection bin and release it.",
     }
 
+    @property
+    def budget_seconds(self):
+        """Allow time to search multiple drawers before the target is exposed."""
+        return 32.0 if self.stage_name == "open" else super().budget_seconds
+
     def configure_from_randomization(self, model, randomization):
         """Use the parent task’s active target, source drawer and bin for this scene."""
         self.model, self.meta = model, randomization.metadata

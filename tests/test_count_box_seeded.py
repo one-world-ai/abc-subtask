@@ -98,7 +98,8 @@ def test_carry_advances_only_when_the_held_object_is_the_last_one(seed, count, f
         env.close()
 
 
-def test_nonterminal_progress_is_independent_of_chunk_boundaries():
+def test_movement_pays_zero_at_every_chunk_boundary():
+    """Moving a held object cannot earn a nonterminal reward."""
     from abc_sim.task_eval.bottles_starts import idle_action
 
     env = abc_sim.make_env(task="count_into_opaque_box__carry", render_cameras=False)
@@ -110,13 +111,14 @@ def test_nonterminal_progress_is_independent_of_chunk_boundaries():
             action[7 * info["arm"]] += .05
             total = 0.
             for i in range(32):
-                env.step(action, render_obs=False)
+                _, step_reward, _, _, _ = env.step(action, render_obs=False)
+                assert step_reward == 0
                 if (i+1) % interval == 0:
                     reward, done = env.subtask.chunk_reward()
-                    assert not done
+                    assert (reward, done) == (0.0, False)
                     total += reward
             totals.append(total)
-        assert abs(totals[0]) > .0001
-        assert totals[0] == pytest.approx(totals[1], abs=1e-6)
+        assert abs(env.subtask.last["progress"]) > .0001
+        assert totals == [0.0, 0.0]
     finally:
         env.close()

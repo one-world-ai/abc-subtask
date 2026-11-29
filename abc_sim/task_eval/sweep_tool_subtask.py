@@ -12,6 +12,8 @@ class SweepToolEvaluator(SubtaskEvaluator):
     STAGE_PROMPTS = PROMPTS
     TARGET_KEY = "group"
     SEEDED_RESET = True
+    TERMINAL_ONLY = True
+    BUDGET_SECONDS = 10.88  # 320 ABC control steps at 0.034 s
     _active_joints = None
 
     def make_config(self):

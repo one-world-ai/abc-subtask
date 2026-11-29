@@ -105,3 +105,18 @@ def test_settled_item_supported_by_previous_deliveries_completes_place():
         solve(env, info["arm"])
         assert ev.success and ev.supported_in_bin(env.data)
         assert not ev.touching(env.data, lambda geom: geom == ev.floor)
+
+
+def test_drawer_open_can_continue_after_16_seconds_and_times_out_at_32():
+    """Check the deadline through the time seen by the stage evaluator."""
+    with abc_sim.make_env(task="multi_drawer_search__open", render_cameras=False) as env:
+        env.reset(seed=1974208000)
+        ev = env.subtask
+        for elapsed in (16.0, 31.99):
+            env.data.time = ev.started + elapsed
+            ev.evaluate_model_data(env.model, env.data)
+            assert ev.chunk_reward() == (0.0, False)
+        env.data.time = ev.started + 32.001
+        ev.evaluate_model_data(env.model, env.data)
+        assert ev.failure == "timeout"
+        assert ev.chunk_reward() == (-1.0, True)

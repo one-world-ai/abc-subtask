@@ -82,7 +82,7 @@ class SeededTransfer(SubtaskEvaluator):
         self.target = None
         self._failed, self._success, self._last = "", False, {}
         self._since = self._time = None
-        self._phi = self._paid = 0.0
+        self._phi = 0.0
 
     def begin(self, model, data, target, rest_height, labels=None):
         """Initialize the reward baseline only after the physical preconditions pass."""
@@ -192,18 +192,16 @@ class SeededTransfer(SubtaskEvaluator):
             ever_success=self._success,
             progress=self._phi,
         )
-        # The worker reads cumulative progress. The standalone RL loop calls chunk_reward for the delta.
-        score = -1 if self._failed else 1 if self._success else self._phi
+        score, _ = self.chunk_reward()
         return TaskEvalResult(
             np.array([score]), np.array([self._success]), self._last.copy()
         )
 
     def chunk_reward(self):
-        """Return terminal +/-1 or the increment in progress since the last chunk."""
-        delta, self._paid = self._phi - self._paid, self._phi
+        """Pay only for a terminal stage outcome; progress remains available in metrics."""
         if self._failed or self._success:
             return (-1.0 if self._failed else 1.0), True
-        return float(delta), False
+        return 0.0, False
 
     def next_stage(self):
         """Continue a successful stage where this target physically finished."""

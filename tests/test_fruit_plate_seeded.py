@@ -16,7 +16,7 @@ from subtask_rewards.seeded_transfer.audit import signature
 
 @pytest.mark.parametrize("stage", ("carry", "place"))
 def test_interleaved_fresh_worlds_and_chunk_boundaries(stage):
-    """Each seed recreates the same world and the same net shaping under two readout schedules."""
+    """Each seed recreates the same world and zero intermediate rewards under two readout schedules."""
     with abc_sim.make_env(task="put_fruit_on_plate__" + stage, render_cameras=False) as env:
         _, first = env.reset(seed=412050)
         world = signature(env, first)
@@ -32,7 +32,7 @@ def test_interleaved_fresh_worlds_and_chunk_boundaries(stage):
                 env.step(action, render_obs=False)
                 if (i + 1) % interval == 0:
                     reward, terminal = env.subtask.chunk_reward()
-                    assert not terminal
+                    assert (reward, terminal) == (0.0, False)
                     total += reward
             totals.append(total)
         assert np.allclose(totals[0], totals[1], atol=1e-6, rtol=0)
