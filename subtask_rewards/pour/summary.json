@@ -1,0 +1,164 @@
+{
+  "environment": "pouring__pour",
+  "runtime": {
+    "mujoco": "3.8.1 CPU arm64",
+    "numpy": "2.4.6",
+    "simulator_base": "40cafe8d7365f97a70294e99ccaf2c186e20730a",
+    "skill_revision": "f08df91179b05ea9829b9ea3c663d9dc826f55da",
+    "asset_manifest_sha256": "54138e2ffc6d72fad0a14fde292385c9c4c0cf62fd5933fd24421fbdda7910db",
+    "worker_revision": "6a39cebb2c2ca026dbe36888c3ca18da6deb66fd",
+    "sim_eval_revision": "c4a18f49ec2161532b059a2909e911a570b0e275"
+  },
+  "seeds": {
+    "recommended_training": [
+      0,
+      399999
+    ],
+    "stock_audit": [
+      649900,
+      649919
+    ],
+    "development": [
+      650000,
+      650099
+    ],
+    "scripted": [
+      650200,
+      650219
+    ],
+    "policy_reserved": [
+      650400,
+      650402
+    ],
+    "reset_audit": [
+      651000,
+      651099
+    ],
+    "worker_smoke": 529100
+  },
+  "stock_audit": {
+    "fresh": 0,
+    "idle": 0,
+    "settled_in_receiver": 20,
+    "falling_centers_inside": 20,
+    "overturned_receiver": 0
+  },
+  "reset": {
+    "n": 100,
+    "valid": 100,
+    "rejected": {},
+    "initial_zero": 100,
+    "same_seed_after_episode": 100,
+    "same_seed_independent": 100,
+    "held_after_320_steps": 100,
+    "unique_state_digests": 100,
+    "arm_counts": {
+      "right": 27,
+      "left": 73
+    },
+    "sampled_mode_counts": {
+      "near_goal": 59,
+      "held": 41
+    },
+    "mug_xyz_bounds_m": [
+      [
+        0.36763969371315197,
+        0.7553144415328967
+      ],
+      [
+        -0.1673811015951432,
+        0.28802843099475756
+      ],
+      [
+        0.8586438330835062,
+        0.9580461136741691
+      ]
+    ],
+    "mug_receiver_xy_distance_bounds_m": [
+      0.040773151831274584,
+      0.5239487986390151
+    ],
+    "median_seconds": 2.0140150419999827,
+    "maximum_seconds": 3.9599569580000207
+  },
+  "scripted": {
+    "solver": {
+      "success": 20,
+      "planned": 20,
+      "n": 20,
+      "mean_return": 1.0
+    },
+    "idle": {
+      "success": 0,
+      "planned": 20,
+      "n": 20,
+      "mean_return": -1.0
+    },
+    "open": {
+      "success": 0,
+      "planned": 20,
+      "n": 20,
+      "mean_return": -1.0
+    },
+    "sweep": {
+      "success": 0,
+      "planned": 20,
+      "n": 20,
+      "mean_return": -1.0
+    }
+  },
+  "old_new_regression": [
+    {
+      "episode": "episode_019e4b36-a9aa-799b-8332-b1c712a752b9",
+      "qpos": "success",
+      "old_qpos": "success",
+      "actions": "success",
+      "old_actions": "success"
+    },
+    {
+      "episode": "episode_019e4b37-2422-746e-a1a2-8ca9aad0df01",
+      "qpos": "success",
+      "old_qpos": "success",
+      "actions": "success",
+      "old_actions": "success"
+    },
+    {
+      "episode": "episode_019e4b37-870a-7cd2-aa3a-97cbdf79bf99",
+      "qpos": "success",
+      "old_qpos": "success",
+      "actions": "success",
+      "old_actions": "success"
+    },
+    {
+      "episode": "episode_019e4b38-1242-745d-9df2-a36b2d217b95",
+      "qpos": "success",
+      "old_qpos": "success",
+      "actions": "success",
+      "old_actions": "success"
+    }
+  ],
+  "worker": {
+    "reset_seed": 529100,
+    "action_dims": 20,
+    "camera_dims": [
+      480,
+      640,
+      3
+    ],
+    "camera_views": [
+      "top",
+      "left",
+      "right"
+    ],
+    "resume_steps": 8,
+    "qpos_error": 0,
+    "qvel_error": 0,
+    "same_rewards_and_prompt": true
+  },
+  "policy": {
+    "n": 0,
+    "success": null,
+    "wilson_95": null,
+    "training_recommendation": "pending measured checkpoint success"
+  }
+}

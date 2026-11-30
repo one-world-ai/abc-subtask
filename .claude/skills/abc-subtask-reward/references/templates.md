@@ -1,6 +1,6 @@
 # Stage templates
 
-Start from the closest template, then adapt. Each lists stages, progress, failures, and the scripted behaviours
+The progress quantities in these historical examples are optional diagnostics for reviewing motion. They never contribute to the reward of a new stage. Start from the closest template, then adapt. Each lists stages, progress, failures, and the scripted behaviours
 phase 4 must run (S = solver, expect +1; others are hacks/mistakes with their expected outcome).
 
 ## A. Pick-and-place (per object): bottles, lego, nuts/bolts, clutter, put_relative

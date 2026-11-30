@@ -41,6 +41,8 @@ class SubtaskEvaluator:
     LABELS: tuple[str, ...] = ()  # STAGES + ("fallen",)
     FALLEN: int = -1  # label index of an object off the table
     STAGE_PROMPTS: dict[str, str] = {}
+    TERMINAL_ONLY = False
+    BUDGET_SECONDS: float | None = None
     TARGET_KEY = "object"  # metrics key naming the target (mug flip: "mug")
     # Registration (abc_sim/task_eval/subtasks.py): a subclass that sets TASK gets one task spec per STAGE_PROMPTS key.
     TASK: str = ""  # parent task, e.g. "put_plastic_bottles_in_bin"; specs are "<TASK>__<stage>"
@@ -136,6 +138,8 @@ class SubtaskEvaluator:
             self._bind(model)
         self.reset()
         self.target = int(target)
+        if self.BUDGET_SECONDS is not None:
+            self._deadline = data.time + self.BUDGET_SECONDS
         self.tracker.reset(data, rest_height=rest_height, labels=labels)
         self.sync_stock_to_episode()
         self._phi_chunk = self._phi_best = self._phi()
@@ -200,18 +204,23 @@ class SubtaskEvaluator:
                 self._failed = f"back to {self.LABELS[label]}"
             elif label > self.stage:
                 self._success = True
+            elif self.BUDGET_SECONDS is not None and data.time + 1e-9 >= self._deadline:
+                self._failed = "timeout"
         phi = self._phi()
         metrics: dict[str, Any] = {
             "subtask": self.stage_name, self.TARGET_KEY: k, "label": self.LABELS[label], "progress": phi,
             "failed": self._failed, "terminal": bool(self._failed or self._success),
             **self.extra_metrics(k, o),
         }
+        if self.TERMINAL_ONLY:
+            metrics["ever_success"] = self._success
         if self.stock is not None:
             stock = self.stock.evaluate_qpos_batch(np.asarray(data.qpos, np.float32)[None])
             metrics["stock_success"] = bool(stock.success[0])
         self._last = metrics
         success = np.array([self._success and not self._failed])
-        return TaskEvalResult(reward=np.array([phi], np.float32), success=success, metrics=metrics)
+        reward = self.chunk_reward()[0] if self.TERMINAL_ONLY else phi
+        return TaskEvalResult(reward=np.array([reward], np.float32), success=success, metrics=metrics)
 
     def evaluate_qpos_batch(self, qpos_batch: np.ndarray) -> TaskEvalResult:
         """qpos-only path (contacts need a forward pass on a scratch MjData). Single world."""
@@ -232,6 +241,8 @@ class SubtaskEvaluator:
             return -1.0, True
         if self._success:
             return 1.0, True
+        if self.TERMINAL_ONLY:
+            return 0.0, False
         phi = self._last.get("progress", self._phi_chunk)
         d = phi - self._phi_chunk
         self._phi_chunk = phi

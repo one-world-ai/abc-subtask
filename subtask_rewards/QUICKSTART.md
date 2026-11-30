@@ -1,10 +1,12 @@
 # Subtask rewards — quickstart for RL
 
+The [17 seed-generated ABC environments](SEEDED_TASKS.md) list the public task IDs, tested reset seeds and scripted validation for the November 29 release. Both training-suite pick controls are registered in this checkout.
+
+
 Each long manipulation task is split into short **stages** (reach → pick → carry → place, …). Every stage is its own
 RL env with:
 - **its own start states**: the scene is already in that stage's starting condition, e.g. the object held for carry;
-- **its own per-chunk reward**: +1 when the stage goal is reached, −1 on a failure, and a dense progress signal in
-  between.
+- **its own per-chunk reward**: +1 when the stage goal is reached, −1 on a failure, and exactly 0 between them for newly authored stages. Historical stages can expose progress shaping.
 
 Two families of tasks run in this one repo, on the same simulator (MuJoCo, bimanual YAM) and with the same API:
 
@@ -31,26 +33,22 @@ python prepare.py --sim-task <abc task>                    # ABC 3D models for t
 hf download OneWorld-AI/abc-rl-envs --repo-type dataset --include "abc_assets_v4/*" --local-dir ../abc-rl-envs
 ln -s "$(realpath ../abc-rl-envs/abc_assets_v4)" abc_sim/models/assets_real2gym
 
-# saved start states of every usable stage, both families (private)
+# Optional: reproduce a historical release that used saved rows (private)
 hf download OneWorld-AI/abc-subtask-starts --repo-type dataset --local-dir final_starts
 ```
 
 Run with `PYTHONPATH=<repo>`. Headless: `MUJOCO_GL=disable` without cameras, EGL with them. Set
 `OPENBLAS_NUM_THREADS=1` when running many processes.
 
-## Minimal loop
+## Fresh resets for newly authored stages
 
 ```python
-import numpy as np, abc_sim
+import abc_sim
 
 task, stage = "put_plastic_bottles_in_bin", "carry"        # or "r2g_put_the_screwdriver_in_the_bin", "carry"
 env = abc_sim.make_env(task=f"{task}__{stage}", render_cameras=False)   # True for images in obs
-starts = abc_sim.load_starts("final_starts", task, stage)                # or set $ABC_SUBTASK_STARTS, pass None
-rng = np.random.default_rng(0)
-
-for ep in range(N):
-    row = starts.sample(rng)
-    obs, info = env.reset_to_stage(row["seed"], row)   # restores the saved start exactly, in milliseconds
+for seed in training_seeds:
+    obs, info = env.reset_to_stage(seed)               # generate the stage from this seed
     prompt = info["prompt"]                            # e.g. "carry over the bin opening bottle 5"
     for chunk in range(MAX_CHUNKS):
         for _ in range(32):
@@ -60,7 +58,11 @@ for ep in range(N):
             break
 ```
 
-The whole API is these five calls:
+Use disjoint training and evaluation seeds. A builder can exhaust its bounded attempts. Record the rejected seed
+and reason and count it in start-quality reports. Each new stage must also be tested through its training worker's
+fresh-reset path. Resuming a previous training trajectory uses the worker's explicit restore path.
+
+The stage API:
 
 | call | what it does |
 |---|---|
@@ -80,7 +82,7 @@ A stage's goal is the next stage's starting condition. After a +1, `env.advance_
 target is now in, without a reset (same sim state, same target, labels carried over):
 
 ```python
-obs, info = env.reset_to_stage(row["seed"], row)       # e.g. a reach start
+obs, info = env.reset_to_stage(seed)                  # e.g. a reach start
 while True:
     ...                                                # run the policy for this stage until done
     if not env.subtask.success or env.subtask.next_stage() is None:
@@ -148,7 +150,7 @@ Place is passed when the task's own check says the object is in place. Env id: `
 ² Accepted (2026-11-17): every hack behaved as expected, but the other-arm hack could be planned on fewer than 10 of
 20 starts (the other arm can't reach the object). ³ Accepted: fails only the 10 s CPU limit per built start.
 
-## Start states
+## Saved starts of historical releases
 
 The saved starts are on Hugging Face, not in git: the dataset
 [`OneWorld-AI/abc-subtask-starts`](https://huggingface.co/datasets/OneWorld-AI/abc-subtask-starts) (private: ask for
@@ -167,7 +169,7 @@ restores into the wrong poses. After any scene change, rebuild that task's start
 **Saved vs built starts.** `env.reset_to_stage(seed, row)` restores a saved start in milliseconds.
 `env.reset_to_stage(seed)` without a row builds one on the spot: it randomizes the scene for that seed, moves the arm
 to the object, closes the gripper and checks that the start is valid and holds still. That takes about 1–10 s of CPU,
-too slow per RL episode, so use the saved pools, or prebuild your own with `env.subtask.build_start(env, seed)`
+which motivated these historical releases to prebuild rows with `env.subtask.build_start(env, seed)`
 (returns `(start, log)`, `start` is `None` when that seed has no valid start) and save them with
 `abc_sim.task_eval.stagekit.save_starts(path, rows, stage=...)`.
 
@@ -199,14 +201,14 @@ Each `<stage>.npz` holds N starts (N = 52–217), one per row. Example: row 0 of
 - **The reward ignores env.step's reward.** Use `env.subtask.chunk_reward()`.
 - **32 is not fixed.** The evaluator checks the goal and the failures after every physics step. `chunk_reward()`
   can be called at any interval: every 32 actions (our runs, matching the policy's action chunk), every step, etc.
-- **Reward modes:** set `env.subtask.reward_mode` after each reset.
+- **Historical reward modes:** set `env.subtask.reward_mode` after each reset.
   - `"progress"` (default) is potential-based. The in-between rewards sum to 0.5 × progress gained, so going
     slowly or wobbling earns nothing extra.
   - `"sign"` gives ±1 per chunk of progress. `"best"` gives +1 per new best. Both need a discount or a per-chunk
     cost, because slow progress can out-earn finishing.
 - **Failures are latched:** dropping the object, knocking the scene over, or numerical blow-ups give −1 and end the
   episode.
-- **No time limit is built in.** Set your own horizon. We used 10 chunks of 32 (drawer: 40, Real2Gym: 12).
+- **Time limit:** use the stage’s tested duration for training and evaluation. For historical stages that rely on an external cutoff, we used 10 chunks of 32 (drawer: 40, Real2Gym: 12).
 - **Real2Gym `env.reset(seed)`** always starts the arms at the home pose (`home_arms_on_reset`), so a reset depends
   on the seed alone. `reset_to_stage` restores the arms from the start row for both families.
 - **Seeds don't overlap across tasks.**

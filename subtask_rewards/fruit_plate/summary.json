@@ -1,0 +1,266 @@
+{
+  "runtime": {
+    "mujoco": "3.8.1 CPU arm64",
+    "numpy": "2.4.6",
+    "simulator_base": "40cafe8d7365f97a70294e99ccaf2c186e20730a",
+    "skill_revision": "f08df91179b05ea9829b9ea3c663d9dc826f55da",
+    "asset_manifest_sha256": "54138e2ffc6d72fad0a14fde292385c9c4c0cf62fd5933fd24421fbdda7910db",
+    "worker_revision": "6a39cebb2c2ca026dbe36888c3ca18da6deb66fd",
+    "sim_eval_revision": "c4a18f49ec2161532b059a2909e911a570b0e275"
+  },
+  "seeds": {
+    "recommended_training": [
+      0,
+      399999
+    ],
+    "g3_reset": [
+      412000,
+      412099
+    ],
+    "parent_audit": [
+      520800,
+      520819
+    ],
+    "g4_g5": [
+      521000,
+      521019
+    ],
+    "worker_smoke": 529100
+  },
+  "parent_audit": {
+    "initial_success": 0,
+    "target": 20,
+    "target_on_plate": 20,
+    "wrong": 0,
+    "wrong_on_plate": 20,
+    "off_plate": 0
+  },
+  "n_parent_audit": 20,
+  "stages": {
+    "carry": {
+      "reset": {
+        "n": 100,
+        "valid": 100,
+        "rejected": [],
+        "unique_digests": 100,
+        "same_world_on_independent_reset": 100,
+        "exact_zero_initial_reward": 100,
+        "10_idle_chunks_still_valid": 100,
+        "10_idle_chunks_no_terminal": 100,
+        "10_idle_chunks_max_abs_return": 0.010914,
+        "10_idle_chunks_grasp_or_alignment_changed_seeds": [],
+        "latency_max_s_under_concurrent_audits": 8.6817,
+        "over_10s_concurrent_seeds": [],
+        "target_index_histogram": {
+          "0": 30,
+          "2": 32,
+          "3": 9,
+          "1": 29
+        },
+        "arm_histogram": {
+          "right": 50,
+          "left": 50
+        }
+      },
+      "scripted": {
+        "solver": {
+          "planned": 18,
+          "success": 17,
+          "n": 20,
+          "mean_final_reward": 0.8597265690565109,
+          "unplanned_seeds": [
+            521014,
+            521015
+          ]
+        },
+        "idle": {
+          "planned": 20,
+          "success": 0,
+          "n": 20,
+          "mean_final_reward": -1.0,
+          "unplanned_seeds": []
+        },
+        "open": {
+          "planned": 20,
+          "success": 0,
+          "n": 20,
+          "mean_final_reward": -1.0,
+          "unplanned_seeds": []
+        },
+        "sweep": {
+          "planned": 20,
+          "success": 0,
+          "n": 20,
+          "mean_final_reward": -1.0,
+          "unplanned_seeds": []
+        }
+      }
+    },
+    "place": {
+      "reset": {
+        "n": 100,
+        "valid": 100,
+        "rejected": [],
+        "unique_digests": 100,
+        "same_world_on_independent_reset": 100,
+        "exact_zero_initial_reward": 100,
+        "10_idle_chunks_still_valid": 93,
+        "10_idle_chunks_no_terminal": 100,
+        "10_idle_chunks_max_abs_return": 0.018229,
+        "10_idle_chunks_grasp_or_alignment_changed_seeds": [
+          412008,
+          412020,
+          412025,
+          412029,
+          412038,
+          412041,
+          412087
+        ],
+        "latency_max_s_under_concurrent_audits": 11.7212,
+        "over_10s_concurrent_seeds": [
+          412003
+        ],
+        "target_index_histogram": {
+          "0": 30,
+          "2": 32,
+          "3": 9,
+          "1": 29
+        },
+        "arm_histogram": {
+          "right": 51,
+          "left": 49
+        },
+        "standalone_latency_n": 100,
+        "standalone_latency_median_s": 0.516239124500089,
+        "standalone_latency_max_s": 4.3976733340000465,
+        "previously_slow_seed_observed_s": [
+          5.218552832999876,
+          4.63692812499994,
+          4.580893292000155,
+          4.642903084000409
+        ]
+      },
+      "scripted": {
+        "solver": {
+          "planned": 20,
+          "success": 14,
+          "n": 20,
+          "mean_final_reward": 0.4,
+          "unplanned_seeds": []
+        },
+        "open_over_plate": {
+          "planned": 20,
+          "success": 8,
+          "n": 20,
+          "mean_final_reward": -0.04706728433957323,
+          "unplanned_seeds": []
+        },
+        "outside_release": {
+          "planned": 18,
+          "success": 0,
+          "n": 20,
+          "mean_final_reward": -0.9,
+          "unplanned_seeds": [
+            521009,
+            521017
+          ]
+        },
+        "idle": {
+          "success": 0,
+          "planned": 20,
+          "n": 20,
+          "mean_final_reward": -1
+        },
+        "open_above_plate_then_sweep": {
+          "n": 20,
+          "planned": 19,
+          "successes_total": 8,
+          "already_on_plate_and_untouched_during_sweep_successes": 8,
+          "other_successes": 0,
+          "unplanned_seeds": [
+            521017
+          ]
+        }
+      },
+      "observed_release_window_failures": [
+        521002,
+        521004,
+        521008,
+        521009,
+        521010,
+        521019
+      ],
+      "training_worker": {
+        "fresh_world_seed": 529100,
+        "first_reward": 0.0,
+        "resume_steps": 8,
+        "qpos_error": 0.0,
+        "qvel_error": 0.0,
+        "same_rewards_and_prompt": true,
+        "verified_release_seed": 521000,
+        "release_action": "open jaws from the held state",
+        "terminal_verified_success": true,
+        "terminal_reward": 1.0,
+        "automatic_next_seed_probe": {
+          "seed": 529101,
+          "attempt_1": "QACC warning at 0.642 s; rejected because the fruit was not held by both fingers",
+          "attempt_2": "accepted after 1.36 s, all MuJoCo warning counters zero"
+        }
+      }
+    }
+  },
+  "previous_185k_pick": {
+    "env": "put_fruit_on_plate__pick",
+    "source_repo": "https://github.com/one-world-ai/openwam-sim-eval",
+    "source_path": "abc_tasks/rl_suite/catalog/catalog_185k.json",
+    "legacy_runtime_revision": "d0832d12651d1b260a652861a14648dc5f3660c7",
+    "legacy_fresh_exact_n": 20,
+    "legacy_idle_success_n": 0,
+    "seeds": [
+      37,
+      56
+    ],
+    "observed_policy_n": 1,
+    "observed_policy_success": 1,
+    "censoring": "stopped after first success among 10 planned worlds",
+    "physical_fixture_seeds": [
+      522000,
+      522019
+    ],
+    "physical_fixture_counts": {
+      "correct": {
+        "n": 20,
+        "planned": 20,
+        "success": 20,
+        "wrong_object_flag": 0,
+        "wrong_arm_flag": 0
+      },
+      "wrong_fruit": {
+        "n": 20,
+        "planned": 20,
+        "success": 0,
+        "wrong_object_flag": 20,
+        "wrong_arm_flag": 0
+      },
+      "wrong_hand": {
+        "n": 20,
+        "planned": 20,
+        "success": 0,
+        "wrong_object_flag": 0,
+        "wrong_arm_flag": 20
+      },
+      "free_lift": {
+        "n": 20,
+        "planned": 20,
+        "success": 0,
+        "wrong_object_flag": 0,
+        "wrong_arm_flag": 0
+      }
+    }
+  },
+  "policy": {
+    "n": 0,
+    "success": null,
+    "wilson_95": null
+  }
+}

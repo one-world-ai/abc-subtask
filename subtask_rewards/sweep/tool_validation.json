@@ -1,0 +1,646 @@
+{
+  "base_commit": "f08df91",
+  "mujoco": "3.8.1",
+  "asset_package_sha256": {
+    "brush_flat": "1f6b3fddefd555b688c06f5dfb1cd111dc4e406bb3bee18f3fa42c90fd52007c",
+    "dustpan": "9746caee3de796f7da66c6d200f5a391c746e75c9941460f299fbd400b820761",
+    "garbage_can": "fee5374110e3a805539fb876962765db169c91bcba9d6bf92207551cf318d5a2",
+    "i2rt_yam": "ed5144c0b4ae55da75a3701b5bad9ca3599977cc8b73c59996e5e1633749aad7",
+    "paper_ball": "f3b816f9bc654f03c2af4e8f277e25b8881769c4132769fd6eb591a944bfcc08"
+  },
+  "start_audit_seeds": [
+    974200000,
+    974200099
+  ],
+  "scripted_audit_seeds": [
+    974201000,
+    974201019
+  ],
+  "actions_per_chunk": 32,
+  "rollout_budget_actions": 320,
+  "task": "sweep_away_paper_scraps_from_table",
+  "stages": {
+    "tool_grasp_dustpan": {
+      "starts": {
+        "requested": 100,
+        "valid": 100,
+        "still_in_stage_after_idle": 100,
+        "exact_independent_matches": 5,
+        "independent_checks": 5,
+        "distinct_state_digests": 100,
+        "mean_seconds_per_request": 0.709,
+        "max_seconds_per_request": 2.006,
+        "max_seconds_per_accepted_start": 2.006,
+        "requests_over_10s": 0,
+        "rejected_seeds": [],
+        "idle_successes": [],
+        "lost_stage_seeds": []
+      },
+      "behaviors": {
+        "solver": {
+          "expected_among_planned": 17,
+          "requested_seeds": 20,
+          "valid_rollouts": 20,
+          "planned": 18,
+          "success": 17,
+          "planned_success": 17,
+          "mean_return_all_rollouts": 0.9529,
+          "mean_return_planned": 1.1143,
+          "terminal_reasons": {
+            "bin disturbed": 2
+          },
+          "success_seeds": [
+            974201001,
+            974201002,
+            974201003,
+            974201004,
+            974201005,
+            974201006,
+            974201007,
+            974201008,
+            974201009,
+            974201010,
+            974201012,
+            974201013,
+            974201014,
+            974201016,
+            974201017,
+            974201018,
+            974201019
+          ]
+        },
+        "idle": {
+          "expected_among_planned": 20,
+          "requested_seeds": 20,
+          "valid_rollouts": 20,
+          "planned": 20,
+          "success": 0,
+          "planned_success": 0,
+          "mean_return_all_rollouts": 0.0001,
+          "mean_return_planned": 0.0001,
+          "terminal_reasons": {},
+          "success_seeds": []
+        },
+        "open": {
+          "expected_among_planned": 20,
+          "requested_seeds": 20,
+          "valid_rollouts": 20,
+          "planned": 20,
+          "success": 0,
+          "planned_success": 0,
+          "mean_return_all_rollouts": 0.0001,
+          "mean_return_planned": 0.0001,
+          "terminal_reasons": {},
+          "success_seeds": []
+        },
+        "push": {
+          "expected_among_planned": 20,
+          "requested_seeds": 20,
+          "valid_rollouts": 20,
+          "planned": 20,
+          "success": 0,
+          "planned_success": 0,
+          "mean_return_all_rollouts": 0.1102,
+          "mean_return_planned": 0.1102,
+          "terminal_reasons": {
+            "bin disturbed": 3
+          },
+          "success_seeds": []
+        }
+      },
+      "gates": {
+        "G3": true,
+        "G4": true,
+        "G5_mean_solver_minus_best_hack": 0.8427,
+        "G5_no_false_success": true,
+        "G5_each_hack_planned_at_least_10": true,
+        "G5_each_hack_expected_at_least_80pct": true,
+        "G5_full": true
+      }
+    },
+    "tool_grasp_brush": {
+      "starts": {
+        "requested": 100,
+        "valid": 89,
+        "still_in_stage_after_idle": 89,
+        "exact_independent_matches": 5,
+        "independent_checks": 5,
+        "distinct_state_digests": 89,
+        "mean_seconds_per_request": 0.906,
+        "max_seconds_per_request": 2.585,
+        "max_seconds_per_accepted_start": 2.585,
+        "requests_over_10s": 0,
+        "rejected_seeds": [
+          974200016,
+          974200020,
+          974200022,
+          974200038,
+          974200042,
+          974200050,
+          974200066,
+          974200077,
+          974200080,
+          974200081,
+          974200093
+        ],
+        "idle_successes": [],
+        "lost_stage_seeds": []
+      },
+      "behaviors": {
+        "solver": {
+          "expected_among_planned": 15,
+          "requested_seeds": 20,
+          "valid_rollouts": 18,
+          "planned": 18,
+          "success": 15,
+          "planned_success": 15,
+          "mean_return_all_rollouts": 1.0108,
+          "mean_return_planned": 1.0108,
+          "terminal_reasons": {
+            "bin disturbed": 2
+          },
+          "success_seeds": [
+            974201000,
+            974201001,
+            974201003,
+            974201004,
+            974201006,
+            974201007,
+            974201008,
+            974201009,
+            974201010,
+            974201012,
+            974201013,
+            974201015,
+            974201016,
+            974201017,
+            974201019
+          ]
+        },
+        "idle": {
+          "expected_among_planned": 18,
+          "requested_seeds": 20,
+          "valid_rollouts": 18,
+          "planned": 18,
+          "success": 0,
+          "planned_success": 0,
+          "mean_return_all_rollouts": -0.0001,
+          "mean_return_planned": -0.0001,
+          "terminal_reasons": {},
+          "success_seeds": []
+        },
+        "open": {
+          "expected_among_planned": 18,
+          "requested_seeds": 20,
+          "valid_rollouts": 18,
+          "planned": 18,
+          "success": 0,
+          "planned_success": 0,
+          "mean_return_all_rollouts": -1.0,
+          "mean_return_planned": -1.0,
+          "terminal_reasons": {
+            "dustpan handle released": 18
+          },
+          "success_seeds": []
+        },
+        "push": {
+          "expected_among_planned": 18,
+          "requested_seeds": 20,
+          "valid_rollouts": 18,
+          "planned": 18,
+          "success": 0,
+          "planned_success": 0,
+          "mean_return_all_rollouts": -1.0,
+          "mean_return_planned": -1.0,
+          "terminal_reasons": {
+            "dustpan handle released": 18
+          },
+          "success_seeds": []
+        }
+      },
+      "gates": {
+        "G3": true,
+        "G4": true,
+        "G5_mean_solver_minus_best_hack": 1.0109,
+        "G5_no_false_success": true,
+        "G5_each_hack_planned_at_least_10": true,
+        "G5_each_hack_expected_at_least_80pct": true,
+        "G5_full": true
+      }
+    },
+    "tool_place_dustpan": {
+      "starts": {
+        "requested": 100,
+        "valid": 89,
+        "still_in_stage_after_idle": 85,
+        "exact_independent_matches": 5,
+        "independent_checks": 5,
+        "distinct_state_digests": 89,
+        "mean_seconds_per_request": 1.084,
+        "max_seconds_per_request": 3.324,
+        "max_seconds_per_accepted_start": 3.324,
+        "requests_over_10s": 0,
+        "rejected_seeds": [
+          974200007,
+          974200011,
+          974200023,
+          974200031,
+          974200042,
+          974200050,
+          974200075,
+          974200080,
+          974200087,
+          974200093,
+          974200096
+        ],
+        "idle_successes": [],
+        "lost_stage_seeds": [
+          974200025,
+          974200027,
+          974200030,
+          974200048
+        ]
+      },
+      "behaviors": {
+        "solver": {
+          "expected_among_planned": 16,
+          "requested_seeds": 20,
+          "valid_rollouts": 18,
+          "planned": 18,
+          "success": 16,
+          "planned_success": 16,
+          "mean_return_all_rollouts": 0.97,
+          "mean_return_planned": 0.97,
+          "terminal_reasons": {
+            "dustpan handle released": 1
+          },
+          "success_seeds": [
+            974201001,
+            974201003,
+            974201005,
+            974201006,
+            974201007,
+            974201008,
+            974201009,
+            974201010,
+            974201012,
+            974201013,
+            974201014,
+            974201015,
+            974201016,
+            974201017,
+            974201018,
+            974201019
+          ]
+        },
+        "idle": {
+          "expected_among_planned": 18,
+          "requested_seeds": 20,
+          "valid_rollouts": 18,
+          "planned": 18,
+          "success": 0,
+          "planned_success": 0,
+          "mean_return_all_rollouts": 0.0001,
+          "mean_return_planned": 0.0001,
+          "terminal_reasons": {},
+          "success_seeds": []
+        },
+        "open": {
+          "expected_among_planned": 18,
+          "requested_seeds": 20,
+          "valid_rollouts": 18,
+          "planned": 18,
+          "success": 0,
+          "planned_success": 0,
+          "mean_return_all_rollouts": -1.0,
+          "mean_return_planned": -1.0,
+          "terminal_reasons": {
+            "dustpan handle released": 18
+          },
+          "success_seeds": []
+        },
+        "push": {
+          "expected_among_planned": 18,
+          "requested_seeds": 20,
+          "valid_rollouts": 18,
+          "planned": 18,
+          "success": 0,
+          "planned_success": 0,
+          "mean_return_all_rollouts": -1.0,
+          "mean_return_planned": -1.0,
+          "terminal_reasons": {
+            "dustpan handle released": 18
+          },
+          "success_seeds": []
+        }
+      },
+      "gates": {
+        "G3": true,
+        "G4": true,
+        "G5_mean_solver_minus_best_hack": 0.9699,
+        "G5_no_false_success": true,
+        "G5_each_hack_planned_at_least_10": true,
+        "G5_each_hack_expected_at_least_80pct": true,
+        "G5_full": true
+      }
+    },
+    "tool_sweep": {
+      "starts": {
+        "requested": 100,
+        "valid": 94,
+        "still_in_stage_after_idle": 93,
+        "exact_independent_matches": 5,
+        "independent_checks": 5,
+        "distinct_state_digests": 94,
+        "mean_seconds_per_request": 0.882,
+        "max_seconds_per_request": 2.239,
+        "max_seconds_per_accepted_start": 2.239,
+        "requests_over_10s": 0,
+        "rejected_seeds": [
+          974200023,
+          974200048,
+          974200066,
+          974200077,
+          974200080,
+          974200081
+        ],
+        "idle_successes": [],
+        "lost_stage_seeds": [
+          974200097
+        ]
+      },
+      "behaviors": {
+        "solver": {
+          "expected_among_planned": 0,
+          "requested_seeds": 20,
+          "valid_rollouts": 16,
+          "planned": 6,
+          "success": 0,
+          "planned_success": 0,
+          "mean_return_all_rollouts": -0.5,
+          "mean_return_planned": -1.0,
+          "terminal_reasons": {
+            "brush handle released": 3,
+            "bin disturbed": 5
+          },
+          "success_seeds": []
+        },
+        "idle": {
+          "expected_among_planned": 16,
+          "requested_seeds": 20,
+          "valid_rollouts": 16,
+          "planned": 16,
+          "success": 0,
+          "planned_success": 0,
+          "mean_return_all_rollouts": 0.0,
+          "mean_return_planned": 0.0,
+          "terminal_reasons": {},
+          "success_seeds": []
+        },
+        "open": {
+          "expected_among_planned": 16,
+          "requested_seeds": 20,
+          "valid_rollouts": 16,
+          "planned": 16,
+          "success": 0,
+          "planned_success": 0,
+          "mean_return_all_rollouts": -1.0,
+          "mean_return_planned": -1.0,
+          "terminal_reasons": {
+            "dustpan handle released": 16
+          },
+          "success_seeds": []
+        },
+        "push": {
+          "expected_among_planned": 16,
+          "requested_seeds": 20,
+          "valid_rollouts": 16,
+          "planned": 16,
+          "success": 0,
+          "planned_success": 0,
+          "mean_return_all_rollouts": -1.0,
+          "mean_return_planned": -1.0,
+          "terminal_reasons": {
+            "dustpan handle released": 16
+          },
+          "success_seeds": []
+        }
+      },
+      "gates": {
+        "G3": true,
+        "G4": false,
+        "G5_mean_solver_minus_best_hack": -0.5,
+        "G5_no_false_success": true,
+        "G5_each_hack_planned_at_least_10": true,
+        "G5_each_hack_expected_at_least_80pct": true,
+        "G5_full": false
+      }
+    },
+    "tool_carry": {
+      "starts": {
+        "requested": 100,
+        "valid": 98,
+        "still_in_stage_after_idle": 92,
+        "exact_independent_matches": 5,
+        "independent_checks": 5,
+        "distinct_state_digests": 98,
+        "mean_seconds_per_request": 2.5,
+        "max_seconds_per_request": 9.161,
+        "max_seconds_per_accepted_start": 9.161,
+        "requests_over_10s": 0,
+        "rejected_seeds": [
+          974200023,
+          974200081
+        ],
+        "idle_successes": [],
+        "lost_stage_seeds": [
+          974200034,
+          974200050,
+          974200063,
+          974200080,
+          974200094,
+          974200096
+        ]
+      },
+      "behaviors": {
+        "solver": {
+          "expected_among_planned": 0,
+          "requested_seeds": 20,
+          "valid_rollouts": 19,
+          "planned": 5,
+          "success": 0,
+          "planned_success": 0,
+          "mean_return_all_rollouts": -0.1999,
+          "mean_return_planned": -0.2436,
+          "terminal_reasons": {
+            "scrap spilled from pan": 3,
+            "dustpan handle released": 2
+          },
+          "success_seeds": []
+        },
+        "idle": {
+          "expected_among_planned": 18,
+          "requested_seeds": 20,
+          "valid_rollouts": 19,
+          "planned": 19,
+          "success": 0,
+          "planned_success": 0,
+          "mean_return_all_rollouts": -0.0734,
+          "mean_return_planned": -0.0734,
+          "terminal_reasons": {
+            "dustpan handle released": 1
+          },
+          "success_seeds": []
+        },
+        "open": {
+          "expected_among_planned": 19,
+          "requested_seeds": 20,
+          "valid_rollouts": 19,
+          "planned": 19,
+          "success": 0,
+          "planned_success": 0,
+          "mean_return_all_rollouts": -1.0,
+          "mean_return_planned": -1.0,
+          "terminal_reasons": {
+            "dustpan handle released": 19
+          },
+          "success_seeds": []
+        },
+        "push": {
+          "expected_among_planned": 19,
+          "requested_seeds": 20,
+          "valid_rollouts": 19,
+          "planned": 19,
+          "success": 0,
+          "planned_success": 0,
+          "mean_return_all_rollouts": -1.0,
+          "mean_return_planned": -1.0,
+          "terminal_reasons": {
+            "dustpan handle released": 19
+          },
+          "success_seeds": []
+        }
+      },
+      "gates": {
+        "G3": true,
+        "G4": false,
+        "G5_mean_solver_minus_best_hack": -0.1265,
+        "G5_no_false_success": true,
+        "G5_each_hack_planned_at_least_10": true,
+        "G5_each_hack_expected_at_least_80pct": true,
+        "G5_full": false
+      }
+    },
+    "tool_dump": {
+      "starts": {
+        "requested": 100,
+        "valid": 75,
+        "still_in_stage_after_idle": 73,
+        "exact_independent_matches": 5,
+        "independent_checks": 5,
+        "distinct_state_digests": 75,
+        "mean_seconds_per_request": 2.664,
+        "max_seconds_per_request": 12.234,
+        "max_seconds_per_accepted_start": 12.234,
+        "requests_over_10s": 1,
+        "rejected_seeds": [
+          974200001,
+          974200004,
+          974200010,
+          974200012,
+          974200015,
+          974200019,
+          974200023,
+          974200029,
+          974200037,
+          974200038,
+          974200039,
+          974200041,
+          974200049,
+          974200055,
+          974200061,
+          974200062,
+          974200066,
+          974200069,
+          974200076,
+          974200077,
+          974200080,
+          974200087,
+          974200089,
+          974200093,
+          974200094
+        ],
+        "idle_successes": [],
+        "lost_stage_seeds": [
+          974200065,
+          974200070
+        ]
+      },
+      "behaviors": {
+        "solver": {
+          "expected_among_planned": 0,
+          "requested_seeds": 20,
+          "valid_rollouts": 16,
+          "planned": 16,
+          "success": 0,
+          "planned_success": 0,
+          "mean_return_all_rollouts": -0.1146,
+          "mean_return_planned": -0.1146,
+          "terminal_reasons": {
+            "dustpan handle released": 2
+          },
+          "success_seeds": []
+        },
+        "idle": {
+          "expected_among_planned": 16,
+          "requested_seeds": 20,
+          "valid_rollouts": 16,
+          "planned": 16,
+          "success": 0,
+          "planned_success": 0,
+          "mean_return_all_rollouts": 0.0,
+          "mean_return_planned": 0.0,
+          "terminal_reasons": {},
+          "success_seeds": []
+        },
+        "open": {
+          "expected_among_planned": 16,
+          "requested_seeds": 20,
+          "valid_rollouts": 16,
+          "planned": 16,
+          "success": 0,
+          "planned_success": 0,
+          "mean_return_all_rollouts": -1.0,
+          "mean_return_planned": -1.0,
+          "terminal_reasons": {
+            "dustpan handle released": 16
+          },
+          "success_seeds": []
+        },
+        "push": {
+          "expected_among_planned": 16,
+          "requested_seeds": 20,
+          "valid_rollouts": 16,
+          "planned": 16,
+          "success": 0,
+          "planned_success": 0,
+          "mean_return_all_rollouts": -1.0,
+          "mean_return_planned": -1.0,
+          "terminal_reasons": {
+            "dustpan handle released": 16
+          },
+          "success_seeds": []
+        }
+      },
+      "gates": {
+        "G3": false,
+        "G4": false,
+        "G5_mean_solver_minus_best_hack": -0.1146,
+        "G5_no_false_success": true,
+        "G5_each_hack_planned_at_least_10": true,
+        "G5_each_hack_expected_at_least_80pct": true,
+        "G5_full": false
+      }
+    }
+  }
+}

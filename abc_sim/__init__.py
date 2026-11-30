@@ -128,7 +128,7 @@ def __getattr__(name: str):
 
 
 # Sim tasks whose envs reset the arms to the home pose at every reset (the Real2Gym envs and their stage envs).
-_HOME_ARMS_EVALUATORS = ("real2gym",)
+_HOME_ARMS_EVALUATORS = ("real2gym", "abc_pick")
 
 
 def make_env(

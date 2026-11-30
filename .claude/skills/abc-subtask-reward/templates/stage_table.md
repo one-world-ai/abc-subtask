@@ -2,7 +2,7 @@
 
 Target per episode: <which object, how chosen>. Template: <A–F>. Baseline: <…>.
 
-| stage | prompt | precondition (= start) | goal (= next precondition) | progress (span, eps) | failures (−1) |
+| stage | prompt | precondition (= start) | goal (= next precondition) | expected duration / proposed limit (simulated s) | failures (−1) |
 |---|---|---|---|---|---|
 | | | | | | |
 
@@ -13,7 +13,7 @@ Scripted behaviours to run (phase 4):
 | stage | behaviour | expect |
 |---|---|---|
 
-Start setup per stage (grasp source, how the precondition is made true, checks):
+Enabled OmniReset family or families per stage (one may suffice), reason, and seeded start distribution (physical variables and ranges, grasp construction, retry bound, legality and stability checks, expected diversity):
 -
 
 **Decisions for you** (I picked the first option unless you say otherwise):

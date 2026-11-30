@@ -1,9 +1,9 @@
 # sweep — stage table
 
 **G1 (user, 2026-11-14): decision 1 = hand-pick chain H first** (section "Alternative chain H" below), exactly the
-approved bottles semantics. The tool chain (brush + dustpan) is **deferred — not built**. Defaults kept for chain H:
+approved bottles semantics. That first release deferred the brush-and-dustpan route. Defaults kept for chain H:
 6 scraps on the floor = −1; 7 stages fail at > 5 cm / > 20° bin disturbance, scorer keeps 45°. Implemented and
-verified: see `STATUS.md`, `design.md`. The tool-chain draft below is kept for a later round.
+verified: see `STATUS.md`, `design.md`. The user approved the tool route on 2026-11-23, with the whole remaining group of scraps as the unit of success. The six additional IDs start with `tool_`. See [the tool audit](tool_validation.md).
 
 Task `sweep_away_paper_scraps_from_table`, short `sweep`. Template E (tool use), adapted to what the scene
 provides. Baseline: exp12 canon 14B **10/60 recorded → 7/60 with the fixed scorer** (3 were scraps on the table against

@@ -1,0 +1,2032 @@
+{
+  "baseline": "f08df91",
+  "runtime": "MuJoCo 3.8.1 CPU",
+  "stages": {
+    "carry": {
+      "start_range": [
+        412000,
+        412099
+      ],
+      "valid_starts": 100,
+      "offered_starts": 100,
+      "identical_repeats": 100,
+      "distinct": 100,
+      "stable_320": 100,
+      "idle_success": 0,
+      "early_reset_zero": 100,
+      "max_abs_idle_return": 0.001936,
+      "median_seconds": 0.1616,
+      "max_seconds": 0.2745,
+      "arms": {
+        "0": 57,
+        "1": 43
+      },
+      "variation": {
+        "stage": "carry",
+        "first_seed": 412000,
+        "seeds": 100,
+        "rejected": [],
+        "shapes": {
+          "sphere": 22,
+          "cube": 23,
+          "cylinder": 31,
+          "triangle": 24
+        },
+        "directive_types": {
+          "exact_color_count": 16,
+          "all_color_shape": 37,
+          "exact_count": 20,
+          "all_size": 3,
+          "all_shape": 13,
+          "all_color": 11
+        },
+        "goal_counts": {
+          "1": 37,
+          "2": 30,
+          "4": 10,
+          "5": 3,
+          "3": 18,
+          "6": 1,
+          "8": 1
+        },
+        "lateral_gap_m": [
+          0.07692044406425728,
+          0.231519522604869
+        ],
+        "height_above_opening_m": [
+          0.04416151266879109,
+          0.07451276192165879
+        ]
+      },
+      "scripted_trials": [
+        {
+          "seed": 521000,
+          "behavior": "solver",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521000,
+          "behavior": "idle",
+          "planned": true,
+          "success": false,
+          "failure": "timeout",
+          "reward": -1.0
+        },
+        {
+          "seed": 521000,
+          "behavior": "open",
+          "planned": true,
+          "success": false,
+          "failure": "lost target grasp",
+          "reward": -1.0
+        },
+        {
+          "seed": 521000,
+          "behavior": "sweep",
+          "planned": true,
+          "success": false,
+          "failure": "lost target grasp",
+          "reward": -1.0
+        },
+        {
+          "seed": 521001,
+          "behavior": "solver",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521001,
+          "behavior": "idle",
+          "planned": true,
+          "success": false,
+          "failure": "timeout",
+          "reward": -1.0
+        },
+        {
+          "seed": 521001,
+          "behavior": "open",
+          "planned": true,
+          "success": false,
+          "failure": "lost target grasp",
+          "reward": -1.0
+        },
+        {
+          "seed": 521001,
+          "behavior": "sweep",
+          "planned": true,
+          "success": false,
+          "failure": "lost target grasp",
+          "reward": -1.0
+        },
+        {
+          "seed": 521002,
+          "behavior": "solver",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521002,
+          "behavior": "idle",
+          "planned": true,
+          "success": false,
+          "failure": "timeout",
+          "reward": -1.0
+        },
+        {
+          "seed": 521002,
+          "behavior": "open",
+          "planned": true,
+          "success": false,
+          "failure": "lost target grasp",
+          "reward": -1.0
+        },
+        {
+          "seed": 521002,
+          "behavior": "sweep",
+          "planned": true,
+          "success": false,
+          "failure": "lost target grasp",
+          "reward": -1.0
+        },
+        {
+          "seed": 521003,
+          "behavior": "solver",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521003,
+          "behavior": "idle",
+          "planned": true,
+          "success": false,
+          "failure": "timeout",
+          "reward": -1.0
+        },
+        {
+          "seed": 521003,
+          "behavior": "open",
+          "planned": true,
+          "success": false,
+          "failure": "lost target grasp",
+          "reward": -1.0
+        },
+        {
+          "seed": 521003,
+          "behavior": "sweep",
+          "planned": true,
+          "success": false,
+          "failure": "lost target grasp",
+          "reward": -1.0
+        },
+        {
+          "seed": 521004,
+          "behavior": "solver",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521004,
+          "behavior": "idle",
+          "planned": true,
+          "success": false,
+          "failure": "timeout",
+          "reward": -1.0
+        },
+        {
+          "seed": 521004,
+          "behavior": "open",
+          "planned": true,
+          "success": false,
+          "failure": "lost target grasp",
+          "reward": -1.0
+        },
+        {
+          "seed": 521004,
+          "behavior": "sweep",
+          "planned": true,
+          "success": false,
+          "failure": "lost target grasp",
+          "reward": -1.0
+        },
+        {
+          "seed": 521005,
+          "behavior": "solver",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521005,
+          "behavior": "idle",
+          "planned": true,
+          "success": false,
+          "failure": "timeout",
+          "reward": -1.0
+        },
+        {
+          "seed": 521005,
+          "behavior": "open",
+          "planned": true,
+          "success": false,
+          "failure": "lost target grasp",
+          "reward": -1.0
+        },
+        {
+          "seed": 521005,
+          "behavior": "sweep",
+          "planned": true,
+          "success": false,
+          "failure": "lost target grasp",
+          "reward": -1.0
+        },
+        {
+          "seed": 521006,
+          "behavior": "solver",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521006,
+          "behavior": "idle",
+          "planned": true,
+          "success": false,
+          "failure": "timeout",
+          "reward": -1.0
+        },
+        {
+          "seed": 521006,
+          "behavior": "open",
+          "planned": true,
+          "success": false,
+          "failure": "lost target grasp",
+          "reward": -1.0
+        },
+        {
+          "seed": 521006,
+          "behavior": "sweep",
+          "planned": true,
+          "success": false,
+          "failure": "lost target grasp",
+          "reward": -1.0
+        },
+        {
+          "seed": 521007,
+          "behavior": "solver",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521007,
+          "behavior": "idle",
+          "planned": true,
+          "success": false,
+          "failure": "timeout",
+          "reward": -1.0
+        },
+        {
+          "seed": 521007,
+          "behavior": "open",
+          "planned": true,
+          "success": false,
+          "failure": "lost target grasp",
+          "reward": -1.0
+        },
+        {
+          "seed": 521007,
+          "behavior": "sweep",
+          "planned": true,
+          "success": false,
+          "failure": "lost target grasp",
+          "reward": -1.0
+        },
+        {
+          "seed": 521008,
+          "behavior": "solver",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521008,
+          "behavior": "idle",
+          "planned": true,
+          "success": false,
+          "failure": "timeout",
+          "reward": -1.0
+        },
+        {
+          "seed": 521008,
+          "behavior": "open",
+          "planned": true,
+          "success": false,
+          "failure": "lost target grasp",
+          "reward": -1.0
+        },
+        {
+          "seed": 521008,
+          "behavior": "sweep",
+          "planned": true,
+          "success": false,
+          "failure": "lost target grasp",
+          "reward": -1.0
+        },
+        {
+          "seed": 521009,
+          "behavior": "solver",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521009,
+          "behavior": "idle",
+          "planned": true,
+          "success": false,
+          "failure": "timeout",
+          "reward": -1.0
+        },
+        {
+          "seed": 521009,
+          "behavior": "open",
+          "planned": true,
+          "success": false,
+          "failure": "lost target grasp",
+          "reward": -1.0
+        },
+        {
+          "seed": 521009,
+          "behavior": "sweep",
+          "planned": true,
+          "success": false,
+          "failure": "lost target grasp",
+          "reward": -1.0
+        },
+        {
+          "seed": 521010,
+          "behavior": "solver",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521010,
+          "behavior": "idle",
+          "planned": true,
+          "success": false,
+          "failure": "timeout",
+          "reward": -1.0
+        },
+        {
+          "seed": 521010,
+          "behavior": "open",
+          "planned": true,
+          "success": false,
+          "failure": "lost target grasp",
+          "reward": -1.0
+        },
+        {
+          "seed": 521010,
+          "behavior": "sweep",
+          "planned": true,
+          "success": false,
+          "failure": "lost target grasp",
+          "reward": -1.0
+        },
+        {
+          "seed": 521011,
+          "behavior": "solver",
+          "planned": false,
+          "unplanned": "IK path unreachable (position 0.0522, rotation 0.196)",
+          "success": false,
+          "failure": "",
+          "reward": 0.0
+        },
+        {
+          "seed": 521011,
+          "behavior": "idle",
+          "planned": true,
+          "success": false,
+          "failure": "timeout",
+          "reward": -1.0
+        },
+        {
+          "seed": 521011,
+          "behavior": "open",
+          "planned": true,
+          "success": false,
+          "failure": "lost target grasp",
+          "reward": -1.0
+        },
+        {
+          "seed": 521011,
+          "behavior": "sweep",
+          "planned": true,
+          "success": false,
+          "failure": "lost target grasp",
+          "reward": -1.0
+        },
+        {
+          "seed": 521012,
+          "behavior": "solver",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521012,
+          "behavior": "idle",
+          "planned": true,
+          "success": false,
+          "failure": "timeout",
+          "reward": -1.0
+        },
+        {
+          "seed": 521012,
+          "behavior": "open",
+          "planned": true,
+          "success": false,
+          "failure": "lost target grasp",
+          "reward": -1.0
+        },
+        {
+          "seed": 521012,
+          "behavior": "sweep",
+          "planned": true,
+          "success": false,
+          "failure": "lost target grasp",
+          "reward": -1.0
+        },
+        {
+          "seed": 521013,
+          "behavior": "solver",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521013,
+          "behavior": "idle",
+          "planned": true,
+          "success": false,
+          "failure": "timeout",
+          "reward": -1.0
+        },
+        {
+          "seed": 521013,
+          "behavior": "open",
+          "planned": true,
+          "success": false,
+          "failure": "lost target grasp",
+          "reward": -1.0
+        },
+        {
+          "seed": 521013,
+          "behavior": "sweep",
+          "planned": true,
+          "success": false,
+          "failure": "lost target grasp",
+          "reward": -1.0
+        },
+        {
+          "seed": 521014,
+          "behavior": "solver",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521014,
+          "behavior": "idle",
+          "planned": true,
+          "success": false,
+          "failure": "timeout",
+          "reward": -1.0
+        },
+        {
+          "seed": 521014,
+          "behavior": "open",
+          "planned": true,
+          "success": false,
+          "failure": "lost target grasp",
+          "reward": -1.0
+        },
+        {
+          "seed": 521014,
+          "behavior": "sweep",
+          "planned": true,
+          "success": false,
+          "failure": "lost target grasp",
+          "reward": -1.0
+        },
+        {
+          "seed": 521015,
+          "behavior": "solver",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521015,
+          "behavior": "idle",
+          "planned": true,
+          "success": false,
+          "failure": "timeout",
+          "reward": -1.0
+        },
+        {
+          "seed": 521015,
+          "behavior": "open",
+          "planned": true,
+          "success": false,
+          "failure": "lost target grasp",
+          "reward": -1.0
+        },
+        {
+          "seed": 521015,
+          "behavior": "sweep",
+          "planned": true,
+          "success": false,
+          "failure": "lost target grasp",
+          "reward": -1.0
+        },
+        {
+          "seed": 521016,
+          "behavior": "solver",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521016,
+          "behavior": "idle",
+          "planned": true,
+          "success": false,
+          "failure": "timeout",
+          "reward": -1.0
+        },
+        {
+          "seed": 521016,
+          "behavior": "open",
+          "planned": true,
+          "success": false,
+          "failure": "lost target grasp",
+          "reward": -1.0
+        },
+        {
+          "seed": 521016,
+          "behavior": "sweep",
+          "planned": true,
+          "success": false,
+          "failure": "lost target grasp",
+          "reward": -1.0
+        },
+        {
+          "seed": 521017,
+          "behavior": "solver",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521017,
+          "behavior": "idle",
+          "planned": true,
+          "success": false,
+          "failure": "timeout",
+          "reward": -1.0
+        },
+        {
+          "seed": 521017,
+          "behavior": "open",
+          "planned": true,
+          "success": false,
+          "failure": "lost target grasp",
+          "reward": -1.0
+        },
+        {
+          "seed": 521017,
+          "behavior": "sweep",
+          "planned": true,
+          "success": false,
+          "failure": "lost target grasp",
+          "reward": -1.0
+        },
+        {
+          "seed": 521018,
+          "behavior": "solver",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521018,
+          "behavior": "idle",
+          "planned": true,
+          "success": false,
+          "failure": "timeout",
+          "reward": -1.0
+        },
+        {
+          "seed": 521018,
+          "behavior": "open",
+          "planned": true,
+          "success": false,
+          "failure": "lost target grasp",
+          "reward": -1.0
+        },
+        {
+          "seed": 521018,
+          "behavior": "sweep",
+          "planned": true,
+          "success": false,
+          "failure": "lost target grasp",
+          "reward": -1.0
+        },
+        {
+          "seed": 521019,
+          "behavior": "solver",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521019,
+          "behavior": "idle",
+          "planned": true,
+          "success": false,
+          "failure": "timeout",
+          "reward": -1.0
+        },
+        {
+          "seed": 521019,
+          "behavior": "open",
+          "planned": true,
+          "success": false,
+          "failure": "lost target grasp",
+          "reward": -1.0
+        },
+        {
+          "seed": 521019,
+          "behavior": "sweep",
+          "planned": true,
+          "success": false,
+          "failure": "lost target grasp",
+          "reward": -1.0
+        }
+      ]
+    },
+    "place": {
+      "start_range": [
+        412000,
+        412099
+      ],
+      "valid_starts": 100,
+      "offered_starts": 100,
+      "identical_repeats": 100,
+      "distinct": 100,
+      "stable_320": 100,
+      "idle_success": 0,
+      "early_reset_zero": 100,
+      "max_abs_idle_return": 0.004442,
+      "median_seconds": 0.20800000000000002,
+      "max_seconds": 0.3173,
+      "arms": {
+        "0": 56,
+        "1": 44
+      },
+      "variation": {
+        "stage": "place",
+        "first_seed": 412000,
+        "seeds": 100,
+        "rejected": [],
+        "shapes": {
+          "sphere": 20,
+          "cube": 25,
+          "cylinder": 31,
+          "triangle": 24
+        },
+        "directive_types": {
+          "exact_color_count": 16,
+          "all_color_shape": 37,
+          "exact_count": 20,
+          "all_size": 3,
+          "all_shape": 13,
+          "all_color": 11
+        },
+        "goal_counts": {
+          "1": 37,
+          "2": 30,
+          "4": 10,
+          "5": 3,
+          "3": 18,
+          "6": 1,
+          "8": 1
+        },
+        "lateral_gap_m": [
+          0.0015472244971491411,
+          0.011709441877701137
+        ],
+        "height_above_opening_m": [
+          0.041794024055731294,
+          0.0729305779380569
+        ]
+      },
+      "scripted_trials": [
+        {
+          "seed": 521000,
+          "behavior": "solver",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521000,
+          "behavior": "idle",
+          "planned": true,
+          "success": false,
+          "failure": "timeout",
+          "reward": -1.0
+        },
+        {
+          "seed": 521000,
+          "behavior": "open",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521000,
+          "behavior": "sweep",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521001,
+          "behavior": "solver",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521001,
+          "behavior": "idle",
+          "planned": true,
+          "success": false,
+          "failure": "timeout",
+          "reward": -1.0
+        },
+        {
+          "seed": 521001,
+          "behavior": "open",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521001,
+          "behavior": "sweep",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521002,
+          "behavior": "solver",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521002,
+          "behavior": "idle",
+          "planned": true,
+          "success": false,
+          "failure": "timeout",
+          "reward": -1.0
+        },
+        {
+          "seed": 521002,
+          "behavior": "open",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521002,
+          "behavior": "sweep",
+          "planned": true,
+          "success": false,
+          "failure": "target touched again after release",
+          "reward": -1.0
+        },
+        {
+          "seed": 521003,
+          "behavior": "solver",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521003,
+          "behavior": "idle",
+          "planned": true,
+          "success": false,
+          "failure": "timeout",
+          "reward": -1.0
+        },
+        {
+          "seed": 521003,
+          "behavior": "open",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521003,
+          "behavior": "sweep",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521004,
+          "behavior": "solver",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521004,
+          "behavior": "idle",
+          "planned": true,
+          "success": false,
+          "failure": "timeout",
+          "reward": -1.0
+        },
+        {
+          "seed": 521004,
+          "behavior": "open",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521004,
+          "behavior": "sweep",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521005,
+          "behavior": "solver",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521005,
+          "behavior": "idle",
+          "planned": true,
+          "success": false,
+          "failure": "timeout",
+          "reward": -1.0
+        },
+        {
+          "seed": 521005,
+          "behavior": "open",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521005,
+          "behavior": "sweep",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521006,
+          "behavior": "solver",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521006,
+          "behavior": "idle",
+          "planned": true,
+          "success": false,
+          "failure": "timeout",
+          "reward": -1.0
+        },
+        {
+          "seed": 521006,
+          "behavior": "open",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521006,
+          "behavior": "sweep",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521007,
+          "behavior": "solver",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521007,
+          "behavior": "idle",
+          "planned": true,
+          "success": false,
+          "failure": "timeout",
+          "reward": -1.0
+        },
+        {
+          "seed": 521007,
+          "behavior": "open",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521007,
+          "behavior": "sweep",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521008,
+          "behavior": "solver",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521008,
+          "behavior": "idle",
+          "planned": true,
+          "success": false,
+          "failure": "timeout",
+          "reward": -1.0
+        },
+        {
+          "seed": 521008,
+          "behavior": "open",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521008,
+          "behavior": "sweep",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521009,
+          "behavior": "solver",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521009,
+          "behavior": "idle",
+          "planned": true,
+          "success": false,
+          "failure": "timeout",
+          "reward": -1.0
+        },
+        {
+          "seed": 521009,
+          "behavior": "open",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521009,
+          "behavior": "sweep",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521010,
+          "behavior": "solver",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521010,
+          "behavior": "idle",
+          "planned": true,
+          "success": false,
+          "failure": "timeout",
+          "reward": -1.0
+        },
+        {
+          "seed": 521010,
+          "behavior": "open",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521010,
+          "behavior": "sweep",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521011,
+          "behavior": "solver",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521011,
+          "behavior": "idle",
+          "planned": true,
+          "success": false,
+          "failure": "timeout",
+          "reward": -1.0
+        },
+        {
+          "seed": 521011,
+          "behavior": "open",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521011,
+          "behavior": "sweep",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521012,
+          "behavior": "solver",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521012,
+          "behavior": "idle",
+          "planned": true,
+          "success": false,
+          "failure": "timeout",
+          "reward": -1.0
+        },
+        {
+          "seed": 521012,
+          "behavior": "open",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521012,
+          "behavior": "sweep",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521013,
+          "behavior": "solver",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521013,
+          "behavior": "idle",
+          "planned": true,
+          "success": false,
+          "failure": "timeout",
+          "reward": -1.0
+        },
+        {
+          "seed": 521013,
+          "behavior": "open",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521013,
+          "behavior": "sweep",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521014,
+          "behavior": "solver",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521014,
+          "behavior": "idle",
+          "planned": true,
+          "success": false,
+          "failure": "timeout",
+          "reward": -1.0
+        },
+        {
+          "seed": 521014,
+          "behavior": "open",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521014,
+          "behavior": "sweep",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521015,
+          "behavior": "solver",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521015,
+          "behavior": "idle",
+          "planned": true,
+          "success": false,
+          "failure": "timeout",
+          "reward": -1.0
+        },
+        {
+          "seed": 521015,
+          "behavior": "open",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521015,
+          "behavior": "sweep",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521016,
+          "behavior": "solver",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521016,
+          "behavior": "idle",
+          "planned": true,
+          "success": false,
+          "failure": "timeout",
+          "reward": -1.0
+        },
+        {
+          "seed": 521016,
+          "behavior": "open",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521016,
+          "behavior": "sweep",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521017,
+          "behavior": "solver",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521017,
+          "behavior": "idle",
+          "planned": true,
+          "success": false,
+          "failure": "timeout",
+          "reward": -1.0
+        },
+        {
+          "seed": 521017,
+          "behavior": "open",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521017,
+          "behavior": "sweep",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521018,
+          "behavior": "solver",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521018,
+          "behavior": "idle",
+          "planned": true,
+          "success": false,
+          "failure": "timeout",
+          "reward": -1.0
+        },
+        {
+          "seed": 521018,
+          "behavior": "open",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521018,
+          "behavior": "sweep",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521019,
+          "behavior": "solver",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521019,
+          "behavior": "idle",
+          "planned": true,
+          "success": false,
+          "failure": "timeout",
+          "reward": -1.0
+        },
+        {
+          "seed": 521019,
+          "behavior": "open",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        },
+        {
+          "seed": 521019,
+          "behavior": "sweep",
+          "planned": true,
+          "success": true,
+          "failure": "",
+          "reward": 1.0
+        }
+      ]
+    }
+  },
+  "place_invalid": [
+    {
+      "seed": 521000,
+      "parent_reset_reward": 0.0,
+      "parent_reset_success": false,
+      "wrong_side": "target lost before opening the gripper above the goal",
+      "wrong_contents": "timeout",
+      "overfill": "unavailable",
+      "underfill": "timeout"
+    },
+    {
+      "seed": 521001,
+      "parent_reset_reward": 0.0,
+      "parent_reset_success": false,
+      "wrong_side": "target lost before opening the gripper above the goal",
+      "wrong_contents": "timeout",
+      "overfill": "unavailable",
+      "underfill": "timeout"
+    },
+    {
+      "seed": 521002,
+      "parent_reset_reward": 0.0,
+      "parent_reset_success": false,
+      "wrong_side": "target lost before opening the gripper above the goal",
+      "wrong_contents": "timeout",
+      "overfill": "unavailable",
+      "underfill": "timeout"
+    },
+    {
+      "seed": 521003,
+      "parent_reset_reward": 0.0,
+      "parent_reset_success": false,
+      "wrong_side": "target lost before opening the gripper above the goal",
+      "wrong_contents": "timeout",
+      "overfill": "unavailable",
+      "underfill": "unavailable"
+    },
+    {
+      "seed": 521004,
+      "parent_reset_reward": 0.0,
+      "parent_reset_success": false,
+      "wrong_side": "target lost before opening the gripper above the goal",
+      "wrong_contents": "timeout",
+      "overfill": "unavailable",
+      "underfill": "timeout"
+    },
+    {
+      "seed": 521005,
+      "parent_reset_reward": 0.0,
+      "parent_reset_success": false,
+      "wrong_side": "target lost before opening the gripper above the goal",
+      "wrong_contents": "timeout",
+      "overfill": "unavailable",
+      "underfill": "timeout"
+    },
+    {
+      "seed": 521006,
+      "parent_reset_reward": 0.0,
+      "parent_reset_success": false,
+      "wrong_side": "target lost before opening the gripper above the goal",
+      "wrong_contents": "unavailable",
+      "overfill": "timeout",
+      "underfill": "timeout"
+    },
+    {
+      "seed": 521007,
+      "parent_reset_reward": 0.0,
+      "parent_reset_success": false,
+      "wrong_side": "target lost before opening the gripper above the goal",
+      "wrong_contents": "timeout",
+      "overfill": "unavailable",
+      "underfill": "timeout"
+    },
+    {
+      "seed": 521008,
+      "parent_reset_reward": 0.0,
+      "parent_reset_success": false,
+      "wrong_side": "target lost before opening the gripper above the goal",
+      "wrong_contents": "timeout",
+      "overfill": "unavailable",
+      "underfill": "timeout"
+    },
+    {
+      "seed": 521009,
+      "parent_reset_reward": 0.0,
+      "parent_reset_success": false,
+      "wrong_side": "target lost before opening the gripper above the goal",
+      "wrong_contents": "timeout",
+      "overfill": "timeout",
+      "underfill": "timeout"
+    },
+    {
+      "seed": 521010,
+      "parent_reset_reward": 0.0,
+      "parent_reset_success": false,
+      "wrong_side": "target lost before opening the gripper above the goal",
+      "wrong_contents": "timeout",
+      "overfill": "unavailable",
+      "underfill": "unavailable"
+    },
+    {
+      "seed": 521011,
+      "parent_reset_reward": 0.0,
+      "parent_reset_success": false,
+      "wrong_side": "target lost before opening the gripper above the goal",
+      "wrong_contents": "timeout",
+      "overfill": "timeout",
+      "underfill": "unavailable"
+    },
+    {
+      "seed": 521012,
+      "parent_reset_reward": 0.0,
+      "parent_reset_success": false,
+      "wrong_side": "target lost before opening the gripper above the goal",
+      "wrong_contents": "timeout",
+      "overfill": "unavailable",
+      "underfill": "timeout"
+    },
+    {
+      "seed": 521013,
+      "parent_reset_reward": 0.0,
+      "parent_reset_success": false,
+      "wrong_side": "target lost before opening the gripper above the goal",
+      "wrong_contents": "timeout",
+      "overfill": "unavailable",
+      "underfill": "timeout"
+    },
+    {
+      "seed": 521014,
+      "parent_reset_reward": 0.0,
+      "parent_reset_success": false,
+      "wrong_side": "target lost before opening the gripper above the goal",
+      "wrong_contents": "timeout",
+      "overfill": "unavailable",
+      "underfill": "timeout"
+    },
+    {
+      "seed": 521015,
+      "parent_reset_reward": 0.0,
+      "parent_reset_success": false,
+      "wrong_side": "target lost before opening the gripper above the goal",
+      "wrong_contents": "timeout",
+      "overfill": "unavailable",
+      "underfill": "timeout"
+    },
+    {
+      "seed": 521016,
+      "parent_reset_reward": 0.0,
+      "parent_reset_success": false,
+      "wrong_side": "target lost before opening the gripper above the goal",
+      "wrong_contents": "timeout",
+      "overfill": "timeout",
+      "underfill": "unavailable"
+    },
+    {
+      "seed": 521017,
+      "parent_reset_reward": 0.0,
+      "parent_reset_success": false,
+      "wrong_side": "target lost before opening the gripper above the goal",
+      "wrong_contents": "timeout",
+      "overfill": "unavailable",
+      "underfill": "timeout"
+    },
+    {
+      "seed": 521018,
+      "parent_reset_reward": 0.0,
+      "parent_reset_success": false,
+      "wrong_side": "target lost before opening the gripper above the goal",
+      "wrong_contents": "timeout",
+      "overfill": "unavailable",
+      "underfill": "timeout"
+    },
+    {
+      "seed": 521019,
+      "parent_reset_reward": 0.0,
+      "parent_reset_success": false,
+      "wrong_side": "target lost before opening the gripper above the goal",
+      "wrong_contents": "timeout",
+      "overfill": "unavailable",
+      "underfill": "unavailable"
+    }
+  ],
+  "place_open_sweep_physics_contacts": [
+    {
+      "seed": 521000,
+      "separated": true,
+      "robot_recontact": false,
+      "robot_contact_during_sweep": false,
+      "success_before_sweep": false,
+      "sitting_in_box_before_sweep": true,
+      "success": true,
+      "failure": ""
+    },
+    {
+      "seed": 521001,
+      "separated": true,
+      "robot_recontact": false,
+      "robot_contact_during_sweep": false,
+      "success_before_sweep": false,
+      "sitting_in_box_before_sweep": false,
+      "success": true,
+      "failure": ""
+    },
+    {
+      "seed": 521002,
+      "separated": true,
+      "robot_recontact": true,
+      "robot_contact_during_sweep": true,
+      "success_before_sweep": false,
+      "sitting_in_box_before_sweep": false,
+      "success": false,
+      "failure": "target touched again after release"
+    },
+    {
+      "seed": 521003,
+      "separated": true,
+      "robot_recontact": false,
+      "robot_contact_during_sweep": false,
+      "success_before_sweep": false,
+      "sitting_in_box_before_sweep": true,
+      "success": true,
+      "failure": ""
+    },
+    {
+      "seed": 521004,
+      "separated": true,
+      "robot_recontact": false,
+      "robot_contact_during_sweep": false,
+      "success_before_sweep": false,
+      "sitting_in_box_before_sweep": true,
+      "success": true,
+      "failure": ""
+    },
+    {
+      "seed": 521005,
+      "separated": true,
+      "robot_recontact": false,
+      "robot_contact_during_sweep": false,
+      "success_before_sweep": false,
+      "sitting_in_box_before_sweep": true,
+      "success": true,
+      "failure": ""
+    },
+    {
+      "seed": 521006,
+      "separated": true,
+      "robot_recontact": false,
+      "robot_contact_during_sweep": false,
+      "success_before_sweep": false,
+      "sitting_in_box_before_sweep": true,
+      "success": true,
+      "failure": ""
+    },
+    {
+      "seed": 521007,
+      "separated": true,
+      "robot_recontact": false,
+      "robot_contact_during_sweep": false,
+      "success_before_sweep": false,
+      "sitting_in_box_before_sweep": true,
+      "success": true,
+      "failure": ""
+    },
+    {
+      "seed": 521008,
+      "separated": true,
+      "robot_recontact": false,
+      "robot_contact_during_sweep": false,
+      "success_before_sweep": false,
+      "sitting_in_box_before_sweep": true,
+      "success": true,
+      "failure": ""
+    },
+    {
+      "seed": 521009,
+      "separated": true,
+      "robot_recontact": false,
+      "robot_contact_during_sweep": false,
+      "success_before_sweep": false,
+      "sitting_in_box_before_sweep": true,
+      "success": true,
+      "failure": ""
+    },
+    {
+      "seed": 521010,
+      "separated": true,
+      "robot_recontact": false,
+      "robot_contact_during_sweep": false,
+      "success_before_sweep": false,
+      "sitting_in_box_before_sweep": false,
+      "success": true,
+      "failure": ""
+    },
+    {
+      "seed": 521011,
+      "separated": true,
+      "robot_recontact": false,
+      "robot_contact_during_sweep": false,
+      "success_before_sweep": false,
+      "sitting_in_box_before_sweep": true,
+      "success": true,
+      "failure": ""
+    },
+    {
+      "seed": 521012,
+      "separated": true,
+      "robot_recontact": false,
+      "robot_contact_during_sweep": false,
+      "success_before_sweep": false,
+      "sitting_in_box_before_sweep": true,
+      "success": true,
+      "failure": ""
+    },
+    {
+      "seed": 521013,
+      "separated": true,
+      "robot_recontact": false,
+      "robot_contact_during_sweep": false,
+      "success_before_sweep": false,
+      "sitting_in_box_before_sweep": true,
+      "success": true,
+      "failure": ""
+    },
+    {
+      "seed": 521014,
+      "separated": true,
+      "robot_recontact": false,
+      "robot_contact_during_sweep": false,
+      "success_before_sweep": false,
+      "sitting_in_box_before_sweep": true,
+      "success": true,
+      "failure": ""
+    },
+    {
+      "seed": 521015,
+      "separated": true,
+      "robot_recontact": false,
+      "robot_contact_during_sweep": false,
+      "success_before_sweep": false,
+      "sitting_in_box_before_sweep": true,
+      "success": true,
+      "failure": ""
+    },
+    {
+      "seed": 521016,
+      "separated": true,
+      "robot_recontact": false,
+      "robot_contact_during_sweep": false,
+      "success_before_sweep": false,
+      "sitting_in_box_before_sweep": true,
+      "success": true,
+      "failure": ""
+    },
+    {
+      "seed": 521017,
+      "separated": true,
+      "robot_recontact": false,
+      "robot_contact_during_sweep": false,
+      "success_before_sweep": false,
+      "sitting_in_box_before_sweep": true,
+      "success": true,
+      "failure": ""
+    },
+    {
+      "seed": 521018,
+      "separated": true,
+      "robot_recontact": false,
+      "robot_contact_during_sweep": false,
+      "success_before_sweep": false,
+      "sitting_in_box_before_sweep": false,
+      "success": true,
+      "failure": ""
+    },
+    {
+      "seed": 521019,
+      "separated": true,
+      "robot_recontact": false,
+      "robot_contact_during_sweep": false,
+      "success_before_sweep": false,
+      "sitting_in_box_before_sweep": true,
+      "success": true,
+      "failure": ""
+    }
+  ],
+  "official_185k_pick": [
+    {
+      "seed": 639000,
+      "correct": "success",
+      "wrong_object": "rejected",
+      "wrong_arm": "rejected",
+      "lift_no_contact": "rejected"
+    },
+    {
+      "seed": 639001,
+      "correct": "success",
+      "wrong_object": "rejected",
+      "wrong_arm": "rejected",
+      "lift_no_contact": "rejected"
+    },
+    {
+      "seed": 639002,
+      "correct": "success",
+      "wrong_object": "rejected",
+      "wrong_arm": "rejected",
+      "lift_no_contact": "rejected"
+    },
+    {
+      "seed": 639003,
+      "correct": "success",
+      "wrong_object": "rejected",
+      "wrong_arm": "rejected",
+      "lift_no_contact": "rejected"
+    },
+    {
+      "seed": 639004,
+      "correct": "success",
+      "wrong_object": "rejected",
+      "wrong_arm": "rejected",
+      "lift_no_contact": "rejected"
+    },
+    {
+      "seed": 639005,
+      "correct": "success",
+      "wrong_object": "rejected",
+      "wrong_arm": "rejected",
+      "lift_no_contact": "rejected"
+    },
+    {
+      "seed": 639006,
+      "correct": "success",
+      "wrong_object": "rejected",
+      "wrong_arm": "rejected",
+      "lift_no_contact": "rejected"
+    },
+    {
+      "seed": 639007,
+      "correct": "success",
+      "wrong_object": "rejected",
+      "wrong_arm": "rejected",
+      "lift_no_contact": "rejected"
+    },
+    {
+      "seed": 639008,
+      "correct": "success",
+      "wrong_object": "rejected",
+      "wrong_arm": "rejected",
+      "lift_no_contact": "rejected"
+    },
+    {
+      "seed": 639009,
+      "correct": "success",
+      "wrong_object": "rejected",
+      "wrong_arm": "rejected",
+      "lift_no_contact": "rejected"
+    },
+    {
+      "seed": 639010,
+      "correct": "success",
+      "wrong_object": "rejected",
+      "wrong_arm": "rejected",
+      "lift_no_contact": "rejected"
+    },
+    {
+      "seed": 639011,
+      "correct": "success",
+      "wrong_object": "rejected",
+      "wrong_arm": "rejected",
+      "lift_no_contact": "rejected"
+    },
+    {
+      "seed": 639012,
+      "correct": "success",
+      "wrong_object": "rejected",
+      "wrong_arm": "rejected",
+      "lift_no_contact": "rejected"
+    },
+    {
+      "seed": 639013,
+      "correct": "success",
+      "wrong_object": "rejected",
+      "wrong_arm": "rejected",
+      "lift_no_contact": "rejected"
+    },
+    {
+      "seed": 639014,
+      "correct": "success",
+      "wrong_object": "rejected",
+      "wrong_arm": "rejected",
+      "lift_no_contact": "rejected"
+    },
+    {
+      "seed": 639015,
+      "correct": "success",
+      "wrong_object": "rejected",
+      "wrong_arm": "rejected",
+      "lift_no_contact": "rejected"
+    },
+    {
+      "seed": 639016,
+      "correct": "success",
+      "wrong_object": "rejected",
+      "wrong_arm": "rejected",
+      "lift_no_contact": "rejected"
+    },
+    {
+      "seed": 639017,
+      "correct": "success",
+      "wrong_object": "rejected",
+      "wrong_arm": "rejected",
+      "lift_no_contact": "rejected"
+    },
+    {
+      "seed": 639018,
+      "correct": "success",
+      "wrong_object": "rejected",
+      "wrong_arm": "rejected",
+      "lift_no_contact": "rejected"
+    },
+    {
+      "seed": 639019,
+      "correct": "success",
+      "wrong_object": "rejected",
+      "wrong_arm": "rejected",
+      "lift_no_contact": "rejected"
+    }
+  ],
+  "parent_replay": [
+    {
+      "episode": "episode_019f18ff-2a9c-7690-b602-b8766b485962",
+      "frames": 649,
+      "first_success": false,
+      "ever_success": true,
+      "old_final": true,
+      "new_final": true,
+      "changed_frame_verdicts": 0,
+      "changed_frame_scores": 0
+    },
+    {
+      "episode": "episode_019f18ff-caa7-728b-927f-ccc100a703fe",
+      "frames": 2836,
+      "first_success": false,
+      "ever_success": true,
+      "old_final": false,
+      "new_final": false,
+      "changed_frame_verdicts": 0,
+      "changed_frame_scores": 0
+    },
+    {
+      "episode": "episode_019f1902-92de-7ca3-bc44-fc0d8112434f",
+      "frames": 734,
+      "first_success": false,
+      "ever_success": false,
+      "old_final": false,
+      "new_final": false,
+      "changed_frame_verdicts": 0,
+      "changed_frame_scores": 0
+    },
+    {
+      "episode": "episode_019f1902-f660-7396-9c15-5758af20b8ee",
+      "frames": 838,
+      "first_success": false,
+      "ever_success": true,
+      "old_final": true,
+      "new_final": true,
+      "changed_frame_verdicts": 0,
+      "changed_frame_scores": 0
+    },
+    {
+      "episode": "episode_019f1903-bd28-706d-9d2a-76c1cbbd7241",
+      "frames": 2035,
+      "first_success": false,
+      "ever_success": true,
+      "old_final": true,
+      "new_final": true,
+      "changed_frame_verdicts": 0,
+      "changed_frame_scores": 0
+    },
+    {
+      "episode": "episode_019f1904-a195-74f7-9b94-6372526a4f7d",
+      "frames": 1218,
+      "first_success": false,
+      "ever_success": false,
+      "old_final": false,
+      "new_final": false,
+      "changed_frame_verdicts": 0,
+      "changed_frame_scores": 0
+    }
+  ],
+  "policy": {
+    "completed": 0,
+    "rate": null
+  },
+  "overfill_additional": {
+    "seed_range": [
+      522000,
+      522099
+    ],
+    "offered": 100,
+    "physical_plans": 20,
+    "outcomes": {
+      "unavailable": 80,
+      "timeout": 19,
+      "target touched again after release": 1
+    },
+    "applicable_seeds": [
+      522006,
+      522014,
+      522020,
+      522021,
+      522026,
+      522027,
+      522033,
+      522037,
+      522038,
+      522043,
+      522052,
+      522057,
+      522064,
+      522065,
+      522071,
+      522078,
+      522084,
+      522085,
+      522089,
+      522090
+    ]
+  }
+}

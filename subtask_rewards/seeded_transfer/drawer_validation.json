@@ -1,0 +1,241 @@
+{
+  "open": {
+    "start_audit": {
+      "offered": 100,
+      "accepted": 100,
+      "distinct": 100,
+      "exact": 100,
+      "matches_on_rejections": 0,
+      "stays_after_320": 100,
+      "idle_successes": 0,
+      "idle_terminals": 0,
+      "max_seconds": 0.5302,
+      "median_seconds": 0.1593,
+      "target_index_counts": {
+        "1": 44,
+        "2": 14,
+        "0": 37,
+        "3": 5
+      },
+      "arms": {
+        "-1": 100
+      },
+      "rejected": {},
+      "idle_threshold_failures": []
+    },
+    "heldout": {
+      "solver": {
+        "offered": 20,
+        "valid": 20,
+        "planned": 17,
+        "success": 14,
+        "mean_planned_chunk_return": 1.0488
+      },
+      "idle": {
+        "offered": 20,
+        "valid": 20,
+        "planned": 20,
+        "success": 0,
+        "mean_planned_chunk_return": -1.0
+      },
+      "open": {
+        "offered": 20,
+        "valid": 20,
+        "planned": 20,
+        "success": 0,
+        "mean_planned_chunk_return": -1.0
+      },
+      "sweep": {
+        "offered": 20,
+        "valid": 20,
+        "planned": 20,
+        "success": 0,
+        "mean_planned_chunk_return": 0.0
+      }
+    }
+  },
+  "extract": {
+    "start_audit": {
+      "offered": 100,
+      "accepted": 83,
+      "distinct": 83,
+      "exact": 83,
+      "matches_on_rejections": 17,
+      "stays_after_320": 81,
+      "idle_successes": 0,
+      "idle_terminals": 0,
+      "max_seconds": 2.4287,
+      "median_seconds": 0.3728,
+      "target_index_counts": {
+        "1": 38,
+        "0": 29,
+        "2": 13,
+        "3": 3
+      },
+      "arms": {
+        "-1": 79,
+        "1": 4
+      },
+      "rejected": {
+        "412001": "could not build a extract start for seed 412001: ['unreachable pregrasp', 'unreachable pregrasp', 'unreachable pregrasp']",
+        "412013": "could not build a extract start for seed 412013: ['unreachable pregrasp', 'unreachable pregrasp', 'unreachable pregrasp']",
+        "412018": "could not build a extract start for seed 412018: ['unreachable pregrasp', 'unreachable pregrasp', 'unreachable pregrasp']",
+        "412020": "could not build a extract start for seed 412020: ['unreachable pregrasp', 'unreachable pregrasp', 'unreachable pregrasp']",
+        "412025": "could not build a extract start for seed 412025: ['unreachable pregrasp', 'unreachable pregrasp', 'unreachable pregrasp']",
+        "412027": "could not build a extract start for seed 412027: ['unreachable pregrasp', 'unreachable pregrasp', 'unreachable pregrasp']",
+        "412045": "could not build a extract start for seed 412045: ['unreachable pregrasp', 'cabinet blocks the sampled grasp', 'unreachable pregrasp']",
+        "412049": "could not build a extract start for seed 412049: ['unreachable pregrasp', 'unreachable pregrasp', 'unreachable pregrasp']",
+        "412050": "could not build a extract start for seed 412050: ['unreachable pregrasp', 'unreachable pregrasp', 'unreachable pregrasp']",
+        "412056": "could not build a extract start for seed 412056: ['unreachable pregrasp', 'cabinet blocks the sampled grasp', 'unreachable pregrasp']",
+        "412059": "could not build a extract start for seed 412059: ['unreachable pregrasp', 'unreachable pregrasp', 'unreachable pregrasp']",
+        "412065": "could not build a extract start for seed 412065: ['unreachable pregrasp', 'unreachable pregrasp', 'unreachable pregrasp']",
+        "412078": "could not build a extract start for seed 412078: ['unreachable pregrasp', 'unreachable pregrasp', 'unreachable pregrasp']",
+        "412084": "could not build a extract start for seed 412084: ['unreachable pregrasp', 'unreachable pregrasp', 'unreachable pregrasp']",
+        "412086": "could not build a extract start for seed 412086: ['unreachable pregrasp', 'cabinet blocks the sampled grasp', 'unreachable pregrasp']",
+        "412093": "could not build a extract start for seed 412093: ['target is not exposed in the open drawer', 'unreachable pregrasp', 'unreachable pregrasp']",
+        "412094": "could not build a extract start for seed 412094: ['unreachable pregrasp', 'unreachable pregrasp', 'unreachable pregrasp']"
+      },
+      "idle_threshold_failures": []
+    },
+    "heldout": {
+      "solver": {
+        "offered": 20,
+        "valid": 18,
+        "planned": 17,
+        "success": 0,
+        "mean_planned_chunk_return": 0.0
+      },
+      "idle": {
+        "offered": 20,
+        "valid": 18,
+        "planned": 18,
+        "success": 0,
+        "mean_planned_chunk_return": -1.0
+      },
+      "open": {
+        "offered": 20,
+        "valid": 18,
+        "planned": 18,
+        "success": 0,
+        "mean_planned_chunk_return": -1.0
+      },
+      "sweep": {
+        "offered": 20,
+        "valid": 18,
+        "planned": 17,
+        "success": 0,
+        "mean_planned_chunk_return": 0.0
+      }
+    }
+  },
+  "place": {
+    "start_audit": {
+      "offered": 100,
+      "accepted": 88,
+      "distinct": 88,
+      "exact": 88,
+      "matches_on_rejections": 12,
+      "stays_after_320": 86,
+      "idle_successes": 0,
+      "idle_terminals": 2,
+      "max_seconds": 2.6282,
+      "median_seconds": 0.90935,
+      "target_index_counts": {
+        "1": 31,
+        "2": 15,
+        "0": 37,
+        "3": 5
+      },
+      "arms": {
+        "0": 46,
+        "1": 42
+      },
+      "rejected": {
+        "412016": "could not build a place start for seed 412016: ['no IK (pos err 0.0004 m, rot err 0.477 rad)', 'gripper/object pose collides with something', 'gripper/object pose collides with something']",
+        "412027": "could not build a place start for seed 412027: ['gripper/object pose collides with something', 'gripper/object pose collides with something', 'drawer not held by both fingers']",
+        "412040": "could not build a place start for seed 412040: ['gripper/object pose collides with something', 'no IK (pos err 0.0003 m, rot err 0.358 rad)', 'gripper/object pose collides with something']",
+        "412051": "could not build a place start for seed 412051: ['gripper/object pose collides with something', 'drawer not held by both fingers', 'drawer not held by both fingers']",
+        "412064": "could not build a place start for seed 412064: ['gripper/object pose collides with something', 'gripper/object pose collides with something', 'drawer slipped (drift 0.034 m, speed 0.004 m/s)']",
+        "412067": "could not build a place start for seed 412067: ['no IK (pos err 0.0001 m, rot err 0.109 rad)', 'no IK (pos err 0.0003 m, rot err 0.402 rad)', 'no IK (pos err 0.0002 m, rot err 0.399 rad)']",
+        "412070": "could not build a place start for seed 412070: ['gripper/object pose collides with something', 'gripper/object pose collides with something', 'no IK (pos err 0.0029 m, rot err 0.719 rad)']",
+        "412077": "could not build a place start for seed 412077: ['held drawer touches something else', 'no IK (pos err 0.0002 m, rot err 0.746 rad)', 'gripper/object pose collides with something']",
+        "412079": "could not build a place start for seed 412079: ['drawer slipped (drift 0.036 m, speed 0.001 m/s)', 'no IK (pos err 0.0001 m, rot err 0.284 rad)', 'gripper/object pose collides with something']",
+        "412082": "could not build a place start for seed 412082: ['drawer slipped (drift 0.020 m, speed 0.001 m/s)', 'gripper/object pose collides with something', 'previous instruction target outside bin']",
+        "412083": "could not build a place start for seed 412083: ['gripper/object pose collides with something', 'drawer slipped (drift 0.072 m, speed 0.001 m/s)', 'no IK (pos err 0.0000 m, rot err 0.137 rad)']",
+        "412086": "could not build a place start for seed 412086: ['gripper/object pose collides with something', 'gripper/object pose collides with something', 'gripper/object pose collides with something']"
+      },
+      "idle_threshold_failures": [
+        412031,
+        412073,
+        412074
+      ]
+    },
+    "heldout": {
+      "solver": {
+        "offered": 20,
+        "valid": 19,
+        "planned": 17,
+        "success": 6,
+        "mean_planned_chunk_return": 0.1747
+      },
+      "idle": {
+        "offered": 20,
+        "valid": 19,
+        "planned": 19,
+        "success": 0,
+        "mean_planned_chunk_return": -0.9992
+      },
+      "open": {
+        "offered": 20,
+        "valid": 19,
+        "planned": 19,
+        "success": 0,
+        "mean_planned_chunk_return": -1.0001
+      },
+      "sweep": {
+        "offered": 20,
+        "valid": 19,
+        "planned": 18,
+        "success": 0,
+        "mean_planned_chunk_return": -0.946
+      }
+    }
+  },
+  "seeds": {
+    "starts": [
+      412000,
+      412099
+    ],
+    "scripted": [
+      521000,
+      521019
+    ],
+    "stock_probes": [
+      520800,
+      520819
+    ],
+    "fresh_worker_requested": 529100
+  },
+  "stock_probes": {
+    "initial_success": {
+      "positive": 0,
+      "tried": 20
+    },
+    "idle_success": {
+      "positive": 0,
+      "tried": 20
+    },
+    "wrong_success": {
+      "positive": 0,
+      "tried": 15
+    },
+    "prefix_only": {
+      "positive": 0,
+      "tried": 20
+    },
+    "all_targets_in_region": {
+      "positive": 20,
+      "tried": 20
+    }
+  }
+}

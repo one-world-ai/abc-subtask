@@ -21,6 +21,7 @@ TASKS = {
     "turn_mug_right_side_up", "put_plastic_bottles_in_bin", "sort_lego_blocks", "grab_specific_object_from_clutter",
     "put_relative", "sort_nuts_and_bolts", "sweep_away_paper_scraps_from_table", "inhand_transfer_item_to_other_side",
     "open_drawer", "close_drawer", "hang_mug_on_mug_rack", "load_plates_into_dish_rack",
+    "multi_drawer_search", "count_into_opaque_box", "put_fruit_on_plate", "pouring", "throw_plastic_bottles_in_bin",
 }
 # Real2Gym stage tasks (task_eval/r2g_subtask.py, R2G_STAGE_TASKS): reach / pick / carry / place each
 from abc_sim.task_eval.r2g_subtask import R2G_STAGE_TASKS  # noqa: E402
@@ -35,7 +36,7 @@ def test_every_subtask_module_registers_itself():
     for name, cls in evaluators.items():
         assert issubclass(cls, SubtaskEvaluator) and cls.NAME == name and cls.ENV_TASK, cls
     specs = subtask_specs()
-    assert len(specs) == 53 + 4 * len(R2G_TASKS), len(specs)  # 53 ABC stages + 4 per Real2Gym task
+    assert len(specs) == 68 + 4 * len(R2G_TASKS), len(specs)  # 53 existing ABC stage specs + 15 seeded specs + 4 per Real2Gym task
     assert len({s.name for s in specs}) == len(specs)
 
 

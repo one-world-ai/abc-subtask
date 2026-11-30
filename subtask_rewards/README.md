@@ -1,6 +1,8 @@
 # ABC subtask rewards — task queue
 
 **Using the rewards for RL: see [QUICKSTART.md](QUICKSTART.md)** (usable stages, minimal loop, saved starts, paths).
+**Seed-generated environments and verification results: [15 changes and two existing picks](SEEDED_TASKS.md).**
+
 **Adding a task (ABC or Real2Gym) and the agent skills: see [ADDING_A_TASK.md](ADDING_A_TASK.md).**
 
 Real2Gym tasks (Yuyang's scenes, env ids `r2g_<task>__<stage>`): 10 tasks, 33 of 40 stages usable; one shared stage
@@ -21,11 +23,11 @@ Shared kit: `abc_sim/task_eval/stagekit/` (extracted 2026-11-13; mug flip verifi
 | 6 | sort_nuts_and_bolts | nuts_bolts | A | 0/10 | all PASSED: pick/carry; reach (user G5 exception: push hack 15/20 as expected, 0 hack +1); drop amended to low release only (≤ 5 mm above floor, else −1 "released too high"): solver 15/20, 0 numerical, 0/100 hack +1, margin 0.80; **handoff added 2026-11-14** for cross-side parts (all bolts, 15.7 % of seeds): handoff 16/20 margin 0.88, cross carry 20/20 margin 1.33, cross drop 15/20 margin 0.91, 0 hack +1; cross-side E2E chain 0/30 → 15/30 |
 | 7 | hang_mug_on_mug_rack | mug_rack | F | 0/10 | DONE 2026-11-14 — pick PASSED (starts 87/100, solver 18/20, margin 0.97); reach STOPPED by the letter of G5 (push touches = approved goal); align/insert/release STOPPED at G3 (66/36/51 of 100 after 3 rounds: hang-orientation pinches slip, build time); seeds 1200M |
 | 8 | open_drawer / close_drawer | drawer | C | none | DONE 2026-11-14: open reach/grasp/release + close reach/release PASSED; open pull + close push STOPPED at G5 (two-arm wrong-drawer hack not executable; user may accept) |
-| 9 | sweep_away_paper_scraps_from_table | sweep | E | 10/60 → **7/60** with fixed scorer | chain H (hand pick, user-approved 2026-11-14) DONE — reach/pick/carry/drop all PASSED; starts 100/93/89/85; solver 20/20/15/20; tool chain deferred |
+| 9 | sweep_away_paper_scraps_from_table | sweep | E | 10/60 → **7/60** with fixed scorer | chain H (hand pick, user-approved 2026-11-14) DONE — reach/pick/carry/drop all PASSED; starts 100/93/89/85; solver 20/20/15/20; six additional [tool stages and their validation](sweep/tool_validation.md) |
 | 10 | inhand_transfer_item_to_other_side | inhand | D | 1/10 (real handoff) | **PARTIAL** (2026-11-14) — reach/pick/present/handoff/place PASSED (reach under the planned-runs G5 rule); carry STOPPED at G5 (giver shoves the receiver's gripper: +1 on 2/20; fix on hold). Task-independent `handoff_stage.py`; grasp site found 3 cm off the finger pads
 | 11 | load_plates_into_dish_rack | dishrack | F | 3/60 → **1/60** with fixed scorer | STOPPED (2026-11-14) — reach/pick at G1 (no table pick); carry G3 65/100, insert G3 72/100 (IK reach of upright held plates); release G4/G5 (scripted release keeps the plate in the rack on 8/16 planned; margin 0.07). Code + 14 tests in place. |
 
-Later: put_markers_in_{top,middle,bottom}_drawer (needs a scorer; after drawer). Out: conveyor_pick, multi_drawer_search,
+Later: put_markers_in_{top,middle,bottom}_drawer (needs a scorer; after drawer). Outside the original queue: conveyor_pick, multi_drawer_search,
 chess, pouring, count_*, spell_*, ball_tray, build_wood_block_tower.
 
 ## Status review 2026-11-13
