@@ -69,6 +69,7 @@ class SeededTransfer(SubtaskEvaluator):
 
     SEEDED_RESET = True
     TARGET_KEY = "target"
+    start_attempts = 8
     settle_seconds = 0.25
     budget_seconds = 16.0
 
@@ -104,7 +105,7 @@ class SeededTransfer(SubtaskEvaluator):
         """Try bounded seed-derived candidates and return only transient simulation state."""
         gen = np.random.default_rng(seed)
         reasons = []
-        for _ in range(8):
+        for _ in range(self.start_attempts):
             env.reset_base(seed)
             ev = env.subtask
             target = ev.select_target(gen)
@@ -120,6 +121,7 @@ class SeededTransfer(SubtaskEvaluator):
             mujoco.mj_getState(env.model, env.data, state, STATE_SPEC)
             return dict(
                 seed=seed,
+                reset_family=ev.reset_family,
                 state=state,
                 rest_height=rest,
                 labels=[],

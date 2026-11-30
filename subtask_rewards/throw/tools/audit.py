@@ -82,6 +82,7 @@ def scripted_throw(env, arm):
     for _ in range(7):
         env.step(action, render_obs=False)
     released = False
+    cleared = False
     for step in range(650):
         if not released:
             desired = start.copy()
@@ -95,6 +96,15 @@ def scripted_throw(env, arm):
             if gap < 0.068 or step >= 18:
                 action[7 * arm + 6] = 1.0
                 released = True
+        elif ev.flight and not cleared:
+            # The bottle is airborne. Retract the open hand away from the flight path.
+            retreat = d.subtree_com[ev.scene.bodies[ev.target]].copy()
+            retreat[:2] -= direction * .06
+            retreat[2] += .04
+            q, pos_err, rot_err = command(retreat)
+            if q is not None and pos_err < .01 and rot_err < .20:
+                action = hold_action(env, arm, q, 1.)
+            cleared = True
         env.step(action, render_obs=False)
         if ev.success or ev.failure:
             return ev.failure or "success"

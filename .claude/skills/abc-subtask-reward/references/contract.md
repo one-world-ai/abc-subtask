@@ -3,6 +3,8 @@
 Extracted from mug flip on 2026-11-13; mug flip now runs on it (tests, saved starts and scripted rollouts are
 bit-identical to before). Read the kit's docstrings; this is the map.
 
+New stages expose progress only in diagnostics. Both the step and chunk reward are zero until termination. The historical kit modes below implement shaping; a new stage using the kit must explicitly implement the terminal-only contract.
+
 ## Kit
 | module | what |
 |---|---|
@@ -43,3 +45,16 @@ Specs: **do not edit `task_specs.py` or `task_eval/registry.py`.** `abc_sim/task
 `STAGE_PROMPTS`, `evaluator_options=(("stage", s),)`); only list the stages that should be registered. Duplicate
 names or prompts fail at first lookup. Rules: goal of stage k ⇔ classify ≥ k+1; the final goal reuses the
 stock evaluator's per-object success.
+
+## OmniReset families
+
+Use UWLab's [reset configurations](https://github.com/UW-Lab/UWLab/blob/2b40afb9693d46bc1b1a91c7ba95e03c04daa60d/source/uwlab_tasks/uwlab_tasks/manager_based/manipulation/omnireset/config/ur5e_robotiq_2f85/reset_states_cfg.py) and [sampling events](https://github.com/UW-Lab/UWLab/blob/2b40afb9693d46bc1b1a91c7ba95e03c04daa60d/source/uwlab_tasks/uwlab_tasks/manager_based/manipulation/omnireset/mdp/events.py) as the implementation reference. Retain the stage's object identity, tool ownership, contents and unfinished goal in every draw.
+
+| Family | Sample and verify |
+|---|---|
+| Reaching | Sample the workspace pose of the free hand. The object rests on its support and the hand is free of contact. |
+| Near Object | Place the free hand at a seeded offset from a feasible grasp on the target. Verify clearance and that the grasp stage is unfinished. |
+| Stable Grasp | Sample the held object's reachable pose, construct the grasp, close and hold under normal gravity. Verify the contacts on the target. |
+| Near Goal | Sample a feasible state near the stage goal. Use task geometry and physically valid goal-relative offsets or perturbations. Verify prerequisites, stability, absence of success and passive auto-completion under the intended hold. |
+
+UWLab records candidates into datasets. ABC adapts the proposal and rejection logic to fresh MuJoCo resets with a local seeded generator. Declare only families actually used, tag accepted states with `reset_family`, and preserve invalid draws and reasons in the audit. Being physically close to the goal alone does not change a Stable Grasp sample's family.

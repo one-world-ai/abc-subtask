@@ -459,6 +459,8 @@ class MuJoCoYAMEnv(gym.Env):
                  labels=np.asarray(start["labels"]))
         self.prompt = ev.stage_prompt()
         info.update(subtask=ev.stage_name, target=target, arm=int(start.get("arm", -1)), prompt=self.prompt)
+        if "reset_family" in start:
+            info["reset_family"] = start["reset_family"]
         info[ev.TARGET_KEY] = target
         return self.get_obs(), info
 

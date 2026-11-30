@@ -1,5 +1,11 @@
 # Held pour verification
 
+## Current seeded distributions (2026-11-29)
+
+The current pour uses `stable_grasp`. The previous 50/50 held/near-goal mixture has been replaced by sampling a held upright mug across the YAM workspace. [Current physical verification and seed ranges](../seeded_transfer/omnireset_validation.md).
+
+## Previous seeded distribution and measurements (2026-11-24)
+
 Environment `pouring__pour`. The original canonical identifier is preserved. The deterministic reset implementation and the sparse reward were exercised in CPU MuJoCo 3.8.1. Version pins, seed splits, exact counts and old/new episode verdicts are in [summary.json](summary.json). Scripted verification passed. Checkpoint readiness is pending.
 
 | Gate | Measured result |

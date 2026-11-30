@@ -1,5 +1,11 @@
 # Named fruit placement verification
 
+## Current seeded distributions (2026-11-29)
+
+The current fruit carry uses `stable_grasp`; fruit place uses `near_goal` and checks a physically settled temporary goal before sampling a grasp. [Current physical verification and seed ranges](../seeded_transfer/omnireset_validation.md).
+
+## Previous seeded distribution and measurements (2026-11-24)
+
 The two fresh-reset environments use the same named target and randomized fruit/plate scene as the full task. `put_fruit_on_plate__pick` already exists in the 185k catalog. The new identifiers are `put_fruit_on_plate__carry` and `put_fruit_on_plate__place`. The scripted stage checks passed. Training recommendations await actual checkpoint trials. Exact seeds, timings, scores, failed seeds and software versions are in [summary.json](summary.json).
 
 | Gate | Carry | Place |

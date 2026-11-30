@@ -7,6 +7,8 @@ from abc_sim.randomization.tasks.multi_drawer_search import (
     _MULTI_DRAWER_SEARCH_DRAWER_JOINT_BY_DRAWER,
 )
 from abc_sim.task_eval.stagekit.scene import ObjectScene, subtree
+from abc_sim.task_eval.stagekit.omnireset import sample_near_goal, sample_reaching_arm
+from abc_sim.task_eval.stagekit.holding import set_object_pose
 from abc_sim.task_eval.drawer_starts import approach_dir, frame, link6_for_pinch
 from abc_sim.task_eval.stagekit import (
     ARMS,
@@ -33,6 +35,11 @@ class DrawerSearchSubtask(SeededTransfer):
         "extract": "Grasp and lift the named object out of the open drawer.",
         "place": "Put the named object in the collection bin and release it.",
     }
+
+    @property
+    def reset_family(self):
+        """Identify the physical starting distribution for the active drawer stage."""
+        return {"open": "reaching", "extract": "near_object", "place": "near_goal"}[self.stage_name]
 
     @property
     def budget_seconds(self):
@@ -114,17 +121,32 @@ class DrawerSearchSubtask(SeededTransfer):
         """Sample a closed search, an exposed target, or a held target clear of its source."""
         data = env.data
         previous = {item["joint"] for item in self.sequence[:target]}
+        floor = data.geom_xpos[self.floor].copy()
+        half = self.model.site_size[self.site]
+        phase = rng.uniform(-np.pi, np.pi)
         for i in range(target):
             address = self.scene.qpos_adr[i]
-            floor = data.geom_xpos[self.floor].copy()
-            data.qpos[address : address + 3] = floor + rng.uniform(
-                [-0.025, -0.025, 0.033], [0.025, 0.025, 0.075]
-            )
+            # Deposit previous deliveries in separate, seed-rotated parts of the bin.
+            angle = phase + 2*np.pi*i/target
+            xy = .50 * half[:2] * [np.cos(angle), np.sin(angle)]
+            data.qpos[address : address + 3] = floor + np.r_[xy, rng.uniform(.065, .095)]
             data.qvel[self.scene.dof_adr[i] : self.scene.dof_adr[i] + 6] = 0
+            mujoco.mj_forward(self.model, data)
+            settle(env, 24)
+            if not self.inside(data,i) or not self.supported_in_bin(data,i):
+                return -1, "previous delivery did not settle on a support inside the bin"
         mujoco.mj_forward(self.model, data)
         if self.stage_name == "open":
             settle(env, 20)
-            return -1, ""
+            arm = int(rng.integers(2))
+            if not sample_reaching_arm(env, arm, rng):
+                return arm, "no stable free-hand workspace pose"
+            wrist = data.site_xpos[self.scene.sites[arm]].copy()
+            settle(env, 16)
+            if (self.observe_contacts(data)["touched"].any()
+                    or np.linalg.norm(data.site_xpos[self.scene.sites[arm]] - wrist) > .025):
+                return arm, "reaching hand touched the scene or drifted"
+            return arm, ""
         extension = self.stroke * rng.uniform(0.82, 0.99)
         axis = data.xaxis[self.joint].copy()
         data.qpos[self.adr] = extension
@@ -136,26 +158,22 @@ class DrawerSearchSubtask(SeededTransfer):
         mujoco.mj_forward(self.model, data)
         settle(env, 20)
         if self.stage_name == "extract":
-            # Some worlds start at home. Others let the policy practise the actual pinch and extraction.
-            if rng.random() < 0.20:
-                return -1, ""
             pos = data.subtree_com[self.scene.bodies[target]].copy()
             arm = int(pos[1] < 0)
             axis = data.xaxis[self.joint].copy()
-            approach = approach_dir(axis, rng.uniform(58, 86))
             sides = np.array([-axis[1], axis[0], 0.0])
-            wrist = frame(approach, sides)
-            pinch = pos - approach * rng.uniform(0.001, 0.012) + [0, 0, 0.004]
-            pose = link6_for_pinch(self.model, arm, pinch, wrist)
-            q, pe, re = ik_link6(
-                self.model,
-                data,
-                ARMS[arm],
-                pose,
-                rng=rng,
-                limits=actuator_limits(self.model, ARMS[arm]),
-            )
-            if pe > 0.004 or re > 0.12:
+            # Different cabinet sides need different wrist rolls. A symmetric pinch can use either finger.
+            closings = [sides, -sides, np.array([0., 0., 1.]), np.array([0., 0., -1.])]
+            for j in rng.permutation(len(closings)):
+                approach = approach_dir(axis, rng.uniform(30, 68))
+                pinch = (pos + axis * rng.uniform(0.065, 0.115)
+                         + sides * rng.uniform(-0.018, 0.018) + [0.0, 0.0, rng.uniform(0.035, 0.065)])
+                pose = link6_for_pinch(self.model, arm, pinch, frame(approach, closings[j]))
+                q, pe, re = ik_link6(self.model, data, ARMS[arm], pose, rng=rng,
+                                     limits=actuator_limits(self.model, ARMS[arm]))
+                if q is not None and pe < 0.004 and re < 0.12:
+                    break
+            else:
                 return -1, "unreachable pregrasp"
             ids = arm_ids(self.model, ARMS[arm])
             data.qpos[ids.qadr] = q
@@ -171,13 +189,24 @@ class DrawerSearchSubtask(SeededTransfer):
                 0,
                 -0.005,
             ]
-            if np.linalg.norm(actual_pinch - pos) > 0.035:
+            if np.linalg.norm(actual_pinch - data.subtree_com[self.scene.bodies[target]]) > 0.15:
                 return -1, "cabinet blocks the sampled grasp"
             return arm, ""
-        # Reachable staging space on the bin side with horizontal clearance from the bin.
-        where = data.site_xpos[self.site] + rng.uniform(
-            [-0.07, 0.08, 0.05], [0.04, 0.18, 0.13]
-        ) * [1, -np.sign(data.site_xpos[self.site, 1]), 1]
+        # Drop this mesh into the partially filled bin to establish a supported fixture for a near-goal grasp.
+        bin_origin = data.site_xpos[self.site].copy()
+        bin_rotation = data.site_xmat[self.site].reshape(3, 3).copy()
+        drop_local = rng.uniform([-0.45*half[0], -0.45*half[1], half[2]+0.025],
+                                 [0.45*half[0], 0.45*half[1], half[2]+0.060])
+        adr = self.scene.qpos_adr[target]
+        shift = bin_origin + bin_rotation @ drop_local - data.subtree_com[self.scene.bodies[target]]
+        set_object_pose(env, self.scene, target, data.qpos[adr:adr+3] + shift, data.qpos[adr+3:adr+7].copy())
+        settle(env, 32)
+        if not self.inside(data) or not self.supported_in_bin(data) or not self.prefix_delivered(data):
+            return -1, "sampled object did not settle inside the occupied bin"
+        goal = data.subtree_com[self.scene.bodies[target]].copy()
+        above_goal = max(0.0, bin_origin[2] + half[2] - goal[2])
+        where = sample_near_goal(rng, goal, [-0.014, -0.014, above_goal + 0.025],
+                                 [0.014, 0.014, above_goal + 0.105])
         arm, why = sample_hold(env, self, target, where, rng)
         if not why:
             settle(env, 48)
@@ -215,7 +244,7 @@ class DrawerSearchSubtask(SeededTransfer):
         )
         return bool((np.abs(local) <= self.model.site_size[self.site]).all())
 
-    def supported_in_bin(self, data):
+    def supported_in_bin(self, data, k=None):
         """Follow load-bearing contacts through earlier delivered items down to the bin floor."""
         supported = set()
         links = []
@@ -235,7 +264,7 @@ class DrawerSearchSubtask(SeededTransfer):
                     links.append((int(item), int(lower)))
         for _ in range(self.index):
             supported.update(item for item, lower in links if lower in supported)
-        return self.index in supported
+        return (self.index if k is None else k) in supported
 
     def over(self, data, k):
         """Use the bin's actual opening footprint, with clearance above its floor."""

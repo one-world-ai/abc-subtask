@@ -117,7 +117,11 @@ def solve(env, arm):
             if not ev.failure:
                 move_target(env, arm, floor + [0, 0, 0.08], actions=72)
         elif ev.stage_name == "carry":
-            move_target(env, arm, ev.destination(data) + [0, 0, 0.065])
+            if ev.TASK == "count_into_opaque_box":
+                from subtask_rewards.count_box.tools.carry_solver import carry_to_box
+                carry_to_box(env, arm)
+            else:
+                move_target(env, arm, ev.destination(data) + [0, 0, 0.065])
         a = idle_action(env)
         if ev.stage_name == "place":
             a[7 * arm + 6] = 1.0

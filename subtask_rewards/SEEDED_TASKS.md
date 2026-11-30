@@ -1,5 +1,22 @@
 # ABC seed 起点子任务验收清单
 
+## 2026-11-29 · 按子任务生成 OmniReset 起点
+
+普通训练重置（reset）根据传入的种子（seed）在线生成场景。`reset_family` 记录实际采用的类别。共用同一种起点生成方法的子任务仍然各有自己的开局物理条件、终局奖励和时限。两个原生抓取使用训练套件里的 ABC 实现。
+
+| 完整任务 | 子任务和可用的起点类别 |
+|---|---|
+| 按数量装盒 | `pick` 随机伸手；`carry` 稳定抓持；`place` 接近目标（盒内已有 N−1 个） |
+| 水果放盘 | `pick` 随机伸手；`carry` 稳定抓持；`place` 接近目标 |
+| 多抽屉找物 | `open` 随机伸手；`extract` 靠近物体（指定物体已露出）；`place` 接近目标 |
+| 刷子与簸箕清扫 | `tool_grasp_dustpan`、`tool_grasp_brush` 随机伸手或靠近物体；`tool_place_dustpan`、`tool_sweep` 稳定抓持；`tool_carry` 稳定抓持或接近目标；`tool_dump` 接近目标 |
+| 持杯倾倒 | `pour` 稳定抓持，源杯起初装有珠子 |
+| 投瓶进桶 | `throw` 接近目标，从桶口外的可投掷姿势起步 |
+
+例如装盒搬运的指令为 “Move the large green cylinder directly over the box opening and keep holding it.” 验收时测量物体中心相对盒口的高度和物体底部离桌的间隙。旧分布和旧指令下的历史结果见下文。
+
+参考 [UWLab 的起点配置](https://github.com/UW-Lab/UWLab/blob/2b40afb9693d46bc1b1a91c7ba95e03c04daa60d/source/uwlab_tasks/uwlab_tasks/manager_based/manipulation/omnireset/config/ur5e_robotiq_2f85/reset_states_cfg.py)。ABC 以本地 MuJoCo 物理生成、验证开局，区分原生的逆运动学与抓持代码、从目标附近提出姿势的移植实现、训练时的种子接口。
+
 **2026-11-28 奖励与时限复核。** 这 17 个环境的过程奖励统一为 0，训练端仅在验证成功时给 1。打开目标抽屉的时限为 32 秒（942 个默认控制步），清扫工具阶段的 320 步也由环境自身执行超时。其余原有起点和物理成功条件沿用。下文的验收数字和进度分描述属于修改前的历史记录。
 
 本轮共 17 项。13 个新子任务和 2 个原 ID 的修订使用普通 Gym 入口现场生成起点。2 个旧 pick 复用 185k 的 ABC RL suite。上游基线 `40cafe8d`，skill PR 基线 `f08df91`，CPU MuJoCo 3.8.1。OpenWAM worker 使用 `large-rl-v1@6a39cebb` 和 sim-eval `c4a18f49`。环境和资源版本相同时，同一个 seed 应重现同一物理状态、目标、指令和初始奖励。生成器在有界尝试后仍找不到合法起点，会返回可复现的拒绝原因。实际 worker 可能依其重试规则改用另一个 seed；记录里给的是实际使用值。

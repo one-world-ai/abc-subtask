@@ -5,6 +5,7 @@ import numpy as np
 
 from abc_sim.task_eval.bottles_starts import idle_action
 from abc_sim.task_eval.stagekit import ARMS, GRIP_MAX, arm_ids, hold_object, inv, quat_of, set_object_pose
+from abc_sim.task_eval.stagekit.omnireset import sample_near_goal, sample_workspace
 
 
 def prepare_count_hold(env, ev, target, rng):
@@ -13,18 +14,13 @@ def prepare_count_hold(env, ev, target, rng):
     data, scene = env.data, ev.scene
     arm = int(rng.integers(2))
     goal = ev.destination(data)
-    base = data.body(ARMS[arm] + "_arm").xpos
-    inward = goal[:2] - base[:2]
-    inward /= np.linalg.norm(inward)
-    tangent = np.array([-inward[1], inward[0]])
-    xyz = goal.copy()
     if ev.stage_name == "carry":
-        # Both ranges start clear of the goal disk and retain different lengths of transport.
-        distance = rng.uniform(.075, .12) if rng.integers(2) else rng.uniform(.15, .23)
-        xyz[:2] += -distance * inward + rng.uniform(-.025, .025) * tangent
+        # The object may already be pinched just clear of the tabletop.
+        xyz = sample_workspace(env, arm, rng, min_z=data.geom("table_plane").xpos[2] + .005)
     else:
-        xyz[:2] += rng.uniform(-.009, .009, 2)
-    xyz[2] += rng.uniform(.045, .075)
+        xyz = sample_near_goal(rng, goal, [-.018, -.018, .035], [.018, .018, .095])
+    inward = xyz[:2] - data.body(ARMS[arm] + "_arm").xpos[:2]
+    inward /= np.linalg.norm(inward)
     return pinch_count_object(env, scene, target, xyz, arm, ev.meta["objects"][target]["shape"], inward, rng)
 
 

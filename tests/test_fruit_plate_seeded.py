@@ -7,7 +7,6 @@ import pytest
 from subtask_rewards.fruit_plate.tools.check_fruit import (
     check_parent,
     command,
-    trace_mixed_sweep,
     wrong_release,
 )
 from subtask_rewards.seeded_transfer.rollouts import hold
@@ -19,6 +18,11 @@ def test_interleaved_fresh_worlds_and_chunk_boundaries(stage):
     """Each seed recreates the same world and zero intermediate rewards under two readout schedules."""
     with abc_sim.make_env(task="put_fruit_on_plate__" + stage, render_cameras=False) as env:
         _, first = env.reset(seed=412050)
+        assert first["reset_family"] == ("stable_grasp" if stage == "carry" else "near_goal")
+        ev = env.subtask
+        assert ev.observe_contacts(env.data)["grasped"][ev.target]
+        assert ev.over(env.data, ev.target) == (stage == "place")
+        assert not ev.placed(env.data, ev.target)
         world = signature(env, first)
         _, different = env.reset(seed=412051)
         assert signature(env, different) != world
@@ -51,7 +55,7 @@ def test_opening_above_the_plate_can_complete_place():
     with abc_sim.make_env(
         task="put_fruit_on_plate__place", render_cameras=False
     ) as env:
-        _, info = env.reset(seed=521000)
+        _, info = env.reset(seed=731001)
         action = command(env)
         action[7 * info["arm"] + 6] = 1
         hold(env, action, 200)
@@ -91,7 +95,14 @@ def test_closing_again_after_release_cannot_earn_a_placement():
 
 def test_a_wedged_fruit_cannot_be_pushed_onto_the_plate_by_an_open_hand():
     """A fruit still contacting the open fingers for half a second must fail before sweeping."""
-    trace = trace_mixed_sweep(521008)
-    assert trace["before_touched"] and not trace["before_on_plate"]
-    assert trace["planned"] and not trace["success"]
-    assert trace["failure"] == "gripper still contacting fruit after the release window"
+    with abc_sim.make_env(task="put_fruit_on_plate__place", render_cameras=False) as env:
+        _, info = env.reset(seed=731000)
+        action = command(env)
+        arm = info["arm"]
+        action[7 * arm + 6] = 1.0
+        hold(env, action, 32)
+        assert env.subtask.failure == "gripper still contacting fruit after the release window"
+        assert env.subtask.observe_contacts(env.data)["touched"][env.subtask.target]
+        action[7 * arm] += 0.1
+        env.step(action, render_obs=False)
+        assert env.subtask.chunk_reward() == (-1.0, True)

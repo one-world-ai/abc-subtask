@@ -2,6 +2,7 @@
 import argparse
 from collections import Counter
 import json
+import subprocess
 from pathlib import Path
 from statistics import mean
 
@@ -16,7 +17,9 @@ def verdicts(rows, name, stage):
         if name == "solver":
             return r["success"]
         if name == "idle" or (name == "open" and stage == "tool_grasp_dustpan"):
-            return not r["failed"] and not r["success"] and abs(r["return_"]) < .05
+            quiet_until_timeout = r["failed"] == "timeout" and r["steps"] == 320 and r["return_"] == -1.
+            quiet_until_cutoff = not r["failed"] and abs(r["return_"]) < .05
+            return not r["success"] and (quiet_until_timeout or quiet_until_cutoff)
         if name == "open":
             return bool(r["failed"]) and not r["success"]
         return not r["success"]   # a push can tilt the bin, causing a legal terminal failure
@@ -99,8 +102,10 @@ def main():
     packages = json.loads(models.read_text())["packages"]
     assets = {r["name"]: r["sha256"] for r in packages
               if r["name"] in {"brush_flat", "dustpan", "garbage_can", "paper_ball", "i2rt_yam"}}
+    first_start_audit = args.audit_root / "starts" / f"{next(iter(PROMPTS))}.json"
     report = {
-        "base_commit": "f08df91", "mujoco": "3.8.1", "asset_package_sha256": assets,
+        "base_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=models.parents[2], text=True).strip(),
+        "mujoco": json.loads(first_start_audit.read_text())["mujoco"], "asset_package_sha256": assets,
         "start_audit_seeds": [974200000, 974200099], "scripted_audit_seeds": [974201000, 974201019],
         "actions_per_chunk": 32, "rollout_budget_actions": 320,
         "task": "sweep_away_paper_scraps_from_table", "stages": {},

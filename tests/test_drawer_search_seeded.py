@@ -21,6 +21,16 @@ def test_arbitrary_seed_round_trip_preserves_full_physics_target_and_prompt(stag
                 env.reset(seed=412003)
             for seed in (412000, 412002, 412000):
                 obs, info = env.reset(seed=seed)
+                ev, data = env.subtask, env.data
+                arm = info["arm"]
+                assert info["reset_family"] == {"open":"reaching", "extract":"near_object", "place":"near_goal"}[stage]
+                assert arm in (0, 1) and not ev.invalid_start(data, ev.target, ev.rest)
+                if stage == "extract":
+                    site = ev.scene.sites[arm]
+                    pinch = data.site_xpos[site] + data.site_xmat[site].reshape(3, 3) @ [0.044, 0, -0.005]
+                    assert np.linalg.norm(pinch - data.subtree_com[ev.scene.bodies[ev.target]]) <= .15
+                elif stage == "place":
+                    assert ev.over(data, ev.target) and not ev.inside(data)
                 state = np.empty(mujoco.mj_stateSize(env.model, STATE_SPEC))
                 mujoco.mj_getState(env.model, env.data, state, STATE_SPEC)
                 if seed == 412000:
@@ -95,14 +105,19 @@ def test_open_transfers_same_target_to_extract_without_resetting_physics(seed):
 
 def test_settled_item_supported_by_previous_deliveries_completes_place():
     """A real drop on already binned objects can finish without contact with the floor."""
-    from subtask_rewards.seeded_transfer.rollouts import solve
+    from abc_sim.task_eval.bottles_starts import idle_action
+    from subtask_rewards.seeded_transfer.rollouts import hold, move_target
 
     with abc_sim.make_env(
         task="multi_drawer_search__place", render_cameras=False
     ) as env:
-        _, info = env.reset(seed=521001)
+        _, info = env.reset(seed=731002)
         ev = env.subtask
-        solve(env, info["arm"])
+        prior = env.data.subtree_com[ev.scene.bodies[ev.target - 1]].copy()
+        move_target(env, info["arm"], prior + [0, 0, 0.075], actions=64)
+        action = idle_action(env)
+        action[info["arm"] * 7 + 6] = 1.0
+        hold(env, action, 100)
         assert ev.success and ev.supported_in_bin(env.data)
         assert not ev.touching(env.data, lambda geom: geom == ev.floor)
 

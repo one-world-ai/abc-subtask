@@ -19,6 +19,11 @@ Runtime and asset revisions: <…>. Training and held-out seed ranges: <…>. Wo
 | stage | status | why (if stopped) |
 |---|---|---|
 
+## Reward and time-limit review
+
+| stage | observed nonterminal rewards (env / worker) | success times / timeouts k/n | video or trace at cutoff | keep or change limit (seconds / control steps), why | same-seed retest |
+|---|---|---|---|---|---|
+
 ## Decisions (made with or for the user)
 -
 

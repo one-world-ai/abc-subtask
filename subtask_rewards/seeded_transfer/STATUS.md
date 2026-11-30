@@ -1,5 +1,11 @@
 # Multi-drawer search
 
+## Current seeded distributions (2026-11-29)
+
+Drawer open uses `reaching`. Drawer extract uses an empty `near_object` pregrasp in front of the open drawer. Drawer place uses `near_goal` relative to a verified, physically supported bin pose. Earlier deliveries must remain in the bin. [Current physical verification and seed ranges](omnireset_validation.md).
+
+## Previous seeded distribution and measurements (2026-11-24)
+
 Each stage names the current object from the full task’s ordered instruction. A reset samples the drawer layout, the active sequence index and the corresponding physical phase. Earlier objects are already inside the bin. They must stay there. Open begins with a closed drawer, extract with an exposed target, and place with the target grasped outside the bin. The tests use MuJoCo 3.8.1 on CPU and the assets in the ABC manifest pinned by the skill PR.
 
 | Stage | Success held continuously for 0.25 s | Accepted / 100 | Still in stage after 320 idle actions | Script successes / 20 offered | Successful / planned | Disposition |

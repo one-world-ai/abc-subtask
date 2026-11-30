@@ -3,8 +3,7 @@
 Each long manipulation task is split into short **stages** (reach → pick → carry → place, …). Every stage is its own
 RL env with:
 - **its own start states**: the scene is already in that stage's starting condition, e.g. the object held for carry;
-- **its own per-chunk reward**: +1 when the stage goal is reached, −1 on a failure, and a dense progress signal in
-  between.
+- **its own per-chunk reward**: +1 when the stage goal is reached, −1 on a failure, and exactly 0 between them for newly authored stages. Historical stages can expose progress shaping.
 
 Two families of tasks run in this one repo, on the same simulator (MuJoCo, bimanual YAM) and with the same API:
 
@@ -199,14 +198,14 @@ Each `<stage>.npz` holds N starts (N = 52–217), one per row. Example: row 0 of
 - **The reward ignores env.step's reward.** Use `env.subtask.chunk_reward()`.
 - **32 is not fixed.** The evaluator checks the goal and the failures after every physics step. `chunk_reward()`
   can be called at any interval: every 32 actions (our runs, matching the policy's action chunk), every step, etc.
-- **Reward modes:** set `env.subtask.reward_mode` after each reset.
+- **Historical reward modes:** set `env.subtask.reward_mode` after each reset.
   - `"progress"` (default) is potential-based. The in-between rewards sum to 0.5 × progress gained, so going
     slowly or wobbling earns nothing extra.
   - `"sign"` gives ±1 per chunk of progress. `"best"` gives +1 per new best. Both need a discount or a per-chunk
     cost, because slow progress can out-earn finishing.
 - **Failures are latched:** dropping the object, knocking the scene over, or numerical blow-ups give −1 and end the
   episode.
-- **No time limit is built in.** Set your own horizon. We used 10 chunks of 32 (drawer: 40, Real2Gym: 12).
+- **Time limit:** use the stage’s tested duration for training and evaluation. For historical stages that rely on an external cutoff, we used 10 chunks of 32 (drawer: 40, Real2Gym: 12).
 - **Real2Gym `env.reset(seed)`** always starts the arms at the home pose (`home_arms_on_reset`), so a reset depends
   on the seed alone. `reset_to_stage` restores the arms from the start row for both families.
 - **Seeds don't overlap across tasks.**

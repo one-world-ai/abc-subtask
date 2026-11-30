@@ -3,13 +3,14 @@ import mujoco
 import numpy as np
 
 from abc_sim.task_eval.count_box import CountIntoOpaqueBoxEvaluator
-from abc_sim.task_eval.stagekit.scene import ObjectScene
+from abc_sim.task_eval.stagekit.holding import touches_other
+from abc_sim.task_eval.stagekit.scene import ObjectScene, subtree
 from abc_sim.task_eval.stagekit.seeded_transfer import InstructedPlacement, settle
 
 
 class CountBoxSubtask(InstructedPlacement):
     TASK, ENV_TASK, NAME = "count_into_opaque_box", "count_into_opaque_box", "count_box_seeded"
-    STAGE_PROMPTS = {"carry": "Carry the matching object over the box opening.",
+    STAGE_PROMPTS = {"carry": "Move the matching object directly over the box opening and keep holding it.",
                      "place": "Release the last matching object into the box to complete the count."}
     opening_radius = .035
 
@@ -23,21 +24,69 @@ class CountBoxSubtask(InstructedPlacement):
         self.stock.configure_from_randomization(model, randomization)
         self.floor = model.geom("count_box_bottom").id
         self.lid = model.geom("count_box_lid_right_panel").id
+        self.walls = [model.geom(name + "_wall_collision").id for name in ("left", "right", "back")]
+        self.table = model.geom("table_plane").id
+        self.moving_geoms = []
+        for name in ("left", "right"):
+            bodies = subtree(model, model.body(name + "_link_2").id)
+            self.moving_geoms.append(np.flatnonzero(np.isin(model.geom_bodyid, list(bodies))))
+
+    @property
+    def start_attempts(self):
+        """Allow more IK trials for the full workspace than for release over the box."""
+        return 40 if self.stage_name == "carry" else 8
+
+    @property
+    def reset_family(self):
+        """Expose the distribution actually used to generate this stage."""
+        return "stable_grasp" if self.stage_name == "carry" else "near_goal"
 
     def prepare_start(self, env, target, rest, rng):
         """Build and stability-check a seeded count-object hold using its shape."""
         from abc_sim.task_eval.count_box_starts import prepare_count_hold
         return prepare_count_hold(env, self, target, rng)
 
+    def invalid_start(self, data, k, rest):
+        """Allow low carries when the target is held clear of the table and other objects."""
+        if self.stage_name != "carry":
+            return super().invalid_start(data, k, rest)
+        arm = int(self.observe_contacts(data)["grasp_arm"][k])
+        if arm not in (0, 1) or touches_other(self.model, data, self.scene, k, arm):
+            return "carry requires one gripper holding the target without external support"
+        if self.arm_penetrates_enclosure(data, arm):
+            return "holding arm intersects a workspace wall or the tabletop"
+        if self.over(data, k):
+            return "target is already over the opening"
+        return self.contents_problem(data, k)
+
+    def arm_penetrates_enclosure(self, data, arm):
+        """Check moving links against the finite walls and tabletop, including visual link geometry."""
+        model = self.model
+        table_xy = data.geom_xpos[self.table, :2]
+        table_half = model.geom_size[self.table, :2]
+        segment = np.empty(6)
+        for g in self.moving_geoms[arm]:
+            # Native collision capsules can leave gaps along a visible forearm.
+            # Signed distance also checks the link's meshes independently of their contact masks.
+            if any(mujoco.mj_geomDistance(model, data, int(g), wall, .005, None) < -.002 for wall in self.walls):
+                return True
+            distance = mujoco.mj_geomDistance(model, data, int(g), self.table, .005, segment)
+            if distance < -.002 and np.all(np.abs(segment[3:5] - table_xy) <= table_half):
+                return True
+        return False
+
     def select_target(self, rng):
         """Choose one eligible object from the randomized directive."""
         return int(rng.choice(self.eligible))
 
     def stage_prompt(self):
-        """Identify the held target and repeat the episode's count directive."""
+        """Name the held object, and include the final-count instruction for the place stage."""
         name = self.meta["objects"][self.target]
         label = " ".join(name[x] for x in ("size", "color", "shape"))
-        return self.STAGE_PROMPTS[self.stage_name].replace("matching object", label) + " " + self.meta["prompt"] + "."
+        prompt = self.STAGE_PROMPTS[self.stage_name].replace("matching object", label)
+        if self.stage_name == "carry":
+            return prompt
+        return prompt + " " + self.meta["prompt"] + "."
 
     def destination(self, data):
         """Locate the centre of the opening at the top of the box."""

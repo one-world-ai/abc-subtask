@@ -23,7 +23,7 @@ def fingerprint(env, info):
                  env.model.body_mass, env.model.geom_friction, env.subtask.tracker.rest_height,
                  env.subtask.tracker.committed, env.subtask._required, env.subtask._loaded, env.subtask._brushed):
         h.update(np.asarray(item).tobytes())
-    h.update(repr((info["arm"], info["target"], info["prompt"], env.subtask.chunk_reward())).encode())
+    h.update(repr((info["reset_family"], info["arm"], info["target"], info["prompt"], env.subtask.chunk_reward())).encode())
     return h.hexdigest()
 
 
@@ -60,7 +60,13 @@ def measure(stage, seeds, output):
             row.update(valid=False, rejected=str(exc))
         else:
             ev = env.subtask
-            row.update(valid=bool(admissible(ev.stage, ev.tracker.obs)), digest=fingerprint(env, info))
+            obs = ev.tracker.obs
+            row.update(valid=bool(admissible(ev.stage, obs)), digest=fingerprint(env, info),
+                       reset_family=info["reset_family"], arm=int(info["arm"]),
+                       handle_distance_m=obs["distance"].tolist(), pan_bin_gap_m=float(obs["gap"]),
+                       brush_height_m=float(obs["brush_z"]), lip_xyz_m=obs["lip_world"].tolist(),
+                       pan_tilt_deg=float(np.degrees(np.arccos(np.clip(obs["pan_up"], -1., 1.)))),
+                       active_scraps=int(np.count_nonzero(obs["active"])))
         row["seconds"] = round(time.monotonic() - t, 3)
         if i < 5:
             try:
@@ -73,7 +79,8 @@ def measure(stage, seeds, output):
             ctrls = np.asarray(env.data.ctrl[env._ctrl_indices], dtype=np.float32).copy()
             ctrls[[6, 13]] /= .0475
             row["idle"] = idle_trial(env, ctrls)
-            row["still_in_stage"] = bool(admissible(ev.stage, ev.tracker.obs) and not row["idle"]["done"])
+            row["still_in_stage"] = bool(admissible(ev.stage, ev.tracker.obs)
+                                        and row["idle"]["failure"] in ("", "timeout") and not ev.success)
         rows.append(row)
         temporary = output.with_suffix(".tmp")
         temporary.write_text(json.dumps({"stage": stage, "mujoco": mujoco.__version__, "rows": rows}, indent=2))

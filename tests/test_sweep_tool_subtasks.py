@@ -7,8 +7,8 @@ import numpy as np
 import pytest
 
 from abc_sim.randomization.core import RandomizationSamplingError
-from abc_sim.task_eval.sweep_tool_stages import PROMPTS, SWEEP, admissible
-from abc_sim.task_eval.sweep_tool_starts import integration_state
+from abc_sim.task_eval.sweep_tool_stages import BRUSH, PAN, PROMPTS, SWEEP, admissible
+from abc_sim.task_eval.sweep_tool_starts import free_tool_at_rest, integration_state
 
 TASK = "sweep_away_paper_scraps_from_table"
 
@@ -24,7 +24,7 @@ def signature(env, info):
             ev.tracker.committed.tobytes(), ev.tracker.candidate.tobytes(), ev.tracker.count.tobytes(),
             ev._initial_lip.tobytes(), ev._brushed.tobytes(), ev._required.tobytes(), ev._loaded.tobytes(),
             ev._tipped, ev._phi_best, ev._phi_chunk, ev.success, ev.failure,
-            int(info["arm"]), info["prompt"], ev.chunk_reward())
+            int(info["arm"]), info["prompt"], info["reset_family"], ev.chunk_reward())
 
 
 @pytest.mark.parametrize("stage", list(PROMPTS))
@@ -81,7 +81,7 @@ def test_putting_scraps_in_a_pan_by_hand_cannot_earn_sweep_reward():
 def test_dump_goal_requires_tipping_and_every_active_scrap_settled_in_bin():
     env = env_for("tool_dump")
     try:
-        env.reset(seed=974201000)
+        env.reset(seed=974200000)
         ev = env.subtask
         obs = dict(ev.tracker.obs, finished=True, pan_up=1.)
         assert ev._classify(obs, None, ev.cfg).item() == ev.stage
@@ -133,5 +133,39 @@ def test_tool_progress_is_diagnostic_only():
         verdict = ev.evaluate_model_data(env.model, env.data)
         assert verdict.scalar_success() and verdict.metrics["ever_success"]
         assert verdict.reward[0] == 1.0
+    finally:
+        env.close()
+
+
+@pytest.mark.parametrize("stage", [PAN, BRUSH])
+def test_free_hand_samples_workspace_and_clear_handle_neighbourhood(stage):
+    """Verify actual hand positions and independent support in both reset families."""
+    env = env_for(tuple(PROMPTS)[stage])
+    try:
+        for seed, family in [(974200000, "reaching"), (974200001, "near_object")]:
+            _, info = env.reset(seed=seed)
+            assert info["reset_family"] == family
+            ev = env.subtask
+            assert free_tool_at_rest(env, ev.scene, stage)
+            distance = ev.tracker.obs["distance"][stage]
+            if family == "near_object":
+                assert .015 < distance < .10
+            else:
+                assert distance > .18
+    finally:
+        env.close()
+
+
+def test_loaded_carry_samples_workspace_and_bin_approach_before_success():
+    """The near-goal sample stays outside the opening with every remaining scrap on the pan."""
+    env = env_for("tool_carry")
+    try:
+        gaps = {}
+        for seed in (974200001, 974200003):
+            _, info = env.reset(seed=seed)
+            obs = env.subtask.tracker.obs
+            assert obs["held"][0] and obs["all_pan"] and not obs["over"]
+            gaps[info["reset_family"]] = obs["gap"]
+        assert gaps["near_goal"] + .05 < gaps["stable_grasp"]
     finally:
         env.close()

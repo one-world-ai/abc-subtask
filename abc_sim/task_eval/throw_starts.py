@@ -5,7 +5,8 @@ import numpy as np
 
 from abc_sim.task_eval.bottles_starts import bottle_yaw
 from abc_sim.task_eval.put_relative_starts import topdown_grasp
-from abc_sim.task_eval.stagekit import STATE_SPEC, axis_angle_quat, qmul, hold_action, hold_object, set_object_pose
+from abc_sim.task_eval.stagekit.omnireset import sample_near_goal
+from abc_sim.task_eval.stagekit import ARMS, STATE_SPEC, axis_angle_quat, qmul, hold_action, hold_object, set_object_pose
 
 
 def settled_hold(env, ev, target, arm, q, rest, bin_origin):
@@ -36,9 +37,8 @@ def settled_hold(env, ev, target, arm, q, rest, bin_origin):
 
 
 def build_throw_start(env, seed, *, attempts=24):
-    """Draw held and near-rim poses, close a physical grasp and return a transient validated state."""
+    """Sample near an outside launch pose and verify a stable hold with the complete scene at rest."""
     rng = np.random.default_rng(seed)
-    near_rim = bool(rng.integers(2))
     logs = []
     for attempt in range(attempts):
         env.reset_base(seed=seed)
@@ -48,13 +48,14 @@ def build_throw_start(env, seed, *, attempts=24):
         target = int(rng.integers(len(scene.names)))
         bin_center = d.body("bin_container").xpos.copy()
         arm = int(rng.integers(2))
-        base = np.array([0.252, 0.31 if arm == 0 else -0.31])
-        to_base = base - bin_center[:2]
-        angle = np.arctan2(to_base[1], to_base[0]) + rng.uniform(-0.32, 0.32)
-        gap = rng.uniform(0.05, 0.10) if near_rim else rng.uniform(0.12, 0.20)
-        center = bin_center.copy()
-        center[:2] += (ev.stock._bin_apothem + gap) * np.array([np.cos(angle), np.sin(angle)])
-        center[2] += ev.stock._bin_top_z + rng.uniform(0.04, 0.08) if near_rim else rng.uniform(0.10, 0.19)
+        to_base = d.body(ARMS[arm] + "_arm").xpos[:2] - bin_center[:2]
+        angle = np.arctan2(to_base[1], to_base[0]) + rng.uniform(-.45, .45)
+        # The release must begin outside. Anchor a perturbation on the arm-facing side
+        # of the rim at launch height, then evaluate the actual bin geometry after settling.
+        launch = bin_center.copy()
+        launch[:2] += (ev.stock._bin_apothem + .085) * np.array([np.cos(angle), np.sin(angle)])
+        launch[2] += ev.stock._bin_top_z + .065
+        center = sample_near_goal(rng, launch, [-.035, -.035, -.03], [.035, .035, .045])
         adr = scene.qpos_adr[target]
         yaw = bottle_yaw(env.model, d, scene, target) + rng.uniform(-0.08, 0.08)
         if attempt % 2:
@@ -62,7 +63,7 @@ def build_throw_start(env, seed, *, attempts=24):
         grasp = topdown_grasp(d, scene, target, yaw, arm)
         # Rotate the bottle and its grasp together so the wrist leans toward the arm base.
         tilt_axis = np.array([-to_base[1], to_base[0], 0.0]) / np.linalg.norm(to_base)
-        tilt = axis_angle_quat(tilt_axis, np.deg2rad(rng.uniform(36, 62) if near_rim else rng.uniform(15, 50)))
+        tilt = axis_angle_quat(tilt_axis, np.deg2rad(rng.uniform(36, 62)))
         rotation = np.empty(9)
         mujoco.mju_quat2Mat(rotation, tilt)
         offset = d.qpos[adr:adr+3] - d.subtree_com[scene.bodies[target]]
@@ -74,7 +75,7 @@ def build_throw_start(env, seed, *, attempts=24):
             mujoco.mj_getState(env.model, d, state, STATE_SPEC)
             return dict(seed=int(seed), stage="throw", target=target, arm=arm, state=state,
                         rest_height=rest, labels=np.zeros(len(rest), dtype=int),
-                        variant="near_rim" if near_rim else "held"), logs
+                        variant="near_goal", reset_family="near_goal"), logs
         logs.append(dict(attempt=attempt + 1, target=target, arm=arm,
                          why=detail.get("why", "precondition lost or scene moved during 30-step hold")))
     return None, logs

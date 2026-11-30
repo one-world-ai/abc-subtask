@@ -6,8 +6,7 @@ description: Build single-stage RL subtasks for one ABC sim task — split it in
 # ABC subtask rewards: one task through the pipeline
 
 Goal: for task `<task>`, deliver `<task>__<stage>` env tasks whose fresh reset generates a state from the caller's seed where the stage's
-precondition holds, and score each 32-action chunk with +1 (stage goal) / −1 (failure) / potential-based shaping in
-between. The reference implementation is mug flip — read `references/mug-codemap.md` before writing any code.
+precondition holds, and use terminal-only rewards: 0 on every nonterminal action or chunk, +1 on stage success, −1 on terminal failure or timeout. Never pay a progress reward. Log physical progress only as a diagnostic. The reference implementation is mug flip — read `references/mug-codemap.md` before writing any code.
 
 Everything is decided from simulator state (poses, contacts, joint positions), never from vision or LLM subtask labels.
 Goal of stage k = precondition of stage k+1, so trained subtasks chain back into the whole task.
@@ -60,7 +59,7 @@ Gate G0. A scorer false positive must be fixed before stages are defined — the
 1. Read the task's evaluator, randomizer (`abc_sim/randomization/tasks/`) and, if any, recorded rollouts.
 2. Pick the template(s) from `references/templates.md`. Per object, one chain of stages.
 3. Fill `templates/stage_table.md`: stage, prompt (unique string), precondition (= start), goal, failures,
-   progress number, span, eps, hysteresis, and the scripted behaviours you will test (solver + hacks).
+   expected duration in simulated seconds, initial time limit, and the scripted behaviours you will test (solver + hacks).
 4. List the **decisions** the table makes on the user's behalf (e.g. "placed, not dropped"; "wrong bin = failure or
    0?"; target choice in multi-object scenes) and ask the user to approve the table. Do not write stage code before
    the approval is in the ledger. If the user said to run unattended, record "auto-approved" and the decisions.
@@ -68,7 +67,7 @@ Gate G0. A scorer false positive must be fixed before stages are defined — the
 ### Phase 2 — stages, tracker, reward
 Write `<short>_stages.py` / `<short>_starts.py` / `<short>_subtask.py` against the kit (`references/contract.md`).
 Register `<task>__<stage>` specs and wire the worker’s fresh reset to the stage generator. Unit tests (gate G2) on
-scripted motions and synthetic states. Use `reward_mode="progress"` by default.
+scripted motions and synthetic states. Check the actual training worker too: partial movement followed by failure or timeout must earn no positive return, including in its episode summary. Compare a successful rollout as a positive control.
 
 ### Phase 3 — start states
 Specify the physical distribution and legality checks for each stage. On every fresh reset, draw scene variations,
@@ -76,6 +75,12 @@ targets, arms and grasp candidates from the supplied seed. Build in simulation, 
 attempts, then verify the requested stage, stability and absence of terminal reward. Generate intermediate grasps
 with a seeded solver or sample them from task geometry. Do not produce, ship or consult a pool of concrete starts,
 including demonstration frames selected by seed. Replaying an episode already in progress is a separate operation.
+
+Select the smallest set of OmniReset families that implements this particular stage's entry condition.
+One family can be sufficient. A carry that begins already holding the named item uses Stable Grasp.
+Sample throughout the arm's usable workspace (including near the tabletop when physically legal);
+draw the active arm and grasp and verify contact, clearance, and stability in physics. Use a prompt
+that describes only this stage and names the randomized target. See [the reset contract](references/contract.md#omnireset-families).
 
 Exercise the fresh-reset entry point used by the actual training worker with no start files present. Pin the
 simulator, assets and backend. Measure acceptance, latency, diversity and independent regeneration under G2/G3
@@ -86,6 +91,8 @@ Write behaviours per stage (`references/templates.md` lists the hacks for each t
 held-out seeds exactly like an RL loop (32-action chunks, `chunk_reward()` after each), write `summary.json`. Gates G4 + G5.
 If the solver fails, first look at *why* (IK unreachable, slip, collision) — a planning failure is a solver bug,
 a slip with a good plan is evidence the stage is too hard.
+
+After testing each stage, review successful completion times, timeouts and representative video or state traces. Check whether the intended search or manipulation was still underway at cutoff. Record why the limit fits or needs changing; a timeout caused by a lost grasp or no movement is a different failure. After a change, align the simulator, evaluation and training step limits and rerun the same seeds with the same policy when available. Report the old and new results separately. For example, drawer search had two timeouts and its one success took 468 of 471 steps at 16 s; test 32 s for that stage.
 
 ### Phase 5 — report
 Write `design.md` in the style of `../mug_substages.md` (stages, reward with worked examples, starts, checks, codemap,

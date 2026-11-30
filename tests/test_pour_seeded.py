@@ -26,6 +26,9 @@ def test_fresh_seed_regenerates_after_another_world():
     """A different seed changes the scene and an earlier seed reproduces all reset metadata."""
     with abc_sim.make_env(task="pouring__pour", render_cameras=False) as env:
         _, first = env.reset(seed=650000)
+        assert first["reset_family"] == "stable_grasp"
+        assert env.subtask.scene.contact_obs(env.data)["grasped"][0]
+        assert env.subtask.initial_arrangement(env.data, 0)
         original = _fingerprint(env, first)
         _, other = env.reset(seed=650003)
         assert _fingerprint(env, other) != original

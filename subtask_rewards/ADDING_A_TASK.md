@@ -5,11 +5,12 @@ How to use the rewards for RL: [QUICKSTART.md](QUICKSTART.md). This page is abou
 ## What "done" means
 
 A new task is split into stages (e.g. reach → pick → carry → place). Each stage gets:
-1. a **stage table**: its start condition, goal, failures and progress measure, approved by a person;
-2. **code**: a stage evaluator that scores every 32-action chunk +1 / −1 / progress shaping;
+1. a **stage table**: its start condition, goal, failures and expected duration, approved by a person;
+2. **code**: a stage evaluator that scores every 32-action chunk +1 on success, −1 on failure or timeout, and exactly zero while the episode continues;
 3. **a deterministic fresh-reset generator** that builds legal starts for ≥ 80 of 100 evaluation seeds;
 4. **evidence the reward is right**: a scripted solver that earns +1, and scripted "hacks" (idle, push the object,
-   use the wrong arm, …) that don't.
+   use the wrong arm, …) that don't. Check the training worker for partial-credit payouts;
+5. **a reviewed time limit**: compare expected duration with completion times, timeouts and recorded motion. Align training and evaluation limits and retest changed limits on the same seeds.
 
 Everything is decided from simulator state (poses, contacts, joint angles), never from images or language labels.
 The goal of stage k is the start condition of stage k+1, so trained stages chain back into the whole task.
@@ -25,7 +26,7 @@ task still ships its passing stages.
 |---|---|---|
 | 0 scene and scorer | check the task's own success check: 0 on resets, rejects fake successes, accepts real ones | **G0** |
 | 1 stage table | write the stages and list the decisions it makes (e.g. "placed, not dropped") | **G1: a person approves** |
-| 2 code + tests | stage evaluator, unit tests (starts classify, idle earns ~0, every failure fires, restore is exact) | **G2** |
+| 2 code + tests | stage evaluator, unit tests (starts classify, nonterminal movement earns exactly 0, every failure fires, restore is exact) | **G2** |
 | 3 start states | 100 seeds per stage, report rejection reasons and diversity; ≥ 80 valid, ≤ 10 s each, still in the stage after 10 idle chunks | **G3** |
 | 4 scripted checks | solver earns +1 on ≥ 40 % of starts; hacks behave as expected, none gets +1 on > 10 %; solver beats the best hack by ≥ 0.5 return | **G4, G5** |
 | 5 report | `design.md`, `STATUS.md`, seed audit, optional videos on the Space | |

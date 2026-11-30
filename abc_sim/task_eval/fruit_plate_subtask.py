@@ -4,8 +4,10 @@ import mujoco
 import numpy as np
 
 from abc_sim.task_eval.openwam_tasks import FruitOnPlateEvaluator
+from abc_sim.task_eval.stagekit.holding import set_object_pose
+from abc_sim.task_eval.stagekit.omnireset import sample_near_goal, sample_workspace
 from abc_sim.task_eval.stagekit.scene import ObjectScene
-from abc_sim.task_eval.stagekit.seeded_transfer import InstructedPlacement
+from abc_sim.task_eval.stagekit.seeded_transfer import InstructedPlacement, sample_hold, settle
 
 
 class FruitPlateSubtask(InstructedPlacement):
@@ -14,6 +16,11 @@ class FruitPlateSubtask(InstructedPlacement):
         "carry": "Carry the named fruit over the plate.",
         "place": "Release the named fruit onto the plate.",
     }
+
+    @property
+    def reset_family(self):
+        """Report the sampled family to callers of the ordinary seeded reset."""
+        return "stable_grasp" if self.stage_name == "carry" else "near_goal"
 
     def configure_from_randomization(self, model, randomization):
         """Resolve the named fruit and plate on the actual randomized model."""
@@ -45,6 +52,28 @@ class FruitPlateSubtask(InstructedPlacement):
                 collision & (owner[:, 0] == 0) & (owner[:, 1] == target)
             )
         super().begin(model, data, target, rest_height, labels)
+
+    def prepare_start(self, env, target, rest, rng):
+        """Sample a workspace grasp for carry or lift the fruit above a physical plate goal."""
+        data = env.data
+        center = data.subtree_com[self.scene.bodies[target]].copy()
+        if self.stage_name == "carry":
+            arm = int(rng.integers(2))
+            xyz = sample_workspace(env, arm, rng, min_z=center[2] + 0.075, max_z=center[2] + 0.20)
+        else:
+            # Establish the feasible goal with this mesh and plate, then lift it before gripping.
+            span = self.opening_radius * 0.42
+            plate = self.destination(data)
+            drop = sample_near_goal(rng, plate, [-span, -span, 0.09], [span, span, 0.12])
+            adr = self.scene.qpos_adr[target]
+            set_object_pose(env, self.scene, target, data.qpos[adr:adr+3] + drop - center,
+                            data.qpos[adr+3:adr+7].copy())
+            settle(env, 30)
+            if not self.placed(data, target):
+                return -1, "sampled fruit did not rest on the plate"
+            goal = data.subtree_com[self.scene.bodies[target]].copy()
+            xyz = sample_near_goal(rng, goal, [-0.012, -0.012, 0.040], [0.012, 0.012, 0.095])
+        return sample_hold(env, self, target, xyz, rng)
 
     def release_status(self, data, contact):
         """Allow the opening hand to brush a fruit over the plate until it has cleared the fruit."""
