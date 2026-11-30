@@ -1,4 +1,4 @@
-"""Probe the separately distributed 185k count-pick scorer in its own patched simulator."""
+"""Probe the 185k count-pick scorer registered by abc_sim."""
 
 import argparse
 from importlib.util import module_from_spec, spec_from_file_location
@@ -12,8 +12,7 @@ import numpy as np
 from abc_sim.task_eval.bottles_starts import idle_action
 from abc_sim.task_eval.stagekit import ObjectScene, set_object_pose
 
-# Run this probe with the 185k simulator on PYTHONPATH. Load just the geometry-based
-# grasp construction from this checkout so the original simulator owns its scorer.
+# Load grasp geometry from this checkout so the same probe also works against the independent 185k installation.
 source = Path(__file__).resolve().parents[3] / "abc_sim/task_eval/count_box_starts.py"
 spec = spec_from_file_location("count_geometry_probe", source)
 geometry = module_from_spec(spec)

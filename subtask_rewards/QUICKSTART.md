@@ -1,5 +1,8 @@
 # Subtask rewards — quickstart for RL
 
+The [17 seed-generated ABC environments](SEEDED_TASKS.md) list the public task IDs, tested reset seeds and scripted validation for the November 29 release. Both training-suite pick controls are registered in this checkout.
+
+
 Each long manipulation task is split into short **stages** (reach → pick → carry → place, …). Every stage is its own
 RL env with:
 - **its own start states**: the scene is already in that stage's starting condition, e.g. the object held for carry;

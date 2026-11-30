@@ -38,7 +38,10 @@ class SearchEpisode(Episode):
         return self.d.site_xpos[handle] + 0.019 * axis, axis
 
     def step(self, n=1):
+        """Stop the drawer script at the physical state where the episode ends."""
         for _ in range(n):
+            if self.ev.success or self.ev.failure:
+                break
             self.env.step(self.act, render_obs=False)
             self.n += 1
 

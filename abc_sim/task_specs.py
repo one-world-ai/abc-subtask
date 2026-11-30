@@ -475,6 +475,20 @@ _TASK_SPECS: tuple[SimTaskSpec, ...] = (
 # take an ABC task's or subtask's name, prompt or alias (_build_lookup).
 # Real2Gym tasks (abc_sim/real2gym_catalog.py; randomization/tasks/real2gym_tasks.py, task_eval/real2gym_tasks.py)
 from abc_sim.real2gym_catalog import PREFIX as _R2G_PREFIX, TASKS as _R2G_TASKS, task_config as _r2g_config  # noqa: E402
+# These two native pick controls reuse the same title, parent scene and evaluator as the 185k suite.
+ABC_PICK_TITLES = {
+    "count_into_opaque_box": "Pick up one of the counting objects",
+    "put_fruit_on_plate": "Pick up the named fruit",
+}
+_TASK_SPECS += tuple(
+    SimTaskSpec(
+        name=f"{parent.name}__pick", env_task=parent.env_task, prompt=ABC_PICK_TITLES[parent.name],
+        description="Use the named arm to grasp the target and hold it at least 3 cm above its starting height for 0.5 seconds.",
+        evaluator_name="abc_pick",
+    )
+    for parent in _TASK_SPECS if parent.name in ABC_PICK_TITLES
+)
+
 from abc_sim.real2gym_catalog import variants as _r2g_variants  # noqa: E402
 
 _TASK_SPECS += tuple(

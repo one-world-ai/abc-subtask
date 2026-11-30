@@ -1,4 +1,4 @@
-"""Present real fruit grasps to the original 185k pick scorer on its own simulator checkout."""
+"""Present real fruit grasps to the 185k pick scorer registered by abc_sim."""
 
 import argparse
 import json

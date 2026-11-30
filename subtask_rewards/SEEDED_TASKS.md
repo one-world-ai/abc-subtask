@@ -1,5 +1,33 @@
 # ABC seed 起点子任务验收清单
 
+## 同一仓库里的 17 个训练入口
+
+用下表的完整任务 ID 调用 `abc_sim.make_env(task=..., render_cameras=False)`，再调用 `env.reset(seed=...)`。两个沿用 185k 的抓取环境也已接入本仓库。检查抓取是否成功用 `env.evaluate_task().scalar_success()`。抓取的原生评分为 0 或 1，抓错、掉落等诊断在评估结果中；其余 15 项使用各自阶段的终局奖励。
+
+示例种子在集成时用两个独立环境重置过。逐项对照 15 项的原实现和两项抓取的 185k 实现，完整物理状态、语言指令、初始得分及随后四步固定动作一致。后两列为 Alpha CPU 作业 229287、229288 的实验结果。脚本成功率以提供的全部场景为分母，包括起点被拒绝或脚本无法执行的场景。
+
+| 完整子任务 ID | 可复现的示例种子 | 生成合法起点 | 正例脚本成功 |
+|---|---:|---:|---:|
+| `count_into_opaque_box__carry` | 312900 | 100/100 | 20/20 |
+| `count_into_opaque_box__place` | 312900 | 100/100 | 20/20 |
+| `count_into_opaque_box__pick` | 91710200 | 100/100 | 20/20 |
+| `put_fruit_on_plate__pick` | 91710200 | 100/100 | 15/20 |
+| `put_fruit_on_plate__carry` | 729100 | 100/100 | 12/20 |
+| `put_fruit_on_plate__place` | 729100 | 100/100 | 15/20 |
+| `multi_drawer_search__open` | 729100 | 100/100 | 9/20 |
+| `multi_drawer_search__extract` | 729100 | 100/100 | 0/20 |
+| `multi_drawer_search__place` | 729101 | 82/100 | 5/20 |
+| `pouring__pour` | 729100 | 100/100 | 14/20 |
+| `throw_plastic_bottles_in_bin__throw` | 981000000 | 100/100 | 18/20 |
+| `sweep_away_paper_scraps_from_table__tool_grasp_dustpan` | 974200000 | 98/100 | 19/20 |
+| `sweep_away_paper_scraps_from_table__tool_grasp_brush` | 974200000 | 91/100 | 9/20 |
+| `sweep_away_paper_scraps_from_table__tool_place_dustpan` | 974200000 | 94/100 | 16/20 |
+| `sweep_away_paper_scraps_from_table__tool_sweep` | 974200000 | 90/100 | 0/20 |
+| `sweep_away_paper_scraps_from_table__tool_carry` | 974200001 | 86/100 | 0/20 |
+| `sweep_away_paper_scraps_from_table__tool_dump` | 974200000 | 60/100 | 0/20 |
+
+合法起点依赖于具体的种子和仿真版本。此次本机复测中，抽屉放置的种子 729100 和端簸箕的种子 974200000 在原实现和合并版均被拒绝；表中列出的是同样经过对照的可用种子。两个抓取环境沿用训练套件的拒绝重试规则，`info["seed_used"]` 给出实际采用的种子。后文保留改版前的历史记录。
+
 ## 2026-11-29 · 按子任务生成 OmniReset 起点
 
 普通训练重置（reset）根据传入的种子（seed）在线生成场景。`reset_family` 记录实际采用的类别。共用同一种起点生成方法的子任务仍然各有自己的开局物理条件、终局奖励和时限。两个原生抓取使用训练套件里的 ABC 实现。

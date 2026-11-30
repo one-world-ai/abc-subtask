@@ -119,6 +119,7 @@ class MuJoCoYAMEnv(gym.Env):
         self._scene_xml_string: str | None = None  # set directly for in-memory XML
         self._task_request: str = ""
         self._task: str = ""  # set by make_env after construction
+        self.start_info: dict[str, Any] | None = None
         self._task_spec: SimTaskSpec | None = None
         self._task_evaluator = None
         self._task_runtime = None
@@ -318,6 +319,10 @@ class MuJoCoYAMEnv(gym.Env):
         randomize: bool = True,
     ):
         """Start a fresh episode, generating a legal stage when the task provides a seeded builder."""
+        if randomize and self._is_native_pick():
+            from abc_sim.start_check import reset_valid
+
+            return reset_valid(self, seed, options)
         if getattr(self._task_evaluator, "SEEDED_RESET", False):
             if not randomize or (options and options.get("randomization") is not None):
                 raise ValueError("seeded stage resets accept a seed without randomization overrides")
@@ -329,6 +334,7 @@ class MuJoCoYAMEnv(gym.Env):
     def reset_base(self, seed=None, *, options=None, randomize=True):
         """Initialize the task scene before constructing a stage or restoring a trajectory."""
         super().reset(seed=seed)
+        self.start_info = None
         if self.home_arms_on_reset or getattr(self._task_evaluator, "SEEDED_RESET", False):
             self.forget_arm_state()
         reset_arm_state = self._get_reset_arm_state()
@@ -371,9 +377,26 @@ class MuJoCoYAMEnv(gym.Env):
 
         self.cur_step = 0
         info: dict[str, Any] = {}
+        if self._is_native_pick():
+            instruction = self._task_evaluator.resolve_at_reset(self.model, self.data, seed=seed)
+            if instruction:
+                self.prompt = instruction
+            spec = self._task_evaluator.debug_spec()
+            if randomize and spec and spec.get("valid"):
+                from abc_sim.randomization.core import RandomizationSamplingError
+                from abc_sim.task_eval.stagekit.omnireset import sample_reaching_arm
+
+                arm = ("left", "right").index(spec["arm"])
+                if not sample_reaching_arm(self, arm, self.np_random):
+                    raise RandomizationSamplingError("no collision-free reaching pose for the instructed arm")
+                info["reset_family"] = "reaching"
         if self._last_randomization is not None:
             info["randomization"] = self._last_randomization
         return self.get_obs(), info
+
+    def _is_native_pick(self) -> bool:
+        """Select the two imported training-suite grasps by evaluator type."""
+        return getattr(self._task_spec, "evaluator_name", None) == "abc_pick"
 
     def _configure_evaluator(self, evaluator) -> None:
         """Reset an evaluator for this episode and hand it the episode's randomization (object set, model)."""
@@ -673,7 +696,7 @@ class MuJoCoYAMEnv(gym.Env):
         if self._task_runtime is None:
             return
         observation_prompt = getattr(self._task_runtime, "observation_prompt", None)
-        if observation_prompt is not None and not getattr(self._task_evaluator, "SEEDED_RESET", False):
+        if observation_prompt is not None and not self._is_native_pick() and not getattr(self._task_evaluator, "SEEDED_RESET", False):
             self.prompt = str(observation_prompt())
 
     def project_state_from_qpos(self, qpos: np.ndarray) -> np.ndarray:
@@ -717,9 +740,16 @@ class MuJoCoYAMEnv(gym.Env):
             return None
         evaluate_model_data = getattr(self._task_evaluator, "evaluate_model_data", None)
         if evaluate_model_data is not None:
-            return evaluate_model_data(self.model, self.data)
-        qpos_batch = np.asarray(self.data.qpos, dtype=np.float32)[None, :]
-        return self._task_evaluator.evaluate_qpos_batch(qpos_batch)
+            result = evaluate_model_data(self.model, self.data)
+        else:
+            qpos_batch = np.asarray(self.data.qpos, dtype=np.float32)[None, :]
+            result = self._task_evaluator.evaluate_qpos_batch(qpos_batch)
+        if self.start_info and result is not None:
+            from abc_sim.start_check import start_metrics
+
+            result = TaskEvalResult(reward=result.reward, success=result.success,
+                                    metrics={**result.metrics, **start_metrics(self)})
+        return result
 
     def get_obs(self) -> dict[str, Any]:
         """Return observation dict with state, images, and metadata."""

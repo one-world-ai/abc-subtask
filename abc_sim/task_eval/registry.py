@@ -11,6 +11,7 @@ from abc_sim.task_eval.ball_tray import BallTrayBalancingEvaluator
 from abc_sim.task_eval.bottles import BottlesInBinEvaluator, PutBottlesInBinEvaluator
 from abc_sim.task_eval.chess import ChessBoardSetupEvaluator
 from abc_sim.task_eval.conveyor import ConveyorPickObjectsInBinEvaluator
+from abc_sim.task_eval.abc_pick import AbcPickEvaluator
 from abc_sim.task_eval.count_box import CountIntoOpaqueBoxEvaluator
 from abc_sim.task_eval.dishrack import DishrackEvaluator
 from abc_sim.task_eval.grab_clutter import GrabClutterTargetInBoxEvaluator
@@ -39,6 +40,7 @@ _TASK_EVALUATORS: dict[str, TaskEvaluatorFactory] = {
     "put_bottles_in_bin": PutBottlesInBinEvaluator,
     "chess_board_setup": ChessBoardSetupEvaluator,
     "conveyor_pick_objects_in_bin": ConveyorPickObjectsInBinEvaluator,
+    "abc_pick": AbcPickEvaluator,
     "count_into_opaque_box": CountIntoOpaqueBoxEvaluator,
     "dishrack_plates_in_rack": DishrackEvaluator,
     "mug_flip_upright": MugFlipUprightEvaluator,
